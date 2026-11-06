@@ -99,7 +99,7 @@ export const userMgr = {
             });
         },
 
-        /** 获取 OA 的 accessToken，过期时可用 refreshToken 换新 */
+        /** 获取 OA 的 token */
         getToken: async () => {
             try {
                 return await store.load<string>({
