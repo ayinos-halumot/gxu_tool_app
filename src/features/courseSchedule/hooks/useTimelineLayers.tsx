@@ -62,7 +62,13 @@ export function useTimelineLayers(
                 needShift: true,
                 showPreShiftItems: true,
                 isItemShow: (item, _day, week) => item.week === week && item.day === _day.isoWeekday(),
-                itemRender: item => <NewCourseItem item={item} onPress={() => onCoursePress(item)} />,
+                itemRender: item => (
+                    <NewCourseItem
+                        item={item}
+                        isRescheduled={item.raw.isRescheduled}
+                        onPress={() => onCoursePress(item)}
+                    />
+                ),
                 isItemStack: (a, b) => a.begin <= b.end && b.begin <= a.end,
                 stackRender: (items, day, _week, timeRange) => {
                     const parsedCourses = items.filter(i => i.raw).map(i => new CourseClass(i.raw));
@@ -80,6 +86,7 @@ export function useTimelineLayers(
                             course={parsedCourses}
                             activeCourse={activeKey}
                             timeRange={timeRange}
+                            showReschedule
                             onPress={c => onConflictPress(c, day)}
                         />
                     );

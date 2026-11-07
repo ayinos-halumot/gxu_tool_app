@@ -56,7 +56,11 @@ export const MainBottomSheet = ({
                 />
             )}
             {sheet.type === "courseDetail" && sheet.course && (
-                <CourseDetailSheet course={sheet.course} examInfo={courseExams} />
+                <CourseDetailSheet
+                    course={sheet.course}
+                    examInfo={courseExams}
+                    rescheduleClassId={sheet.course.isRescheduled ? sheet.course.classId : undefined}
+                />
             )}
             {sheet.type === "courseConflict" && (
                 <ConflictCourseSheet
