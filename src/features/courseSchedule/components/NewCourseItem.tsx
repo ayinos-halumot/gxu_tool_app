@@ -105,9 +105,7 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled}
                         />
                     )}
                     {(item.isShift || isRescheduled) && (
-                        <Text style={{color: theme.colors.warning, fontSize: 10, fontWeight: "bold"}}>
-                            {isRescheduled ? "（调）" : "(调) "}
-                        </Text>
+                        <Text style={styles.text}>{isRescheduled ? "（调）" : "(调) "}</Text>
                     )}
                     {item.title}
                 </Text>

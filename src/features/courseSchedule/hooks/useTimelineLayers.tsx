@@ -10,6 +10,7 @@ import {normalizeExam} from "@/features/courseSchedule/utils/normalizeExam.ts";
 import {HolidayRange} from "@/features/courseSchedule/hooks/detail/useHoliday.ts";
 import {HolidayItem} from "@/features/courseSchedule/components/HolidayItem.tsx";
 import type {CustomEventOccurrence} from "../type/customEvent";
+import {NewExamItem} from "@/features/courseSchedule/components/NewExamItem.tsx";
 
 interface TimelineSource {
     courses: ScheduleTableItem[];
@@ -101,7 +102,7 @@ export function useTimelineLayers(
                 avoidOverlap: true,
                 needShift: false, // 考试通常固定在特定日历日，不受普通调课影响
                 isItemShow: (item, _day, week) => item.week === week && item.day === _day.isoWeekday(),
-                itemRender: item => <NewCourseItem item={item} onPress={() => item.raw && onExamPress(item.raw)} />,
+                itemRender: item => <NewExamItem item={item} onPress={() => item.raw && onExamPress(item.raw)} />,
             });
         }
 
