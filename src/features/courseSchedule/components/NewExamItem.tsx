@@ -1,6 +1,6 @@
 import {StyleSheet} from "react-native";
 import {useCourseData} from "@/hooks/useCourseData.ts";
-import {ScheduleTableItem} from "@/components/tool/infoQuery/courseSchedule/CourseScheduleTable.tsx";
+import {ScheduleTableItem} from "@/features/courseSchedule/type/schedule.ts";
 import {memo, useMemo} from "react";
 import {Color} from "@/shared/color.ts";
 import {UnPressable} from "@/components/un-ui";
@@ -9,11 +9,11 @@ import {Text, useTheme} from "@rneui/themed";
 import {Icon} from "@/components/un-ui/Icon.tsx";
 import {useBlocksColor} from "@/features/courseSchedule/hooks/useBlocksColor.ts";
 import {useShallow} from "zustand/react/shallow";
-import {ExamInfo} from "@/type/infoQuery/exam/examInfo.ts";
+import {ExamWithMeta} from "@/features/examInfo/type/exam.types.ts";
 
 interface NewExamItemProps {
-    item: ScheduleTableItem<ExamInfo>;
-    onPress?: (item: ScheduleTableItem<ExamInfo>) => void;
+    item: ScheduleTableItem<ExamWithMeta>;
+    onPress?: (item: ScheduleTableItem<ExamWithMeta>) => void;
 }
 export const NewExamItem = memo(({item, onPress}: NewExamItemProps) => {
     const {store} = useCourseData();
@@ -82,7 +82,7 @@ export const NewExamItem = memo(({item, onPress}: NewExamItemProps) => {
             onPress={function () {
                 return onPress?.(item);
             }}>
-            <Flex direction="column" gap={2} style={{padding: 4, paddingTop: 10, height: "100%"}} align="center">
+            <Flex direction="column" gap={8} style={{padding: 4, paddingTop: 10, height: "100%"}} align="center">
                 <Text style={styles.badge}>考试</Text>
                 <Text style={styles.title}>{item.title}</Text>
                 {!!item.location && (
@@ -91,7 +91,7 @@ export const NewExamItem = memo(({item, onPress}: NewExamItemProps) => {
                         {"\n" + item.location.replace("-", "\n")}
                     </Text>
                 )}
-                {!!seat && <Text style={styles.meta}>{`${seat}`}</Text>}
+                {!!seat && <Text style={styles.meta}>座位{`${seat}`}</Text>}
             </Flex>
         </UnPressable>
     );
