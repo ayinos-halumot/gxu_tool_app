@@ -2,6 +2,7 @@ import {z} from "zod";
 
 const publicFeedbackItemSchema = z.object({
     id: z.number(),
+    userId: z.string(),
     type: z.string(),
     feature: z.string(),
     content: z.string(),
