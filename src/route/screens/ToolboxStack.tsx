@@ -171,7 +171,7 @@ export function ToolboxStack() {
             <Stack.Screen
                 name="phyExpScreen"
                 component={lazy(() =>
-                    import("@/screens/tool/jw/infoQuery/praticalCourse/PhyExpScreen.tsx").then(m => ({
+                    import("@/features/physicsExperiment/screen/PhyExpScreen.tsx").then(m => ({
                         default: m.PhyExpScreen,
                     })),
                 )}
