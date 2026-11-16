@@ -79,7 +79,7 @@ export function ToolboxStack() {
                         default: m.CourseScheduleQuery,
                     })),
                 )}
-                options={{title: "课表查询"}}
+                options={{title: "个人课表查询"}}
             />
             <Stack.Screen
                 name="classCourseSchedule"
