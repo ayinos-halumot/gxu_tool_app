@@ -6,15 +6,12 @@ import {isDeepStrictEqual} from "node:util";
 export const ROOT = path.resolve(fileURLToPath(new URL("../../", import.meta.url)));
 
 const COMMIT_SHA = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i;
+const ANDROID_APP_GRADLE = "android/app/build.gradle";
 const NATIVE_PATH =
     /^(?:android\/|ios\/|src\/pictures\/|app\.json$)|\.(?:java|kt|kts|c|cc|cpp|h|hpp|m|mm|aar|jar|so|png|jpe?g|gif|webp|svg|bmp|ico|avif|tiff?|tt[fc]|otf|woff2?)$/i;
-const DEPENDENCY_PATH =
-    /^(?:pnpm-lock\.yaml|yarn\.lock|package-lock\.json|npm-shrinkwrap\.json|pnpm-workspace\.yaml|\.npmrc|\.?pnpmfile\.cjs|react-native\.config\.[cm]?js|patches\/.*)$/;
+const DEPENDENCY_PATH = /^(?:pnpm-workspace\.yaml|\.npmrc|\.?pnpmfile\.cjs|react-native\.config\.[cm]?js|patches\/.*)$/;
+const NPM_DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 const PACKAGE_FIELDS = [
-    "dependencies",
-    "devDependencies",
-    "optionalDependencies",
-    "peerDependencies",
     "peerDependenciesMeta",
     "bundledDependencies",
     "bundleDependencies",
@@ -33,7 +30,7 @@ export function git(args) {
     });
 }
 
-// 只接受清单记录的完整提交。MR 基线仅用来在底包缺失时补充诊断。
+// 有底包记录时检查累计差异，旧底包使用 GitLab 提供的本次变更基线。
 export async function verifyOta(pkg, channel, loadManifest) {
     const issues = [];
     const appVersionCode = pkg.versionCode;
@@ -67,20 +64,44 @@ export async function verifyOta(pkg, channel, loadManifest) {
         issues.push(`无法读取 version.json：${error.message}`);
     }
 
-    const apkCommit = resolveCommit(entry?.apkCommit);
-    if (!apkCommit) {
+    const recordedCommit = entry?.apkCommit;
+    const hasRecordedCommit = recordedCommit != null && recordedCommit !== "";
+    const apkCommit = resolveCommit(recordedCommit);
+    if (hasRecordedCommit && !apkCommit) {
+        issues.push(`${channel}/${appVersionCode} 已登记的 apkCommit 无效或无法读取，请核对该记录`);
+    }
+    const baseVariable = changeBaseVariable(process.env);
+    const base = apkCommit || (baseVariable ? resolveCommit(process.env[baseVariable]) : null);
+    if (entry && !hasRecordedCommit && !base) {
         issues.push(
-            `${channel}/${appVersionCode} 的 apkCommit 缺失、无效或无法读取。请从底包构建记录补登记完整 Git SHA`,
+            `${channel}/${appVersionCode} 是旧底包，无法读取本次变更的比较基线（${baseVariable ?? "需要 MR 或 push 流水线"}）`,
         );
     }
-    const diagnosticBase = process.env.CI_MERGE_REQUEST_DIFF_BASE_SHA || process.env.CI_COMMIT_BEFORE_SHA;
-    const base = apkCommit || resolveCommit(diagnosticBase);
     if (base) checkChanges(pkg, base, issues);
+    let addedDependencies = [];
+    if (base) {
+        try {
+            addedDependencies = findAddedDependencies(pkg, entry, base);
+        } catch (error) {
+            issues.push(`无法比较 npm 依赖声明：${error.message}`);
+        }
+    }
 
     if (issues.length) {
         throw new Error(`预检发现 ${issues.length} 项问题：\n${issues.map(issue => `  - ${issue}`).join("\n")}`);
     }
-    return {manifest, entry, appVersionCode, apkCommit};
+    return {manifest, entry, appVersionCode, apkCommit, base, addedDependencies};
+}
+
+function changeBaseVariable(env) {
+    if (env.CI_PIPELINE_SOURCE === "merge_request_event") {
+        return env.CI_MERGE_REQUEST_TARGET_BRANCH_SHA
+            ? "CI_MERGE_REQUEST_TARGET_BRANCH_SHA"
+            : "CI_MERGE_REQUEST_DIFF_BASE_SHA";
+    }
+    if (env.CI_PIPELINE_SOURCE === "push") return "CI_COMMIT_BEFORE_SHA";
+    if (env.CI_PIPELINE_SOURCE === "parent_pipeline") return "OTA_PUSH_BEFORE_SHA";
+    return null;
 }
 
 function resolveCommit(value) {
@@ -90,6 +111,19 @@ function resolveCommit(value) {
         return resolved === value.toLowerCase() ? resolved : null;
     } catch {
         return null;
+    }
+}
+
+// 只放行 versionName 去掉 beta 后缀，整份 Gradle 文件的其他内容必须一致。
+function onlyRemovedGradleBetaSuffix(base, version) {
+    try {
+        const previous = git(["show", `${base}:${ANDROID_APP_GRADLE}`]);
+        const current = git(["show", `HEAD:${ANDROID_APP_GRADLE}`]);
+        const betaVersionName = /^([ \t]*versionName[ \t]+)(["'])(\d+\.\d+\.\d+)[ -]beta\2([ \t]*)$/im;
+        const oldVersion = previous.match(betaVersionName)?.[3];
+        return oldVersion === version && previous.replace(betaVersionName, "$1$2$3$2$4") === current;
+    } catch {
+        return false;
     }
 }
 
@@ -103,6 +137,10 @@ function checkChanges(pkg, base, issues) {
     }
 
     const native = changed.filter(file => NATIVE_PATH.test(file));
+    const gradleIndex = native.indexOf(ANDROID_APP_GRADLE);
+    if (gradleIndex !== -1 && onlyRemovedGradleBetaSuffix(base, pkg.version)) {
+        native.splice(gradleIndex, 1);
+    }
     if (native.length) {
         issues.push(`检测到原生改动，禁止发 OTA，请打包完整 APK：\n${native.map(file => `      ${file}`).join("\n")}`);
     }
@@ -128,4 +166,15 @@ function checkChanges(pkg, base, issues) {
             `无法确认依赖改动与现有 APK 兼容，请打包完整 APK：\n${dependencyChanges.map(file => `      ${file}`).join("\n")}`,
         );
     }
+}
+
+// 以上一次已发布 OTA 的依赖声明为准，已发布的依赖无需再次确认。
+function findAddedDependencies(pkg, entry, base) {
+    const ota = Array.isArray(entry?.ota) ? entry.ota : [];
+    const latest = ota.reduce((max, item) => (item && (!max || item.versionCode > max.versionCode) ? item : max), null);
+    const previousCommit = resolveCommit(latest?.commit) ?? base;
+    const previous = JSON.parse(git(["show", `${previousCommit}:package.json`]));
+    const names = value => NPM_DEPENDENCY_FIELDS.flatMap(field => Object.keys(value[field] ?? {}));
+    const before = new Set(names(previous));
+    return [...new Set(names(pkg))].filter(name => !before.has(name)).sort();
 }

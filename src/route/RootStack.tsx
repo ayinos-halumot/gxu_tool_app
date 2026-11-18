@@ -45,6 +45,16 @@ export function RootStack() {
                 )}
             />
             <Stack.Screen
+                name="myFeedbackList"
+                options={{title: "我的反馈"}}
+                initialParams={{mine: true}}
+                component={lazy(() =>
+                    import("@/features/feedback/screens/FeedbackListScreen.tsx").then(m => ({
+                        default: m.FeedbackListScreen,
+                    })),
+                )}
+            />
+            <Stack.Screen
                 name="feedbackDetail"
                 options={{title: "反馈详情"}}
                 component={lazy(() =>
