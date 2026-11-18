@@ -5,6 +5,7 @@ import {feedbackApi} from "@/features/backend/api/feedback.ts";
 import {MyFeedbackItemVM, PublicFeedbackItemVM} from "@/features/backend/api/feedbackSchema.ts";
 import {userMgr} from "@/js/mgr/user.ts";
 import dayjs from "dayjs";
+import {useTheme} from "@rneui/themed";
 
 const PAGE_SIZE = 10;
 
@@ -19,6 +20,7 @@ export function FeedbackListScreen() {
     const [loading, setLoading] = useState(true); // 首次加载中
     const [refreshing, setRefreshing] = useState(false); // 下拉刷新中
     const [loadingMore, setLoadingMore] = useState(false); // 上拉加载中
+    const {theme}=useTheme();
 
     // 页码和"是否还有下一页"用 ref：它们只参与逻辑判断，不需要触发渲染
     const pageRef = useRef(1);
@@ -67,7 +69,6 @@ export function FeedbackListScreen() {
     // 上拉加载下一页
     const loadMore = useCallback(async () => {
         if (loadingMoreRef.current || refreshing || !hasMoreRef.current) return;
-
         loadingMoreRef.current = true;
         setLoadingMore(true);
         try {
@@ -121,8 +122,8 @@ export function FeedbackListScreen() {
             }
             renderItem={({item}) => (
                 <Pressable
-                    onPress={() => navigation.navigate("feedbackDetail", {item})}
-                    style={{backgroundColor: "#fff", borderRadius: 12, padding: 16, marginBottom: 12}}>
+                    onPress={() => navigation.navigate("feedbackDetail", {item, mine})}
+                    style={{backgroundColor: theme.colors.background, borderRadius: 12, padding: 16, marginBottom: 12}}>
                     {/* 状态标签 */}
                     <Text
                         style={{
@@ -132,12 +133,12 @@ export function FeedbackListScreen() {
                             paddingHorizontal: 8,
                             paddingVertical: 2,
                             borderRadius: 4,
-                            backgroundColor: item.status === "accept" ? "#52c41a" : "#ff7875",
+                            backgroundColor: item.adminNote ? "#52c41a" : "#ff7875",
                         }}>
-                        {item.status === "accept" ? "已回复" : "待回复"}
+                        {item.adminNote ? "已回复" : "待回复"}
                     </Text>
                     {/* 反馈内容预览（最多 2 行） */}
-                    <Text numberOfLines={2} style={{fontSize: 18, color: "#333", marginTop: 8}}>
+                    <Text numberOfLines={2} style={{fontSize: 18, color: theme.colors.black, marginTop: 8}}>
                         {item.content}
                     </Text>
                     {/* 时间 */}

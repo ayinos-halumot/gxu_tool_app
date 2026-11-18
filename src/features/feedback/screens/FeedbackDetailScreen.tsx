@@ -2,6 +2,8 @@ import {ScrollView, Text, View} from "react-native";
 import {useRoute} from "@react-navigation/native";
 import {MyFeedbackItemVM, PublicFeedbackItemVM} from "@/features/backend/api/feedbackSchema.ts";
 import dayjs from "dayjs";
+import {useTheme} from "@rneui/themed";
+import {FeedbackProgress} from "@/features/feedback/components/FeedbackProgress.tsx";
 
 // 反馈类型 / 问题模块的中文标签（与提交表单的取值对应）
 const TYPE_LABELS: Record<string, string> = {
@@ -23,6 +25,8 @@ const FEATURE_LABELS: Record<string, string> = {
 export function FeedbackDetailScreen() {
     const route = useRoute<any>();
     const item: MyFeedbackItemVM & Partial<Pick<PublicFeedbackItemVM, "userId">> = route.params.item;
+    const replied = !!item.adminNote;
+    const {theme}=useTheme();
 
     return (
         <ScrollView style={{flex: 1}} contentContainerStyle={{padding: 16}}>
@@ -35,9 +39,9 @@ export function FeedbackDetailScreen() {
                         paddingHorizontal: 8,
                         paddingVertical: 2,
                         borderRadius: 4,
-                        backgroundColor: item.status === "accept" ? "#52c41a" : "#ff7875",
+                        backgroundColor: replied ? "#52c41a" : "#ff7875",
                     }}>
-                    {item.status === "accept" ? "已回复" : "待回复"}
+                    {replied ? "已回复" : "待回复"}
                 </Text>
                 <Text style={{marginLeft: 8, color: "#666", fontSize: 13}}>
                     {(TYPE_LABELS[item.type] ?? item.type) + " · " + (FEATURE_LABELS[item.feature] ?? item.feature)}
@@ -45,24 +49,24 @@ export function FeedbackDetailScreen() {
             </View>
 
             {/* 用户反馈内容 */}
-            <View style={{backgroundColor: "#fff", borderRadius: 12, padding: 16}}>
+            <View style={{backgroundColor: theme.colors.background, borderRadius: 12, padding: 16}}>
                 <Text style={{fontSize: 13, color: "#999", marginBottom: 6}}>
                     {item.userId ? `反馈内容 · 学号 ${item.userId}` : "反馈内容"}
                 </Text>
-                <Text style={{fontSize: 15, color: "#333", lineHeight: 22}}>{item.content}</Text>
+                <Text style={{fontSize: 15, color: theme.colors.grey2, lineHeight: 22}}>{item.content}</Text>
                 <Text style={{fontSize: 12, color: "#bbb", marginTop: 10}}>
                     {dayjs(item.createdAt).format("YYYY-MM-DD HH:mm")}
                 </Text>
             </View>
 
             {/* 管理员回复 */}
-            <View style={{backgroundColor: "#f6ffed", borderRadius: 12, padding: 16, marginTop: 12}}>
+            <View style={{backgroundColor: theme.colors.background, borderRadius: 12, padding: 16, marginTop: 12}}>
                 {item.adminNote ? (
                     <>
                         <Text style={{fontSize: 13, color: "#52c41a", marginBottom: 6}}>
                             开发者回复 · {dayjs(item.updatedAt).format("YYYY-MM-DD HH:mm")}
                         </Text>
-                        <Text style={{fontSize: 15, color: "#333", lineHeight: 22}}>{item.adminNote}</Text>
+                        <Text style={{fontSize: 15, color: theme.colors.grey2, lineHeight: 22}}>{item.adminNote}</Text>
                     </>
                 ) : (
                     <Text style={{fontSize: 14, color: "#999"}}>开发者尚未回复，请耐心等待</Text>
