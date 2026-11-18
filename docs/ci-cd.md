@@ -3,11 +3,8 @@
 ## 当前状态
 
 - 当前代码面向正式版 `2.2.0 / 20200`，`package.json` 和 Android 版本名统一为 `2.2.0`。
-- 正式版 OTA 的比较基线由 `OTA_RELEASE_BASE_SHA` 固定，当前取 `v2.1` 的提交 `a4a06769b6e6fa03771bcc65a5760149704fc060`
-  。发布新 APK 后应同步更新。
-- `beta-ota` 继续用于 beta 通道，待发布代码的版本名应包含 `beta`。
-- 目前只启用 OTA；`ota` / `apk` / `beta-apk` 的 job 已预留，分支创建后自动生效。
-- 发布 job 目前是 `when: manual`。验证通过后删掉这一行即可自动发布，并自动创建/更新 GitLab Release。
+- `beta-ota` 注入 Beta 通道，`ota` 注入正式通道。
+- 合并到受保护的发布分支后默认自动发布。新增直接 npm 依赖时，在发布子流水线里点 `publish_ota` 的运行按钮继续。
 
 ## 分支模型
 
@@ -25,22 +22,20 @@ main ──切出──> vX.X ──<── feature/fix
 
 ## 流水线
 
-| Job                | 触发              | 行为                                                       |
-| ------------------ | ----------------- | ---------------------------------------------------------- |
-| `verify_beta_ota`  | MR → `beta-ota`   | 构建 bundle、校验，不上传                                  |
-| `publish_beta_ota` | push → `beta-ota` | 上传 bundle、更新 `version.json`、创建 Release；当前为手动 |
-| `verify_ota`       | MR → `ota`        | 同上，release 通道                                         |
-| `publish_ota`      | push → `ota`      | 同上，release 通道；当前为手动                             |
+| Job                                          | 触发                             | 行为                                                        |
+|----------------------------------------------|--------------------------------|-----------------------------------------------------------|
+| `verify_ota`、`build_ota`                     | MR → `beta-ota` / `ota`        | 校验和试打包，在日志列出新增依赖                                          |
+| `prepare_ota_publish`、`ota_publish_pipeline` | push → 受保护的 `beta-ota` / `ota` | 预检后启动子流水线，根据依赖变化选择自动或手动发布                                 |
+| `build_ota`、`publish_ota`                    | 发布子流水线                         | 生成 bundle，发布时复查并上传 COS，更新 `version.json` 和 GitLab Release |
 
 校验内容包括：
 
-- `package.json.version` 与目标通道一致（含 `beta` 才是 beta 通道）。
+- `package.json.version` 使用纯版本号，由 CI 注入目标通道。
 - `version.json` 中必须已存在同 `versionCode` 的 APK 条目，且 `ori.official` 非空。
-- 比较 APK 基线与工作区，原生代码、图片、字体及原生依赖变化需要整包发布。
-- 允许同一 App 版本添加或移除 `beta` 后缀，以及已审阅的两个 adapters 入口更新。当前仅审阅 `@gxutool/adapters` 与
-  `gxu-tool-adapters` 对应的 `1.1.1` 包，其依赖仅限 `cheerio` 和 `zod`。
-- `package.json` 的其他字段、锁文件的其他依赖解析结果、Gradle 的其他内容仍须与基线一致。锁文件中的弃用提示可以变化。
-- 基线缺失或不可读取时停止发布。
+- 有可读的 `apkCommit` 时检查累计差异。旧 APK 未登记该字段时检查 MR 或 push 的差异。
+- 原生文件、图片、字体和原生构建配置变更仍会拦截。Gradle 仅移除 `versionName` 的 `beta` 后缀可以通过。
+- 已声明 npm 依赖的版本或下载地址变化，以及对应锁文件变化，允许自动发布。新增的直接依赖名会触发手动发布确认。优先与同通道、同
+  APK 版本的上一份已发布 OTA 比较依赖声明。
 - 新 OTA 的 `versionCode` 必须大于同版本下已有 OTA。
 - bundle 内容相同（`sha256`）时复用已有 OTA 条目，不重复追加。
 
@@ -81,24 +76,21 @@ main ──切出──> vX.X ──<── feature/fix
 ```bash
 pnpm i --frozen-lockfile
 
-# 只构建和校验，不上传
-node scripts/ci/publish-ota.mjs --channel release --dry-run --base a4a06769b6e6fa03771bcc65a5760149704fc060
+# 手动生成 bundle
+node scripts/ci/publish-ota.mjs --channel release --phase build
 
-# 真正上传并创建 Release（CI 外还需提供 CI_API_V4_URL、CI_PROJECT_ID、GITLAB_API_TOKEN）
-COS_BUCKET=xxx-1250000000 \
-COS_REGION=ap-guangzhou \
-COS_SECRET_ID=... \
-COS_SECRET_KEY=... \
-node scripts/ci/publish-ota.mjs --channel release --base a4a06769b6e6fa03771bcc65a5760149704fc060 --create-release
+# 用本地分支模拟正式版 MR 预检，生成发布计划
+CI_PIPELINE_SOURCE=merge_request_event \
+CI_MERGE_REQUEST_DIFF_BASE_SHA="$(git merge-base HEAD origin/ota)" \
+pnpm build-ota --channel release
 ```
-
-同版本的通道标识修复由兼容检查自动识别。正常发布应提供有效 APK 基线并保持检查开启。
 
 ## 常见问题
 
-- **通道不匹配**：`package.json` 的 version 必须含 `beta` 才会发 beta；否则请先修版本标识。
+- **通道不匹配**：核对目标分支和 `--channel`。
 - **找不到 APK 条目**：先发整包。OTA 不能先于对应 `versionCode` 的 APK 发布，否则没有客户端能收到。
-- **OTA 被拒绝**：检查是否改了原生代码、依赖、`src/pictures/` 或图片/字体。这些只能走整包。
+- **发布等待确认**：查看 `prepare_ota_publish` 日志中的新增 npm 依赖，确认后在子流水线运行 `publish_ota`。
+- **OTA 被拒绝**：检查原生代码、构建配置、`src/pictures/` 或图片、字体是否变化。
 - **CDN 缓存**：脚本会给 `version.json` 设置 `Cache-Control: no-cache`，但仍建议在腾讯云控制台刷新该路径。
 - **重复发布**：相同 bundle 会按 `sha256` 复用；如果只是想重试上传，直接重跑流水线即可。
 - **Release 401/403**：确认 job token 未被禁用；否则配置 `GITLAB_API_TOKEN`，并给 `api` 权限。发布者至少需要 Developer 角色。

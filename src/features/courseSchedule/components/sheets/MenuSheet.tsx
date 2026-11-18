@@ -21,7 +21,7 @@ export const MenuSheet = ({setSheet}: {setSheet: (s: SheetState) => void}) => {
     const authItems = [
         {label: "教务系统", icon: "school", auth: JWAuthState, screen: "jwAccount"},
         {label: "统一认证", icon: "shield-account", auth: unifiedAuthState, screen: "authAccount"},
-        {label: "考勤系统", icon: "clock-check", auth: attendanceAuthState, screen: "attendanceAccount"},
+        {label: "考勤系统", icon: "clock-check", auth: attendanceAuthState, screen: "attendanceSystemAccount"},
     ];
 
     const actionItems = [

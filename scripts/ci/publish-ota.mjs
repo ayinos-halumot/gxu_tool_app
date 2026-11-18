@@ -30,6 +30,8 @@ function parseArgs(argv) {
             result.phase = argv[(index += 1)];
         } else if (arg === "--desc") {
             result.desc = argv[(index += 1)];
+        } else if (arg === "--approve-new-dependencies") {
+            result.approveNewDependencies = true;
         } else if (arg === "--dry-run") {
             result.phase = "dry-run";
         } else if (arg === "--help" || arg === "-h") {
@@ -63,9 +65,10 @@ function printHelp() {
     console.log(`用法: node scripts/ci/publish-ota.mjs [选项]
 
   --channel beta|release   目标通道，默认取 OTA_CHANNEL 或 release
-  --phase verify           校验线上 APK 条目及 APK 构建提交
+  --phase verify           校验线上 APK 条目和本次发布的兼容性
   --phase build            注入通道并构建 bundle 和构建信息
   --phase publish          校验构建产物和 COS 源站清单，上传并创建或更新 Release
+  --approve-new-dependencies  手动确认本次新增的 npm 依赖（发布时使用）
   --dry-run                校验并构建，只生成本地发布计划（默认）
   --desc <text>            覆盖版本说明，默认取 MR 描述
   -h, --help               查看帮助`);
@@ -85,11 +88,20 @@ async function main() {
     if (phase === "publish" && !hasGitLabApi()) {
         throw new Error("缺少 GitLab API 配置，无法创建 Release");
     }
-    const {manifest, entry, appVersionCode, apkCommit} = await verifyOta(pkg, channel, () =>
+    const {manifest, entry, appVersionCode, apkCommit, base, addedDependencies} = await verifyOta(pkg, channel, () =>
         phase === "publish" ? getObjectJson(MANIFEST_KEY) : fetchJson(pkg.versionJsonUrl),
     );
-    console.log(`[OTA] ${channel}/${appVersionCode} 预检通过，底包提交 ${apkCommit}`);
-    if (phase === "verify") return;
+    const checkScope = apkCommit ? "底包累计检查" : "旧底包本次变更检查";
+    console.log(`[OTA] ${channel}/${appVersionCode} 预检通过，${checkScope}，比较基线 ${base}`);
+    const needsApproval = addedDependencies.length > 0;
+    if (needsApproval) console.log(`[OTA] 新增 npm 依赖，发布前需要手动确认：${addedDependencies.join("、")}`);
+    if (phase === "verify") {
+        if (process.env.CI_PIPELINE_SOURCE === "push") writePublishPipeline(needsApproval);
+        return;
+    }
+    if (phase === "publish" && needsApproval && !args.approveNewDependencies) {
+        throw new Error("发布复查发现尚未确认的 npm 依赖，禁止自动上传");
+    }
 
     if (phase === "dry-run") buildBundle(pkg, channel, commit);
     const bundle = fs.readFileSync(BUNDLE_PATH);
@@ -109,8 +121,9 @@ async function main() {
     // 重跑已上传的提交时补 Release。最新包同内容时也复用；回滚到更早内容则发新编号。
     const duplicate =
         otaList.find(item => item.commit === commit && item.sha256 === sha256) ??
-        (latest?.sha256 === sha256 ? latest : null);
-    if (phase === "publish" && !duplicate && process.env.CI_PIPELINE_SOURCE === "push") {
+        (!needsApproval && latest?.sha256 === sha256 ? latest : null);
+    const isBranchPublish = ["push", "parent_pipeline"].includes(process.env.CI_PIPELINE_SOURCE);
+    if (phase === "publish" && !duplicate && isBranchPublish) {
         const branch = process.env.CI_COMMIT_BRANCH;
         const remote = git(["ls-remote", "--exit-code", "origin", `refs/heads/${branch}`]).trim();
         if (remote.split("\t")[0] !== commit) {
@@ -168,6 +181,25 @@ async function main() {
         apkUrl: entry.ori.official,
     });
     console.log(`[Release] ${result.webUrl ?? result.tagName}`);
+}
+
+// GitLab 在 job 运行前决定是否手动执行，因此这里按预检结果生成发布子流水线。
+function writePublishPipeline(needsApproval) {
+    const command = 'node scripts/ci/publish-ota.mjs --channel "$OTA_CHANNEL" --phase publish';
+    const pipeline = {
+        include: [{local: "/.gitlab/ci/ota-jobs.yml"}],
+        stages: ["build", "publish"],
+        build_ota: {extends: ".ota_build"},
+        publish_ota: {
+            extends: ".ota_publish",
+            when: needsApproval ? "manual" : "on_success",
+            allow_failure: false,
+            script: [needsApproval ? `${command} --approve-new-dependencies` : command],
+        },
+    };
+    const output = path.join(ROOT, "dist", "ota-publish-pipeline.yml");
+    fs.mkdirSync(path.dirname(output), {recursive: true});
+    fs.writeFileSync(output, `${JSON.stringify(pipeline, null, 4)}\n`, "utf8");
 }
 
 function hashBundle(bundle) {
