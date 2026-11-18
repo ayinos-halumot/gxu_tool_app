@@ -9,13 +9,9 @@ const COMMIT_SHA = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/i;
 const ANDROID_APP_GRADLE = "android/app/build.gradle";
 const NATIVE_PATH =
     /^(?:android\/|ios\/|src\/pictures\/|app\.json$)|\.(?:java|kt|kts|c|cc|cpp|h|hpp|m|mm|aar|jar|so|png|jpe?g|gif|webp|svg|bmp|ico|avif|tiff?|tt[fc]|otf|woff2?)$/i;
-const DEPENDENCY_PATH =
-    /^(?:pnpm-lock\.yaml|yarn\.lock|package-lock\.json|npm-shrinkwrap\.json|pnpm-workspace\.yaml|\.npmrc|\.?pnpmfile\.cjs|react-native\.config\.[cm]?js|patches\/.*)$/;
+const DEPENDENCY_PATH = /^(?:pnpm-workspace\.yaml|\.npmrc|\.?pnpmfile\.cjs|react-native\.config\.[cm]?js|patches\/.*)$/;
+const NPM_DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
 const PACKAGE_FIELDS = [
-    "dependencies",
-    "devDependencies",
-    "optionalDependencies",
-    "peerDependencies",
     "peerDependenciesMeta",
     "bundledDependencies",
     "bundleDependencies",
@@ -82,11 +78,19 @@ export async function verifyOta(pkg, channel, loadManifest) {
         );
     }
     if (base) checkChanges(pkg, base, issues);
+    let addedDependencies = [];
+    if (base) {
+        try {
+            addedDependencies = findAddedDependencies(pkg, entry, base);
+        } catch (error) {
+            issues.push(`无法比较 npm 依赖声明：${error.message}`);
+        }
+    }
 
     if (issues.length) {
         throw new Error(`预检发现 ${issues.length} 项问题：\n${issues.map(issue => `  - ${issue}`).join("\n")}`);
     }
-    return {manifest, entry, appVersionCode, apkCommit, base};
+    return {manifest, entry, appVersionCode, apkCommit, base, addedDependencies};
 }
 
 function changeBaseVariable(env) {
@@ -96,6 +100,7 @@ function changeBaseVariable(env) {
             : "CI_MERGE_REQUEST_DIFF_BASE_SHA";
     }
     if (env.CI_PIPELINE_SOURCE === "push") return "CI_COMMIT_BEFORE_SHA";
+    if (env.CI_PIPELINE_SOURCE === "parent_pipeline") return "OTA_PUSH_BEFORE_SHA";
     return null;
 }
 
@@ -161,4 +166,15 @@ function checkChanges(pkg, base, issues) {
             `无法确认依赖改动与现有 APK 兼容，请打包完整 APK：\n${dependencyChanges.map(file => `      ${file}`).join("\n")}`,
         );
     }
+}
+
+// 以上一次已发布 OTA 的依赖声明为准，已发布的依赖无需再次确认。
+function findAddedDependencies(pkg, entry, base) {
+    const ota = Array.isArray(entry?.ota) ? entry.ota : [];
+    const latest = ota.reduce((max, item) => (item && (!max || item.versionCode > max.versionCode) ? item : max), null);
+    const previousCommit = resolveCommit(latest?.commit) ?? base;
+    const previous = JSON.parse(git(["show", `${previousCommit}:package.json`]));
+    const names = value => NPM_DEPENDENCY_FIELDS.flatMap(field => Object.keys(value[field] ?? {}));
+    const before = new Set(names(previous));
+    return [...new Set(names(pkg))].filter(name => !before.has(name)).sort();
 }
