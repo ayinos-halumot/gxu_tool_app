@@ -8,6 +8,9 @@ import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {RescheduleNotificationScreen} from "@/features/notification/screen/RescheduleNotificationScreen.tsx";
 
 const Stack = createNativeStackNavigator();
+const TodoHomeScreen = lazy(() =>
+    import("@/features/todoList/screens/TodoHomeScreen").then(m => ({default: m.TodoHomeScreen})),
+);
 
 /** 空闲教室第一屏的 header：跳转缓存管理。定义在组件外，避免每次渲染生成新的组件类型。 */
 function emptyClassroomOptions({navigation}: {navigation: NativeStackNavigationProp<ParamListBase>}) {
@@ -72,6 +75,11 @@ export function ToolboxStack() {
             />
 
             {/*  工具  */}
+            <Stack.Screen
+                name="TodoHome"
+                component={TodoHomeScreen}
+                options={{title: "待办事项", headerRight: () => null}}
+            />
             <Stack.Screen
                 name="courseScheduleQuery"
                 component={lazy(() =>
