@@ -1,24 +1,24 @@
 import {useState} from "react";
-import {ActivityIndicator, ScrollView, StyleSheet, ToastAndroid, View} from "react-native";
-import {UnPressable, UnText} from "@/components/un-ui";
+import {ActivityIndicator, ScrollView, StyleSheet, View} from "react-native";
+import {useNavigation, type NavigationProp} from "@react-navigation/native";
+import {UnText} from "@/components/un-ui";
 import {BottomActionBar} from "../components/BottomActionBar";
 import {CreateListSheet} from "../components/CreateListSheet";
 import {TodoListRow} from "../components/TodoListRow";
+import {TodoLoadError} from "../components/TodoLoadError";
 import {TodoSectionCard} from "../components/TodoSectionCard";
 import {useTodoLists} from "../hooks/useTodoLists";
-import {TODO_SIZE, TODO_SPACE, TODO_TEXT, useTodoSurface} from "../theme/useTodoSurface";
-import type {TodoListTarget} from "../type/todo";
+import {TODO_SPACE, TODO_TEXT, useTodoSurface} from "../theme/useTodoSurface";
+import type {TodoListTarget, TodoStackParams} from "../type/todo";
 import {SMART_LISTS} from "../utils/todoPresets";
 
 export function TodoHomeScreen() {
     const surface = useTodoSurface();
+    const navigation = useNavigation<NavigationProp<TodoStackParams>>();
     const {overview, loading, error, saving, reload, createList} = useTodoLists();
     const [sheetVisible, setSheetVisible] = useState(false);
 
-    // 二期在此接入 TodoListDetail，统一接收 TodoListTarget。
-    const handleSelectList: (target: TodoListTarget) => void = () => {
-        ToastAndroid.show("任务管理页开发中", ToastAndroid.SHORT);
-    };
+    const handleSelectList = (target: TodoListTarget) => navigation.navigate("TodoListDetail", target);
 
     return (
         <View style={{flex: 1}}>
@@ -34,25 +34,7 @@ export function TodoHomeScreen() {
                         paddingBottom: TODO_SPACE.xl,
                     }}>
                     <TodoSectionCard surface={surface}>
-                        {error && (
-                            <View style={{padding: TODO_SPACE.lg}}>
-                                <UnText accessibilityLiveRegion="polite" color={surface.danger} size={TODO_TEXT.body}>
-                                    {error}
-                                </UnText>
-                                <UnPressable
-                                    accessibilityRole="button"
-                                    onPress={reload}
-                                    style={{
-                                        minHeight: TODO_SIZE.choice,
-                                        justifyContent: "center",
-                                        alignSelf: "flex-start",
-                                    }}>
-                                    <UnText color={surface.action} size={TODO_TEXT.body} weight="600">
-                                        重试
-                                    </UnText>
-                                </UnPressable>
-                            </View>
-                        )}
+                        {error && <TodoLoadError message={error} surface={surface} onRetry={reload} />}
                         {overview && (
                             <>
                                 {SMART_LISTS.map(({key, title, icon}) => (

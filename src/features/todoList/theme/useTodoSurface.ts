@@ -14,6 +14,11 @@ export const TODO_SIZE = {
     icon: 20,
     smallIcon: 16,
 } as const;
+export const TODO_SHEET = {
+    padding: TODO_SPACE.lg,
+    borderTopLeftRadius: TODO_RADIUS.lg,
+    borderTopRightRadius: TODO_RADIUS.lg,
+} as const;
 
 /** 统一计算卡片、底栏与表单的表面及文字色，兼顾壁纸、自定义主题色和深浅模式。 */
 export function useTodoSurface() {
@@ -28,10 +33,13 @@ export function useTodoSurface() {
         const base = isLight ? colors.background : Color.mix(colors.background, colors.grey5, 0.38);
         const card = Color.mix(base, colors.primary, 0.06);
         const bar = Color.mix(base, colors.primary, 0.1);
-        const action = Color.mix(colors.primary, colors.black, 0.8).rgbaString;
+        // Color.mix 的比例属于第二个参数。以正文色为底，按比例混入主题色。
+        const action = Color.mix(colors.black, colors.primary, 0.2).rgbaString;
         const divider = Color(colors.black).setAlpha(isLight ? 0.18 : 0.28).rgbaString;
 
+        const textSecondary = isLight ? colors.grey1 : colors.grey0;
         return {
+            isLight,
             primary: colors.primary,
             action,
             cardBg: card.setAlpha(0.8 + 0.16 * opacity).rgbaString,
@@ -40,7 +48,9 @@ export function useTodoSurface() {
             fieldBg: Color.mix(base, colors.black, 0.05).rgbaString,
             divider,
             textPrimary: colors.black,
-            textSecondary: isLight ? colors.grey1 : colors.grey0,
+            textSecondary,
+            completed: textSecondary,
+            overdue: isLight ? "#861F2A" : "#FFC4C8",
             danger: isLight ? "#861F2A" : "#FFC4C8",
             accents: {
                 my_day: isLight ? "#A65D11" : "#FBBF24",
@@ -49,7 +59,7 @@ export function useTodoSurface() {
             },
             badge(accent: string) {
                 return {
-                    foreground: Color.mix(accent, colors.black, 0.68).rgbaString,
+                    foreground: Color.mix(colors.black, accent, 0.32).rgbaString,
                     background: Color(accent).setAlpha(isLight ? 0.14 : 0.22).rgbaString,
                 };
             },

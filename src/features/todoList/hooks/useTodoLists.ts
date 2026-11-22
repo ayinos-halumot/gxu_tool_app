@@ -1,8 +1,7 @@
-import {useFocusEffect} from "@react-navigation/native";
 import {useCallback, useRef, useState} from "react";
-import {AppState} from "react-native";
 import * as todoRepo from "../repo/todoRepo";
 import type {CreateTodoListInput, TodoOverview} from "../type/todo";
+import {useTodoRefresh} from "./useTodoRefresh";
 
 /** 管理总览读写状态。页面聚焦、应用回前台和跨日时刷新未完成数。 */
 export function useTodoLists() {
@@ -27,29 +26,10 @@ export function useTodoLists() {
         }
     }, []);
 
-    useFocusEffect(
-        useCallback(() => {
-            let midnightTimer: ReturnType<typeof setTimeout>;
-
-            function refresh() {
-                clearTimeout(midnightTimer);
-                reload();
-                const tomorrow = new Date();
-                tomorrow.setHours(24, 0, 0, 0);
-                midnightTimer = setTimeout(refresh, Math.max(1, tomorrow.getTime() - Date.now()));
-            }
-
-            refresh();
-            const subscription = AppState.addEventListener("change", state => {
-                if (state === "active") refresh();
-            });
-            return () => {
-                subscription.remove();
-                clearTimeout(midnightTimer);
-                currentRead.current += 1;
-            };
-        }, [reload]),
-    );
+    const invalidate = useCallback(() => {
+        currentRead.current += 1;
+    }, []);
+    useTodoRefresh(reload, invalidate);
 
     /** 成功后立即展示已保存的列表。后续读库失败会由总览重试入口处理。 */
     async function createList(input: CreateTodoListInput): Promise<boolean> {
