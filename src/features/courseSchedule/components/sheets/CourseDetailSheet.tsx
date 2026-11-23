@@ -174,6 +174,7 @@ export function CourseDetailSheet({rescheduleClassId, ...props}: Props) {
                             label="选课情况"
                             value={`${enrollmentCount} 人 / ${seatCount} 座位 · 理论满座率 ${occupancyLabel}`}
                         />
+                        {/*<ScoreAccountSheet />*/}
                     </Flex>
                 </Flex>
                 <TeacherSheet
