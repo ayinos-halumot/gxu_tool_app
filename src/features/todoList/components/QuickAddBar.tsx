@@ -2,7 +2,7 @@ import {useRef, useState} from "react";
 import {Keyboard, StyleSheet, TextInput, View} from "react-native";
 import {UnBottomSheet, UnText} from "@/components/un-ui";
 import {TODO_RADIUS, TODO_SHEET, TODO_SIZE, TODO_SPACE, TODO_TEXT, type TodoSurface} from "../theme/useTodoSurface";
-import {createTodoItemSchema, type CreateTodoItemInput} from "../type/todo";
+import {type CreateTodoItemInput, createTodoItemSchema} from "../type/todo";
 import {formatTodoDue} from "../utils/todoDates";
 import {DueDateField} from "./DueDateField";
 import {TodoAction} from "./TodoAction";
@@ -12,11 +12,13 @@ type Props = {
     now: Date;
     saving: boolean;
     surface: TodoSurface;
+    onClose: () => void;
     onSubmit: (input: CreateTodoItemInput) => Promise<boolean>;
 };
 
-/** 回车或点击加号添加事项，成功后才清空表单。 */
-export function QuickAddBar({importantByDefault, now, saving, surface, onSubmit}: Props) {
+/** 使用可滚动底部弹层承载输入与日期，保存失败时保留草稿。 */
+export function QuickAddBar({importantByDefault, now, saving, surface, onClose, onSubmit}: Props) {
+    const input = useRef<TextInput>(null);
     const [title, setTitle] = useState("");
     const [dueAt, setDueAt] = useState<Date | null>(null);
     const [starred, setStarred] = useState(false);
@@ -25,6 +27,11 @@ export function QuickAddBar({importantByDefault, now, saving, surface, onSubmit}
     const submitting = useRef(false);
     const isImportant = importantByDefault || starred;
     const dateLabel = dueAt ? formatTodoDue(dueAt, now) : "截止日期";
+
+    function close() {
+        Keyboard.dismiss();
+        onClose();
+    }
 
     async function submit() {
         if (saving || submitting.current) return;
@@ -36,18 +43,23 @@ export function QuickAddBar({importantByDefault, now, saving, surface, onSubmit}
         submitting.current = true;
         setError(null);
         try {
-            if (await onSubmit(result.data)) {
-                setTitle("");
-                setDueAt(null);
-                setStarred(false);
-            } else setError("添加失败，请重试");
+            if (await onSubmit(result.data)) close();
+            else setError("添加失败，请重试");
         } finally {
             submitting.current = false;
         }
     }
 
     return (
-        <View style={[styles.bar, {borderTopColor: surface.divider, backgroundColor: surface.barBg}]}>
+        <UnBottomSheet
+            isVisible
+            useDefaultContainer={false}
+            containerStyle={[TODO_SHEET, {backgroundColor: surface.sheetBg, gap: TODO_SPACE.xs}]}
+            modalProps={{onShow: () => input.current?.focus()}}
+            scrollViewProps={{keyboardShouldPersistTaps: "handled"}}
+            onBackdropPress={() => {
+                if (!submitting.current) close();
+            }}>
             {error && (
                 <UnText size={TODO_TEXT.meta} color={surface.danger} accessibilityLiveRegion="polite">
                     {error}
@@ -55,6 +67,7 @@ export function QuickAddBar({importantByDefault, now, saving, surface, onSubmit}
             )}
             <View style={{flexDirection: "row", alignItems: "center", gap: TODO_SPACE.xs}}>
                 <TextInput
+                    ref={input}
                     accessibilityLabel="事项标题"
                     placeholder="添加事项"
                     placeholderTextColor={surface.textSecondary}
@@ -71,8 +84,8 @@ export function QuickAddBar({importantByDefault, now, saving, surface, onSubmit}
                     onSubmitEditing={submit}
                 />
                 <TodoAction
-                    label="添加事项"
-                    icon="plus"
+                    label="创建事项"
+                    icon="check"
                     selected
                     surface={surface}
                     disabled={saving || !title.trim()}
@@ -85,10 +98,11 @@ export function QuickAddBar({importantByDefault, now, saving, surface, onSubmit}
                     icon="calendar-outline"
                     surface={surface}
                     disabled={saving}
-                    selected={dueAt !== null}
+                    selected={dateOpen || dueAt !== null}
+                    accessibilityState={{expanded: dateOpen}}
                     onPress={() => {
-                        Keyboard.dismiss();
-                        setDateOpen(true);
+                        if (!dateOpen) Keyboard.dismiss();
+                        setDateOpen(!dateOpen);
                     }}>
                     {dateLabel}
                 </TodoAction>
@@ -103,29 +117,22 @@ export function QuickAddBar({importantByDefault, now, saving, surface, onSubmit}
                 />
             </View>
             {dateOpen && (
-                <UnBottomSheet
-                    isVisible
-                    useDefaultContainer={false}
-                    onBackdropPress={() => setDateOpen(false)}
-                    containerStyle={[TODO_SHEET, {backgroundColor: surface.sheetBg}]}>
-                    <DueDateField
-                        value={dueAt}
-                        now={now}
-                        surface={surface}
-                        disabled={saving}
-                        onChange={value => {
-                            setDueAt(value);
-                            setDateOpen(false);
-                        }}
-                    />
-                </UnBottomSheet>
+                <DueDateField
+                    value={dueAt}
+                    now={now}
+                    surface={surface}
+                    disabled={saving}
+                    onChange={value => {
+                        setDueAt(value);
+                        setDateOpen(false);
+                    }}
+                />
             )}
-        </View>
+        </UnBottomSheet>
     );
 }
 
 const styles = StyleSheet.create({
-    bar: {paddingHorizontal: TODO_SPACE.lg, paddingTop: TODO_SPACE.sm, borderTopWidth: StyleSheet.hairlineWidth},
     input: {
         flex: 1,
         minHeight: TODO_SIZE.choice,

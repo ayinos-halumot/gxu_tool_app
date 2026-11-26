@@ -67,4 +67,6 @@ export function useTodoSurface() {
     }, [theme, bgOpacity]);
 }
 
-export type TodoSurface = ReturnType<typeof useTodoSurface>;
+export type TodoSurface = ReturnType<typeof useTodoSurface> & {
+    selectedAction?: {background: string; foreground: string};
+};

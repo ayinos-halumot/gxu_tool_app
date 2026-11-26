@@ -1,5 +1,5 @@
 import type {ComponentProps, PropsWithChildren} from "react";
-import {StyleSheet, type PressableProps} from "react-native";
+import {type PressableProps, StyleSheet} from "react-native";
 import {Icon, UnPressable, UnText} from "@/components/un-ui";
 import {TODO_RADIUS, TODO_SIZE, TODO_SPACE, TODO_TEXT, type TodoSurface} from "../theme/useTodoSurface";
 
@@ -16,7 +16,8 @@ type Props = PropsWithChildren<
 
 /** 共用任务行、底栏和表单的按压区，图标按钮保留完整的触控面积。 */
 export function TodoAction({label, surface, icon, color, selected, children, ...props}: Props) {
-    const ink = color ?? (props.disabled ? surface.completed : surface.action);
+    const selection = selected && !props.disabled ? surface.selectedAction : undefined;
+    const ink = color ?? selection?.foreground ?? (props.disabled ? surface.completed : surface.action);
     return (
         <UnPressable
             accessibilityRole="button"
@@ -26,7 +27,7 @@ export function TodoAction({label, surface, icon, color, selected, children, ...
             style={[
                 styles.button,
                 children != null && {paddingHorizontal: TODO_SPACE.sm},
-                selected && {backgroundColor: surface.badge(surface.primary).background},
+                selected && {backgroundColor: selection?.background ?? surface.badge(surface.primary).background},
             ]}>
             {icon && <Icon name={icon} size={TODO_SIZE.icon} color={ink} />}
             {children != null && (

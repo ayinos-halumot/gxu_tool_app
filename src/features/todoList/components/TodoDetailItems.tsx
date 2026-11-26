@@ -1,7 +1,6 @@
 import {useState} from "react";
-import {SectionList, View} from "react-native";
-import {UnText} from "@/components/un-ui";
-import {TODO_SPACE, TODO_TEXT, type TodoSurface} from "../theme/useTodoSurface";
+import {SectionList, StyleSheet, View} from "react-native";
+import {TODO_SIZE, TODO_SPACE, type TodoSurface} from "../theme/useTodoSurface";
 import type {TodoItem} from "../type/todo";
 import {TodoAction} from "./TodoAction";
 import {TodoItemRow} from "./TodoItemRow";
@@ -31,22 +30,24 @@ export function TodoDetailItems({items, now, surface, showList, disabled, onEdit
     return (
         <SectionList
             style={{flex: 1}}
-            contentContainerStyle={{padding: TODO_SPACE.lg}}
+            contentContainerStyle={{padding: TODO_SPACE.lg, paddingBottom: TODO_SIZE.choice + TODO_SPACE.xl * 2}}
             sections={sections}
             keyboardShouldPersistTaps="handled"
             stickySectionHeadersEnabled={false}
             keyExtractor={item => String(item.id)}
+            ItemSeparatorComponent={
+                <View style={{height: StyleSheet.hairlineWidth, backgroundColor: surface.divider}} />
+            }
             renderSectionHeader={({section}) => {
-                if (section.key === "active" && active.length === 0) {
-                    return (
-                        <UnText size={TODO_TEXT.body} color={surface.textSecondary} style={{padding: TODO_SPACE.lg}}>
-                            {completed.length ? "没有未完成事项" : "还没有事项，试着添加一条"}
-                        </UnText>
-                    );
-                }
                 if (section.key !== "completed" || completed.length === 0) return null;
                 return (
-                    <View style={{alignItems: "flex-start", paddingTop: TODO_SPACE.sm}}>
+                    <View
+                        style={{
+                            alignItems: "flex-start",
+                            marginTop: TODO_SPACE.sm,
+                            borderTopColor: surface.divider,
+                            borderTopWidth: active.length ? StyleSheet.hairlineWidth : 0,
+                        }}>
                         <TodoAction
                             label={completedLabel}
                             surface={surface}

@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {ActivityIndicator, ScrollView, StyleSheet, View} from "react-native";
-import {useNavigation, type NavigationProp} from "@react-navigation/native";
+import {type NavigationProp, useNavigation} from "@react-navigation/native";
 import {UnText} from "@/components/un-ui";
 import {BottomActionBar} from "../components/BottomActionBar";
 import {CreateListSheet} from "../components/CreateListSheet";
@@ -30,7 +30,6 @@ export function TodoHomeScreen() {
                 <ScrollView
                     style={{flex: 1}}
                     contentContainerStyle={{
-                        padding: TODO_SPACE.lg,
                         paddingBottom: TODO_SPACE.xl,
                     }}>
                     <TodoSectionCard surface={surface}>
@@ -56,17 +55,6 @@ export function TodoHomeScreen() {
                                         marginVertical: TODO_SPACE.xs,
                                     }}
                                 />
-                                <UnText
-                                    accessibilityRole="header"
-                                    size={TODO_TEXT.caption}
-                                    color={surface.textSecondary}
-                                    style={{
-                                        paddingHorizontal: TODO_SPACE.lg,
-                                        paddingTop: TODO_SPACE.sm,
-                                        paddingBottom: TODO_SPACE.xs,
-                                    }}>
-                                    我的列表
-                                </UnText>
                                 {overview.lists.map(list => (
                                     <TodoListRow
                                         key={list.id}

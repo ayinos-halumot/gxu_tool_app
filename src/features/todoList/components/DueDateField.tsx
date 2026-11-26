@@ -1,10 +1,9 @@
 import {useState} from "react";
 import {Keyboard, View} from "react-native";
-import DateTimePicker, {useDefaultStyles, type DateType} from "react-native-ui-datepicker";
+import DateTimePicker, {type DateType, useDefaultStyles} from "react-native-ui-datepicker";
 import "dayjs/locale/zh-cn";
-import {UnText} from "@/components/un-ui";
-import {TODO_SPACE, TODO_TEXT, type TodoSurface} from "../theme/useTodoSurface";
-import {endOfTodoDay, formatTodoDue, quickDueDates, todoDayKey} from "../utils/todoDates";
+import {TODO_SPACE, type TodoSurface} from "../theme/useTodoSurface";
+import {endOfTodoDay, quickDueDates, todoDayKey} from "../utils/todoDates";
 import {TodoAction} from "./TodoAction";
 
 type Props = {
@@ -35,9 +34,6 @@ export function DueDateField({value, now, surface, disabled, onChange}: Props) {
 
     return (
         <View style={{gap: TODO_SPACE.xs}}>
-            <UnText size={TODO_TEXT.meta} color={surface.textSecondary}>
-                {value ? `截止日期 · ${formatTodoDue(value, now)}` : "截止日期"}
-            </UnText>
             <View style={{flexDirection: "row", flexWrap: "wrap", gap: TODO_SPACE.xs}}>
                 {quickDueDates(now).map(({label, date}) => {
                     const selected = !showCalendar && selectedDay === todoDayKey(date);
