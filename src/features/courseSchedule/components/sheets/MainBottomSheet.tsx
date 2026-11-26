@@ -10,7 +10,6 @@ import {ConflictCourseSheet} from "@/features/courseSchedule/components/Conflict
 import {CustomEventsSheet} from "./CustomEventsSheet";
 import {ExamSheet} from "./ExamSheet";
 import type {useCustomEvents} from "../../hooks/useCustomEvents";
-import {Reschedule} from "gxu-tool-adapters/jw";
 
 interface Props {
     sheet: SheetState;
@@ -21,7 +20,6 @@ interface Props {
     year: number;
     term: 1 | 2;
     weekCount: number;
-    reschedules: Record<string, Reschedule[]>;
 }
 
 export const MainBottomSheet = ({
@@ -33,7 +31,6 @@ export const MainBottomSheet = ({
     year,
     term,
     weekCount,
-    reschedules,
 }: Props) => {
     const courseExams = useMemo(() => {
         if (sheet.type !== "courseDetail" || !sheet.course || !examInfo) return [];
