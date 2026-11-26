@@ -1,7 +1,7 @@
 {
     "name": "gxu_tool_app",
-    "version": "2.2.0",
-    "versionCode": 20200,
+    "version": "2.3.0",
+    "versionCode": 20300,
     "versionJsonUrl": "https://file.unde.site/GxuToolApp/version.json",
     "private": true,
     "scripts": {
