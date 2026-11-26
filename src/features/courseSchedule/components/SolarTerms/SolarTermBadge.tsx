@@ -3,42 +3,61 @@ import {AppState, Pressable, Text} from "react-native";
 import {useFocusEffect} from "@react-navigation/native";
 import {Icon} from "@/components/un-ui/Icon";
 import {mmkv} from "@/store/mmkv";
-import {beijingDate, solarCalendar, termColors} from "./solarTerms";
+import {beijingDate, getCachedSolarTerm, getSolarTermName, loadSolarTerm, type SolarTerm, termColors,} from "./solarTerms";
 import {SolarTermsModal} from "./SolarTermsModal";
 
 const lastShown = "solarTerms.lastShownDate";
 
 export function SolarTermBadge() {
-    const [day, setDay] = useState(() => beijingDate());
-    const [openDay, setOpenDay] = useState<string>();
-    const term = solarCalendar[day];
+    const [term, setTerm] = useState<SolarTerm | null>(() => {
+        const name = getSolarTermName(beijingDate());
+        return name ? getCachedSolarTerm(name) : null;
+    });
+    const [visible, setVisible] = useState(false);
 
     useFocusEffect(
         useCallback(() => {
-            let midnight: ReturnType<typeof setTimeout>;
-            function refresh(allowPopup: boolean) {
-                clearTimeout(midnight);
-                const now = Date.now();
-                const today = beijingDate(now);
-                setDay(today);
-                if (allowPopup && solarCalendar[today] && mmkv.getString(lastShown) !== today) {
-                    setOpenDay(today);
+            let cancelled = false;
+            let isForeground = AppState.currentState === "active";
+
+            function applyTerm(today: string, value: SolarTerm | null) {
+                setTerm(value);
+                if (value && isForeground && mmkv.getString(lastShown) !== today) {
+                    setVisible(true);
                 }
-                const nextMidnight = Date.parse(today + "T00:00:00+08:00") + 86_400_000;
-                midnight = setTimeout(() => refresh(false), nextMidnight - now);
             }
-            refresh(AppState.currentState === "active");
+
+            async function refresh() {
+                const today = beijingDate();
+                const termName = getSolarTermName(today);
+                if (!termName) {
+                    setTerm(null);
+                    return;
+                }
+
+                const cached = getCachedSolarTerm(termName);
+                if (cached) {
+                    applyTerm(today, cached);
+                }
+
+                const loaded = await loadSolarTerm(today, termName);
+                if (cancelled) return;
+                applyTerm(today, loaded);
+            }
+
+            refresh();
             const subscription = AppState.addEventListener("change", state => {
-                if (state === "active") refresh(true);
-                else {
-                    clearTimeout(midnight);
-                    setOpenDay(undefined);
+                isForeground = state === "active";
+                if (isForeground) {
+                    refresh();
+                } else {
+                    setVisible(false);
                 }
             });
             return () => {
+                cancelled = true;
                 subscription.remove();
-                clearTimeout(midnight);
-                setOpenDay(undefined);
+                setVisible(false);
             };
         }, []),
     );
@@ -51,7 +70,7 @@ export function SolarTermBadge() {
                 accessibilityRole="button"
                 accessibilityLabel={`查看${term.name}节气介绍`}
                 hitSlop={{top: 10, bottom: 10, left: 3, right: 3}}
-                onPress={() => setOpenDay(day)}
+                onPress={() => setVisible(true)}
                 style={{
                     flexDirection: "row",
                     alignItems: "center",
@@ -68,9 +87,9 @@ export function SolarTermBadge() {
             </Pressable>
             <SolarTermsModal
                 term={term}
-                visible={openDay === day}
-                onShow={() => mmkv.set(lastShown, day)}
-                onClose={() => setOpenDay(undefined)}
+                visible={visible}
+                onShow={() => mmkv.set(lastShown, beijingDate())}
+                onClose={() => setVisible(false)}
             />
         </>
     );
