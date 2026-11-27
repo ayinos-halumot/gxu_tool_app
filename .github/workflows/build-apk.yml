@@ -1,0 +1,61 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: |
+          # .npmrc 引用了 ${GITLAB_NPM_TOKEN}，CI 没有该变量会干扰拉包；实测包仓库匿名可下载，这里去掉鉴权行
+          sed -i '/_authToken/d' .npmrc
+          pnpm install --no-frozen-lockfile || {
+            echo "::warning::direct install failed, falling back to vendored adapter tarball"
+            mkdir -p vendor
+            curl -fsSL "https://gitlab.unde.site/api/v4/projects/86/packages/npm/@gxutool/adapters/-/@gxutool/adapters-1.2.1.tgz" -o vendor/adapters-1.2.1.tgz
+            node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.devDependencies['gxu-tool-adapters']='file:./vendor/adapters-1.2.1.tgz';fs.writeFileSync('package.json',JSON.stringify(p,null,4));"
+            pnpm install --no-frozen-lockfile
+          }
+
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 14

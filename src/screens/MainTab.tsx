@@ -2,52 +2,59 @@ import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {Icon} from "@/components/un-ui/Icon.tsx";
 import {SettingStack} from "@/route/screens/SettingStack.tsx";
 import {ToolboxStack} from "@/route/screens/ToolboxStack.tsx";
-import {Color} from "@/shared/color.ts";
-import {Button, useTheme} from "@rneui/themed";
+import {useTheme} from "@rneui/themed";
 import {HomeStack} from "@/route/screens/HomeStack.tsx";
 import {useWebView} from "@/hooks/app.ts";
-import {useUserConfig} from "@/hooks/useUserConfig.ts";
+import {FloatingTabBar} from "@/components/app/FloatingTabBar.tsx";
+import {radius, spacing, typography} from "@/shared/md3.ts";
+import {Pressable, Text} from "react-native";
 
 const Tab = createBottomTabNavigator();
 
 export default function MainTab() {
     const {theme} = useTheme();
-    const {store} = useUserConfig();
-    const bgOpacity = store(s => s.theme.bgOpacity);
     const {openInJw} = useWebView();
-    const headerRightEle = () => {
-        return (
-            <Button
-                type="clear"
-                containerStyle={{marginRight: 10}}
-                onPress={() => {
-                    openInJw("/xtgl/index_initMenu.html");
+
+    /** 顶栏右侧「打开教务」：MD3 文字按钮，按下有 state layer */
+    const headerRightEle = () => (
+        <Pressable
+            onPress={() => openInJw("/xtgl/index_initMenu.html")}
+            style={({pressed}) => ({
+                marginRight: spacing.md,
+                paddingHorizontal: spacing.md,
+                paddingVertical: spacing.xs,
+                borderRadius: radius.full,
+                backgroundColor: pressed ? "rgba(72,166,239,0.12)" : "transparent",
+            })}>
+            <Text
+                style={{
+                    color: theme.colors.primary,
+                    fontSize: typography.labelLarge.fontSize,
+                    fontWeight: "600",
                 }}>
                 打开教务
-            </Button>
-        );
-    };
+            </Text>
+        </Pressable>
+    );
+
     return (
         <Tab.Navigator
+            tabBar={props => <FloatingTabBar {...props} />}
             screenOptions={{
                 headerShadowVisible: false,
-                tabBarActiveTintColor: theme.colors.primary,
                 headerStyle: {
-                    backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.2).setAlpha(
-                        ((theme.mode === "dark" ? 0.5 : 0.4) * bgOpacity) / 100,
-                    ).rgbaString,
+                    backgroundColor: theme.colors.background,
                 },
+                headerTitleStyle: {
+                    fontSize: typography.titleMedium.fontSize,
+                    fontWeight: "600",
+                    color: theme.colors.grey0,
+                },
+                headerRightContainerStyle: {paddingRight: 0},
+                // 底栏是悬浮的，内容要向下延伸到栏下方，所以给 scene 补底部留白
                 sceneStyle: {
-                    backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.2).setAlpha(
-                        ((theme.mode === "dark" ? 0.8 : 0.4) * bgOpacity) / 100,
-                    ).rgbaString,
-                },
-                tabBarStyle: {
-                    backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.2).setAlpha(
-                        ((theme.mode === "dark" ? 0.9 : 0.75) * bgOpacity) / 100,
-                    ).rgbaString,
-                    elevation: 0, // Android 去除阴影
-                    shadowOpacity: 0, // iOS 去除阴影
+                    backgroundColor: theme.colors.background,
+                    paddingBottom: 96,
                 },
                 headerRight: headerRightEle,
             }}>

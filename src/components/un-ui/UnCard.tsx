@@ -1,48 +1,85 @@
+import React, {useMemo} from "react";
 import {StyleSheet, View, ViewProps} from "react-native";
 import {useTheme} from "@rneui/themed";
-import {Color} from "@/shared/color.ts";
 import {UnText, UnTextProps} from "@/components/un-ui/UnText.tsx";
-import {useUserConfig} from "@/hooks/useUserConfig.ts";
+import {buildScheme, radius, spacing} from "@/shared/md3.ts";
+
+export type UnCardVariant = "filled" | "elevated" | "outlined";
 
 export interface UnCardProps extends ViewProps {
+    /** 强调色：决定标题色与底色倾向 */
     color?: "primary" | "success" | "secondary" | "warning" | "error" | string;
+    /** 不铺底色（用于 Toast 这类外面还有壳的场景） */
     disableOpacityBg?: boolean;
+    /** MD3 卡片形态，默认 filled */
+    variant?: UnCardVariant;
 
     title?: string;
     titleColor?: string;
     titleStyle?: UnTextProps["style"];
 }
+
+/**
+ * MD3 卡片
+ *
+ * 作用：统一全 App 的卡片外观——圆角 16、表面层级色、可选三形态。
+ *
+ * @param variant filled=填充底色（默认）｜elevated=带投影｜outlined=描边透明
+ * @param color 传调色板名称或色值时，底色会带一点该色倾向
+ *
+ * 修改注意：
+ *   1. 样式表已提到模块级，不要在渲染里再 StyleSheet.create；
+ *   2. 底色取自 MD3 的 surfaceContainer 层级，不要写死 rgba；
+ *   3. 内部行组件自带 padding，所以这里只留 6 的内边距。
+ */
 export function UnCard(props: UnCardProps) {
     const {theme} = useTheme();
-    const {store} = useUserConfig();
-    const bgOpacity = store(s => s.theme.bgOpacity);
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
 
-    const mainColor = ["primary", "success", "secondary", "warning", "error", undefined].includes(props.color)
-        ? theme.colors[props.color ?? "primary"]
-        : props.color;
-    const style = StyleSheet.create({
-        card: {
-            backgroundColor: Color.mix(
-                theme.mode === "light" ? theme.colors.background : theme.colors.grey5,
-                theme.colors.primary,
-                0.3,
-            ).setAlpha(0.1 + ((theme.mode === "light" ? 0.7 : 0.1) * bgOpacity) / 100).rgbaString,
-            borderRadius: 8,
-            padding: 8,
-        },
-        titleContainer: {
-            paddingHorizontal: 8,
-            marginBottom: 8,
-        },
-    });
+    const named = ["primary", "success", "secondary", "warning", "error"];
+    const isNamed = props.color === undefined || named.includes(props.color as string);
+    const accent = isNamed ? (theme.colors[(props.color as any) ?? "primary"] as string) : (props.color as string);
+
+    const containerStyle = useMemo(() => {
+        const variant = props.variant ?? "filled";
+        const base = {
+            borderRadius: radius.lg,
+            padding: 6,
+        } as const;
+
+        if (props.disableOpacityBg) {
+            return {...base, backgroundColor: "transparent"};
+        }
+        if (variant === "outlined") {
+            return {...base, backgroundColor: "transparent", borderWidth: 1, borderColor: scheme.outlineVariant};
+        }
+        if (variant === "elevated") {
+            return {
+                ...base,
+                backgroundColor: scheme.surfaceContainerLowest,
+                elevation: 1,
+                shadowColor: scheme.shadow,
+                shadowOpacity: 0.08,
+                shadowRadius: 6,
+                shadowOffset: {width: 0, height: 2},
+            };
+        }
+        // filled：默认用 Low 层，带强调色时混入 8% 让分区可辨
+        return {
+            ...base,
+            backgroundColor: props.color ? withTint(scheme.surfaceContainerLow, accent, 0.1) : scheme.surfaceContainerLow,
+        };
+    }, [props.variant, props.color, props.disableOpacityBg, scheme, accent]);
+
+    const titleColor = props.titleColor ?? scheme.onSurfaceVariant;
 
     return (
-        <View {...props} style={[props.style, style.card]}>
+        <View {...props} style={[containerStyle, props.style]}>
             {props.title && (
-                <View style={style.titleContainer}>
+                <View style={styles.titleContainer}>
                     <UnText
-                        h4={!props.titleStyle}
-                        color={props.titleColor ?? Color.mix(mainColor, theme.colors.black, 0.4).rgbaString}
+                        variant={props.titleStyle ? undefined : "labelLarge"}
+                        color={titleColor}
                         style={props.titleStyle}>
                         {props.title}
                     </UnText>
@@ -52,3 +89,31 @@ export function UnCard(props: UnCardProps) {
         </View>
     );
 }
+
+/** 在底色上叠一层强调色，返回 rgb 字符串 */
+function withTint(base: string, tint: string, ratio: number): string {
+    const toRgb = (v: string): [number, number, number] => {
+        if (v.startsWith("rgb")) {
+            const m = v.match(/\d+/g) || [];
+            return [Number(m[0] ?? 0), Number(m[1] ?? 0), Number(m[2] ?? 0)];
+        }
+        const h = v.startsWith("#") ? v : "#" + v;
+        return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    };
+    try {
+        const [r1, g1, b1] = toRgb(base);
+        const [r2, g2, b2] = toRgb(tint);
+        const mix = (a: number, b: number) => Math.round(a * (1 - ratio) + b * ratio);
+        return `rgb(${mix(r1, r2)}, ${mix(g1, g2)}, ${mix(b1, b2)})`;
+    } catch {
+        return base;
+    }
+}
+
+const styles = StyleSheet.create({
+    titleContainer: {
+        paddingHorizontal: spacing.sm,
+        paddingTop: spacing.xs,
+        paddingBottom: spacing.xs,
+    },
+});
