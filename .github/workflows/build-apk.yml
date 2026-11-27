@@ -34,19 +34,14 @@ jobs:
           # 项目默认走腾讯云 gradle 镜像 + 阿里云 maven，GitHub runner 在国外访问会超时
           sed -i 's#^distributionUrl=.*#distributionUrl=https\://services.gradle.org/distributions/gradle-9.0.0-bin.zip#' android/gradle/wrapper/gradle-wrapper.properties
           sed -i 's/^networkTimeout=.*/networkTimeout=120000/' android/gradle/wrapper/gradle-wrapper.properties
-          # 去掉阿里云仓库，回落到 google() / mavenCentral()
           find android -name '*.gradle' -type f -exec sed -i '/maven.aliyun.com/d' {} +
-          echo '--- wrapper ---'; grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
-          echo '--- 剩余 aliyun 行数 ---'; grep -rc 'maven.aliyun.com' android --include='*.gradle' || true
+          grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
 
-      - name: Configure Android SDK (use preinstalled)
+      - name: Configure Android SDK
         run: |
           SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$SDK" >> $GITHUB_ENV
           echo "ANDROID_SDK_ROOT=$SDK" >> $GITHUB_ENV
-          echo '--- platforms ---'; ls "$SDK/platforms" 2>/dev/null || true
-          echo '--- build-tools ---'; ls "$SDK/build-tools" 2>/dev/null || true
-          echo '--- ndk ---'; ls "$SDK/ndk" 2>/dev/null || true
           SDKMANAGER="$(find $SDK/cmdline-tools -name sdkmanager -type f 2>/dev/null | head -1)"
           echo "sdkmanager=$SDKMANAGER"
           if [ -n "$SDKMANAGER" ]; then yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true; fi
@@ -63,24 +58,28 @@ jobs:
             pnpm install --no-frozen-lockfile
           }
 
-      - name: Enable JS bundling for debug build
+      - name: Prepare release build
         run: |
-          # debug 变体默认不打包 JS bundle（需要 Metro 服务器），装到手机上会报 Unable to load script
-          # 这里在 CI 运行时打开 bundleInDebug，不改动仓库里的文件
-          sed -i '0,/^react {/s//react {\n    bundleInDebug = true/' android/app/build.gradle
-          echo '--- react block ---'
-          grep -A4 '^react {' android/app/build.gradle
+          # RN 0.84 已移除 bundleInDebug，debug 变体不内嵌 JS，所以改走 release 构建
+          # 1) release 复用 debug 签名（仓库里没有 release.keystore）
+          sed -i 's/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/' android/app/build.gradle
+          # 2) 关闭混淆，避免 CI 缺 proguard 规则失败
+          sed -i 's/def enableProguardInReleaseBuilds = true/def enableProguardInReleaseBuilds = false/' android/app/build.gradle
+          # 3) 包名加后缀，避免与手机上的正式版签名冲突
+          sed -i 's/applicationId "com.gxu_tool_app"/applicationId "com.gxu_tool_app.md3"/' android/app/build.gradle
+          echo '--- 确认改动 ---'
+          grep -nE 'signingConfig signingConfigs|enableProguardInReleaseBuilds|applicationId' android/app/build.gradle
 
-      - name: Build debug APK
+      - name: Build release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: app-release
+          path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
