@@ -1,4 +1,7 @@
 import type {MaterialDesignIconsIconName} from "@react-native-vector-icons/material-design-icons";
+import axios from "axios";
+import {z} from "zod";
+import {mmkv} from "@/store/mmkv";
 
 // 每行依次为节气底色、强调色和文字色。
 export const termColors = {
@@ -28,37 +31,115 @@ export const termColors = {
     大寒: {surface: "#DBE0F0", accent: "#4D6092", ink: "#2C3859"},
 } as const;
 
+export type SolarTermName = keyof typeof termColors;
+
 export interface SolarTerm {
-    name: keyof typeof termColors;
+    name: SolarTermName;
     icon: MaterialDesignIconsIconName;
     description: string;
     poem: {lines: string[]; author: string; title: string};
 }
 
-const terms = {
-    lesserSnow: {
-        name: "小雪",
-        icon: "snowflake",
-        description: "小雪，冬季第二个节气。此时气温下降，北方渐有降雪，南方也日益寒冷，万物趋于收敛，天气愈发清寒。",
-        poem: {
-            lines: ["霜露既降，木叶尽脱。", "人影在地，仰见明月。"],
-            author: "苏轼",
-            title: "后赤壁赋",
-        },
-    },
-    greaterSnow: {
-        name: "大雪",
-        icon: "snowflake",
-        description:
-            "大雪，冬季第三个节气。此时气温显著下降、降水量比秋天与初冬时增多。华南一般不会下雪，但寒潮南下时气温也会大幅下降。",
-        poem: {lines: ["采薇采薇，薇亦刚止，", "曰归曰归，岁亦阳止。"], author: "", title: "诗经·小雅·采薇"},
-    },
-} satisfies Record<string, SolarTerm>;
+const SOLAR_TERMS_URL = "https://gxutool.unde.site/static/solar-terms.json";
+const SOLAR_TERMS_CACHE_KEY = "solarTerms.remoteCache";
 
-export const solarCalendar: Partial<Record<string, SolarTerm>> = {
-    "2026-11-22": terms.lesserSnow,
-    "2026-12-7": terms.greaterSnow,
-};
+const SOLAR_TERM_BY_SECTOR: readonly SolarTermName[] = [
+    "春分", "清明", "谷雨", "立夏", "小满", "芒种",
+    "夏至", "小暑", "大暑", "立秋", "处暑", "白露",
+    "秋分", "寒露", "霜降", "立冬", "小雪", "大雪",
+    "冬至", "小寒", "大寒", "立春", "雨水", "惊蛰",
+];
+
+const solarTermPayloadSchema = z.object({
+    icon: z.string().min(1),
+    description: z.string().min(1),
+    poem: z.object({
+        lines: z.array(z.string().min(1)).min(1),
+        author: z.string(),
+        title: z.string().min(1),
+    }),
+});
+
+type SolarTermPayload = z.infer<typeof solarTermPayloadSchema>;
+type SolarTermMap = Partial<Record<SolarTermName, SolarTermPayload>>;
+
+const solarTermCacheSchema = z.object({
+    fetchedDay: z.string(),
+    terms: z.unknown(),
+});
+
+function sunApparentLongitude(ms: number): number {
+    const jd = ms / 86_400_000 + 2440587.5 + 69 / 86_400;
+    const t = (jd - 2451545.0) / 36525;
+    const rad = Math.PI / 180;
+    const l0 = 280.46646 + 36000.76983 * t + 0.0003032 * t * t;
+    const m = (357.52911 + 35999.05029 * t - 0.0001537 * t * t) * rad;
+    const c =
+        (1.914602 - 0.004817 * t - 0.000014 * t * t) * Math.sin(m) +
+        (0.019993 - 0.000101 * t) * Math.sin(2 * m) +
+        0.000289 * Math.sin(3 * m);
+    const omega = (125.04 - 1934.136 * t) * rad;
+    const lambda = l0 + c - 0.00569 - 0.00478 * Math.sin(omega);
+    return ((lambda % 360) + 360) % 360;
+}
+
+export function getSolarTermName(day: string): SolarTermName | null {
+    const t0 = Date.parse(day + "T00:00:00+08:00");
+    if (Number.isNaN(t0)) return null;
+    const s0 = Math.floor(sunApparentLongitude(t0) / 15);
+    const s1 = Math.floor(sunApparentLongitude(t0 + 86_400_000) / 15);
+    return s0 === s1 ? null : SOLAR_TERM_BY_SECTOR[s1];
+}
+
+function toSolarTerm(name: SolarTermName, payload?: SolarTermPayload): SolarTerm | null {
+    return payload ? {name, ...payload, icon: payload.icon as MaterialDesignIconsIconName} : null;
+}
+
+function parseSolarTermMap(raw: unknown): SolarTermMap | null {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    const out: SolarTermMap = {};
+    for (const [key, value] of Object.entries(raw)) {
+        if (!Object.prototype.hasOwnProperty.call(termColors, key)) continue;
+        const parsed = solarTermPayloadSchema.safeParse(value);
+        if (parsed.success) {
+            out[key as SolarTermName] = parsed.data;
+        }
+    }
+    return Object.keys(out).length > 0 ? out : null;
+}
+
+function readCache(): {fetchedDay: string; terms: SolarTermMap} | null {
+    const parsed = solarTermCacheSchema.safeParse(mmkv.getObject<unknown>(SOLAR_TERMS_CACHE_KEY));
+    if (!parsed.success) return null;
+    const terms = parseSolarTermMap(parsed.data.terms);
+    return terms ? {fetchedDay: parsed.data.fetchedDay, terms} : null;
+}
+
+async function fetchRemoteTerms(): Promise<SolarTermMap | null> {
+    try {
+        const {data} = await axios.get<unknown>(SOLAR_TERMS_URL, {timeout: 10_000});
+        return parseSolarTermMap(data);
+    } catch {
+        return null;
+    }
+}
+
+export function getCachedSolarTerm(name: SolarTermName): SolarTerm | null {
+    return toSolarTerm(name, readCache()?.terms[name]);
+}
+
+export async function loadSolarTerm(day: string, name: SolarTermName): Promise<SolarTerm | null> {
+    const cache = readCache();
+    if (cache?.fetchedDay === day) {
+        return toSolarTerm(name, cache.terms[name]);
+    }
+    const remote = await fetchRemoteTerms();
+    if (remote) {
+        mmkv.set(SOLAR_TERMS_CACHE_KEY, {fetchedDay: day, terms: remote});
+        return toSolarTerm(name, remote[name]);
+    }
+    return toSolarTerm(name, cache?.terms[name]);
+}
 
 export function beijingDate(now = Date.now()) {
     return new Date(now + 8 * 3600_000).toISOString().slice(0, 10);
