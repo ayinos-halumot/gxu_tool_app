@@ -29,6 +29,16 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Use official Gradle & Maven sources
+        run: |
+          # 项目默认走腾讯云 gradle 镜像 + 阿里云 maven，GitHub runner 在国外访问会超时
+          sed -i 's#^distributionUrl=.*#distributionUrl=https\://services.gradle.org/distributions/gradle-9.0.0-bin.zip#' android/gradle/wrapper/gradle-wrapper.properties
+          sed -i 's/^networkTimeout=.*/networkTimeout=120000/' android/gradle/wrapper/gradle-wrapper.properties
+          # 去掉阿里云仓库，回落到 google() / mavenCentral()
+          find android -name '*.gradle' -type f -exec sed -i '/maven.aliyun.com/d' {} +
+          echo '--- wrapper ---'; grep distributionUrl android/gradle/wrapper/gradle-wrapper.properties
+          echo '--- 剩余 aliyun 行数 ---'; grep -rc 'maven.aliyun.com' android --include='*.gradle' || true
+
       - name: Configure Android SDK (use preinstalled)
         run: |
           SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
