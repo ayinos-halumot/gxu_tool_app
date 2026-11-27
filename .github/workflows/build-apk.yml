@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
 
     steps:
       - uses: actions/checkout@v4
@@ -29,23 +29,29 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Configure Android SDK (use preinstalled)
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> $GITHUB_ENV
+          echo "ANDROID_SDK_ROOT=$SDK" >> $GITHUB_ENV
+          echo '--- platforms ---'; ls "$SDK/platforms" 2>/dev/null || true
+          echo '--- build-tools ---'; ls "$SDK/build-tools" 2>/dev/null || true
+          echo '--- ndk ---'; ls "$SDK/ndk" 2>/dev/null || true
+          SDKMANAGER="$(find $SDK/cmdline-tools -name sdkmanager -type f 2>/dev/null | head -1)"
+          echo "sdkmanager=$SDKMANAGER"
+          if [ -n "$SDKMANAGER" ]; then yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true; fi
 
       - name: Install dependencies
         run: |
-          # .npmrc 引用了 ${GITLAB_NPM_TOKEN}，CI 没有该变量会干扰拉包；实测包仓库匿名可下载，这里去掉鉴权行
+          # .npmrc 引用了 ${GITLAB_NPM_TOKEN}，CI 没有该变量会干扰拉包；实测包仓库匿名可下载
           sed -i '/_authToken/d' .npmrc
           pnpm install --no-frozen-lockfile || {
-            echo "::warning::direct install failed, falling back to vendored adapter tarball"
+            echo "::warning::direct install failed, falling back to vendored adapter"
             mkdir -p vendor
             curl -fsSL "https://gitlab.unde.site/api/v4/projects/86/packages/npm/@gxutool/adapters/-/@gxutool/adapters-1.2.1.tgz" -o vendor/adapters-1.2.1.tgz
             node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.devDependencies['gxu-tool-adapters']='file:./vendor/adapters-1.2.1.tgz';fs.writeFileSync('package.json',JSON.stringify(p,null,4));"
             pnpm install --no-frozen-lockfile
           }
-
-      - name: Accept Android licenses
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
       - name: Build debug APK
         working-directory: android
@@ -58,4 +64,5 @@ jobs:
         with:
           name: app-debug
           path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
           retention-days: 14
