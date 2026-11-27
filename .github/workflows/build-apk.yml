@@ -53,6 +53,14 @@ jobs:
             pnpm install --no-frozen-lockfile
           }
 
+      - name: Enable JS bundling for debug build
+        run: |
+          # debug 变体默认不打包 JS bundle（需要 Metro 服务器），装到手机上会报 Unable to load script
+          # 这里在 CI 运行时打开 bundleInDebug，不改动仓库里的文件
+          sed -i '0,/^react {/s//react {\n    bundleInDebug = true/' android/app/build.gradle
+          echo '--- react block ---'
+          grep -A4 '^react {' android/app/build.gradle
+
       - name: Build debug APK
         working-directory: android
         run: |
