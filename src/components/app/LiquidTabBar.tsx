@@ -3,7 +3,8 @@ import {Animated, PanResponder, StyleSheet, Text, View} from "react-native";
 import type {BottomTabBarProps} from "@react-navigation/bottom-tabs";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {useTheme} from "@rneui/themed";
-import {LiquidGlassView, getGlassCapabilities} from "react-native-liquid-glassmorphism";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {glassTokens, getGlassCapability} from "@/shared/glass.ts";
 
 /**
  * 液态玻璃悬浮底栏（带滑动胶囊）
@@ -26,8 +27,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
     const insets = useSafeAreaInsets();
     const {theme} = useTheme();
     const isDark = theme.mode === "dark";
-    const caps = getGlassCapabilities();
-    const degraded = caps.tier !== "refraction" && caps.tier !== "glass";
+    const caps = getGlassCapability();
+    const degraded = !caps.useRealGlass;
 
     const count = state.routes.length;
     const [barW, setBarW] = useState(0);
@@ -36,6 +37,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
 
     const x = useRef(new Animated.Value(0)).current;
     const scale = useRef(new Animated.Value(1)).current;
+    // 横向拉伸：滑动时胶囊被"拉长"一点，松手回弹，做出液体的形变感
+    const stretch = useRef(new Animated.Value(1)).current;
     const xRef = useRef(0);
     const draggingRef = useRef(false);
 
@@ -68,6 +71,7 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 onPanResponderGrant: () => {
                     draggingRef.current = true;
                     Animated.spring(scale, {toValue: 1.14, useNativeDriver: true, friction: 6}).start();
+                    Animated.spring(stretch, {toValue: 1.12, useNativeDriver: true, friction: 5}).start();
                 },
                 onPanResponderMove: (_, g) => {
                     if (cellW <= 0) return;
@@ -78,6 +82,7 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 onPanResponderRelease: (_, g) => {
                     draggingRef.current = false;
                     Animated.spring(scale, {toValue: 1, useNativeDriver: true, friction: 6}).start();
+                    Animated.spring(stretch, {toValue: 1, useNativeDriver: true, friction: 4, tension: 120}).start();
                     if (cellW <= 0) return;
                     const moved = Math.abs(g.dx) > 6;
                     // 滑动：按最终位置吸附到最近的格；点击：按点击到的格
@@ -96,6 +101,7 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 onPanResponderTerminate: () => {
                     draggingRef.current = false;
                     Animated.spring(scale, {toValue: 1, useNativeDriver: true}).start();
+                    Animated.spring(stretch, {toValue: 1, useNativeDriver: true}).start();
                 },
             }),
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -106,15 +112,10 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
         <View pointerEvents="box-none" style={[styles.wrap, {paddingBottom: Math.max(insets.bottom, 10)}]}>
             {degraded && <Text style={styles.tierTag}>玻璃已降级：{caps.tier}（API {caps.osVersion}）</Text>}
             <LiquidGlassView
-                variant="clear"
-                intensity={55}
-                thickness={1.2}
-                edgeReflectionStrength={1}
-                legibilityFloor={0.12}
+                {...glassTokens.bar}
                 tintColor={isDark ? "rgba(20,22,28,0.26)" : "rgba(255,255,255,0.08)"}
                 interactive
                 tilt
-                borderRadius={32}
                 style={styles.bar}
                 onLayout={e => setBarW(e.nativeEvent.layout.width)}>
                 {/* 滑动胶囊指示器（绝对定位，跟随手指） */}
@@ -125,7 +126,7 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                             styles.pill,
                             {
                                 width: pillW,
-                                transform: [{translateX: x}, {scale}],
+                                transform: [{translateX: x}, {scale}, {scaleX: stretch}],
                                 backgroundColor: isDark ? "rgba(255,255,255,0.20)" : "rgba(72,166,239,0.20)",
                                 borderColor: isDark ? "rgba(255,255,255,0.28)" : "rgba(72,166,239,0.35)",
                             },

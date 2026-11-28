@@ -3,6 +3,8 @@ import {UnCard, UnCardProps} from "@/components/un-ui/UnCard.tsx";
 import {StyleSheet, View} from "react-native";
 import {UnText} from "@/components/un-ui/UnText.tsx";
 import {LinearProgress, useTheme} from "@rneui/themed";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {glassTokens, getGlassCapability} from "@/shared/glass.ts";
 
 // ==================== 类型定义 ====================
 
@@ -73,14 +75,26 @@ const ToastItem: React.FC<ToastData> = ({content, title, color, progress, ...pro
     const mainColor = ["primary", "success", "secondary", "warning", "error", undefined].includes(color)
         ? theme.colors[color ?? "primary"]
         : color;
+    const realGlass = getGlassCapability().useRealGlass;
+    const inner = (
+        <View style={{gap: 4, padding: realGlass ? 12 : 0}}>
+            {typeof content === "string" || typeof content === "number" ? <UnText>{content}</UnText> : content}
+            {progress !== undefined && (
+                <LinearProgress value={progress} color={mainColor} animation={{duration: 250}} />
+            )}
+        </View>
+    );
+    // 支持真玻璃时用原生玻璃承载 Toast；否则退回静态卡片
+    if (realGlass) {
+        return (
+            <LiquidGlassView {...glassTokens.panel} style={{overflow: "hidden"}}>
+                {inner}
+            </LiquidGlassView>
+        );
+    }
     return (
         <UnCard disableOpacityBg color={color} title={title} titleStyle={{fontSize: 10}} {...props}>
-            <View style={{gap: 4}}>
-                {typeof content === "string" || typeof content === "number" ? <UnText>{content}</UnText> : content}
-                {progress !== undefined && (
-                    <LinearProgress value={progress} color={mainColor} animation={{duration: 250}} />
-                )}
-            </View>
+            {inner}
         </UnCard>
     );
 };
