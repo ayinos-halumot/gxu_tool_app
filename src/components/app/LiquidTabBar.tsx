@@ -38,12 +38,13 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
             )}
             <LiquidGlassView
                 variant="clear"
-                intensity={45}
-                thickness={1}
-                edgeReflectionStrength={0.55}
+                intensity={55}
+                thickness={1.2}
+                edgeReflectionStrength={1}
                 legibilityFloor={0.12}
-                tintColor={isDark ? "rgba(20,22,28,0.28)" : "rgba(255,255,255,0.10)"}
+                tintColor={isDark ? "rgba(20,22,28,0.26)" : "rgba(255,255,255,0.08)"}
                 interactive
+                tilt
                 borderRadius={32}
                 style={styles.bar}>
                 {state.routes.map((route, index) => {

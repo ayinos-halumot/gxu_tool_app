@@ -61,12 +61,33 @@ export function HomeScreen() {
 
                 {/* 固定标题栏（绝对定位在最上层） */}
                 <View style={[styles.bar, {paddingTop: insets.top, height: headerHeight}]} pointerEvents="box-none">
+                    {/* 两层叠加：单层模糊在标题栏这种小高度里太弱，叠两层并把半径拉大 */}
                     <ScrollEdgeBlurView
                         edge="top"
-                        maxBlurRadius={44}
-                        falloff={0.9}
+                        maxBlurRadius={70}
+                        falloff={1}
                         pointerEvents="none"
                         style={StyleSheet.absoluteFill}
+                    />
+                    <ScrollEdgeBlurView
+                        edge="top"
+                        maxBlurRadius={70}
+                        falloff={0.85}
+                        pointerEvents="none"
+                        style={StyleSheet.absoluteFill}
+                    />
+                    {/* 再垫一层很薄的底色，确保内容不会在标题栏下清晰透出 */}
+                    <View
+                        pointerEvents="none"
+                        style={[
+                            StyleSheet.absoluteFill,
+                            {
+                                backgroundColor:
+                                    theme.mode === "dark"
+                                        ? "rgba(16,18,20,0.42)"
+                                        : "rgba(249,250,251,0.42)",
+                            },
+                        ]}
                     />
                     <View style={styles.barInner}>
                         <View style={styles.barLeft}>

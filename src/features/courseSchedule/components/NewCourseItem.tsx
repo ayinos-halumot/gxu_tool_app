@@ -44,7 +44,7 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled}
                     marginHorizontal: "2%",
                     borderRadius: 12,
                     borderWidth: 1,
-                    borderColor: theme.mode === "light" ? "rgba(255,255,255,0.72)" : "rgba(255,255,255,0.16)",
+                    borderColor: theme.mode === "light" ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.10)",
                     shadowColor: "#000",
                     shadowOpacity: 0.07,
                     shadowRadius: 3,
