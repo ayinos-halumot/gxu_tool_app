@@ -1,6 +1,6 @@
 import {Divider, Text, useTheme} from "@rneui/themed";
 import {StyleSheet, View} from "react-native";
-import React, {useCallback, useContext, useEffect, useMemo, useState} from "react";
+import React, {useCallback, useContext, useEffect, useMemo, useRef, useState} from "react";
 import {ScheduleHeaderContext} from "@/features/courseSchedule/components/ScheduleHeaderContext.tsx";
 import Flex from "@/components/un-ui/Flex.tsx";
 import {Icon} from "@/components/un-ui/Icon.tsx";
@@ -112,27 +112,28 @@ export function ScheduleCard() {
     const realCurrentWeek = getWeekOfDate(moment(), startDay);
 
     // —— 把标题栏的状态与回调交给首页的固定顶栏渲染（卡片本身不再画标题）——
+    // 关键：回调放进 ref，useEffect 的依赖只保留原始值（字符串/布尔/数字），
+    // 否则每次渲染函数引用都变，会 setState → 重渲染 → 再 setState 无限循环，拖死 JS 线程。
     const setScheduleHeader = useContext(ScheduleHeaderContext).setState;
-    const onOpenMenu = useCallback(() => setSheet({type: "menu"}), []);
-    const onRefresh = useCallback(() => refresh(), [refresh]);
-    const onGoCurrent = useCallback(() => rest.setPage(realCurrentWeek - 1), [rest, realCurrentWeek]);
-    const authStatuses = useMemo(
-        () => [JWAuthState?.status, unifiedAuthState?.status, attendanceAuthState?.status],
-        [JWAuthState?.status, unifiedAuthState?.status, attendanceAuthState?.status],
-    );
+    const handlersRef = useRef({refresh, setSheet, rest});
+    handlersRef.current = {refresh, setSheet, rest};
+    const authKey = `${JWAuthState?.status ?? ""}|${unifiedAuthState?.status ?? ""}|${
+        attendanceAuthState?.status ?? ""
+    }`;
+    const showHistory = rest.activePage + 1 !== realCurrentWeek;
 
     useEffect(() => {
         setScheduleHeader({
-            authStates: authStatuses,
+            authStates: authKey.split("|"),
             refreshing,
-            onRefresh,
-            onOpenMenu,
-            showHistory: rest.activePage + 1 !== realCurrentWeek,
-            onGoCurrent,
+            onRefresh: () => handlersRef.current.refresh(),
+            onOpenMenu: () => handlersRef.current.setSheet({type: "menu"}),
+            showHistory,
+            onGoCurrent: () => handlersRef.current.rest.setPage(realCurrentWeek - 1),
             solarTerm: <SolarTermBadge />,
         });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [authStatuses, refreshing, rest.activePage, realCurrentWeek, onRefresh, onOpenMenu, onGoCurrent, setScheduleHeader]);
+    }, [authKey, refreshing, showHistory, realCurrentWeek, setScheduleHeader]);
 
     useEffect(() => () => setScheduleHeader(null), [setScheduleHeader]);
 

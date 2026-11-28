@@ -1,6 +1,6 @@
 import {ScrollView, StyleSheet, Text, View} from "react-native";
 import {ScheduleCard} from "@/features/courseSchedule/components/ScheduleCard.tsx";
-import React, {useState} from "react";
+import React, {useCallback, useRef, useState} from "react";
 import {UpdateCard} from "@/components/UpdateCard.tsx";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {ScrollEdgeBlurView} from "react-native-liquid-glassmorphism";
@@ -29,10 +29,26 @@ export function HomeScreen() {
     const insets = useSafeAreaInsets();
     const {theme} = useTheme();
     const [header, setHeader] = useState<ScheduleHeaderState | null>(null);
+    // 只在内容真的变化时更新，避免重复 setState 引起死循环
+    const headerRef = useRef<ScheduleHeaderState | null>(null);
+    const updateHeader = useCallback((next: ScheduleHeaderState | null) => {
+        const prev = headerRef.current;
+        const same =
+            prev === next ||
+            (prev &&
+                next &&
+                prev.refreshing === next.refreshing &&
+                prev.showHistory === next.showHistory &&
+                prev.authStates.join("|") === next.authStates.join("|"));
+        if (!same) {
+            headerRef.current = next;
+            setHeader(next);
+        }
+    }, []);
     const headerHeight = insets.top + TITLE_BAR_H;
 
     return (
-        <ScheduleHeaderContext.Provider value={{state: header, setState: setHeader}}>
+        <ScheduleHeaderContext.Provider value={{state: header, setState: updateHeader}}>
             <View style={styles.root}>
                 <ScrollView
                     bounces={true}
