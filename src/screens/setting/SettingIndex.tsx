@@ -144,6 +144,11 @@ export function SettingIndex() {
             title: "软件",
             data: [
                 {
+                    label: "MD3 组件预览",
+                    type: "navigation",
+                    value: "md3kitchen",
+                },
+                {
                     label: "意见反馈",
                     type: "navigation",
                     value: "feedback",

@@ -219,11 +219,24 @@ export const spacing = {
     xxl: 32,
 } as const;
 
+/**
+ * MD3 完整字体尺度（15 个）
+ *
+ * 命名规则：<角色><尺寸>
+ *   角色：display（最大标题）/ headline（标题）/ title（次级标题）/ body（正文）/ label（标签）
+ *   尺寸：large / medium / small
+ * 说明：这里的花号在 MD3 标准值基础上略微压缩，兼顾中文在手机屏的可读性与信息密度。
+ */
 export type TextVariant =
+    | "displayLarge"
+    | "displayMedium"
     | "displaySmall"
+    | "headlineLarge"
+    | "headlineMedium"
     | "headlineSmall"
     | "titleLarge"
     | "titleMedium"
+    | "titleSmall"
     | "bodyLarge"
     | "bodyMedium"
     | "bodySmall"
@@ -231,12 +244,19 @@ export type TextVariant =
     | "labelMedium"
     | "labelSmall";
 
-/** MD3 字体尺度（sp），行高按 1.45 倍 */
-export const typography: Record<TextVariant, {fontSize: number; lineHeight: number; fontWeight: "400" | "500" | "600" | "700"; letterSpacing: number}> = {
+export const typography: Record<
+    TextVariant,
+    {fontSize: number; lineHeight: number; fontWeight: "400" | "500" | "600" | "700"; letterSpacing: number}
+> = {
+    displayLarge: {fontSize: 45, lineHeight: 52, fontWeight: "400", letterSpacing: -0.5},
+    displayMedium: {fontSize: 39, lineHeight: 46, fontWeight: "400", letterSpacing: -0.4},
     displaySmall: {fontSize: 34, lineHeight: 44, fontWeight: "400", letterSpacing: 0},
+    headlineLarge: {fontSize: 28, lineHeight: 36, fontWeight: "700", letterSpacing: -0.4},
+    headlineMedium: {fontSize: 25, lineHeight: 32, fontWeight: "700", letterSpacing: -0.35},
     headlineSmall: {fontSize: 23, lineHeight: 30, fontWeight: "700", letterSpacing: -0.3},
     titleLarge: {fontSize: 19, lineHeight: 26, fontWeight: "600", letterSpacing: 0},
     titleMedium: {fontSize: 15, lineHeight: 22, fontWeight: "600", letterSpacing: 0.1},
+    titleSmall: {fontSize: 13.5, lineHeight: 19, fontWeight: "600", letterSpacing: 0.1},
     bodyLarge: {fontSize: 15, lineHeight: 22, fontWeight: "400", letterSpacing: 0.2},
     bodyMedium: {fontSize: 13, lineHeight: 19, fontWeight: "400", letterSpacing: 0.2},
     bodySmall: {fontSize: 12, lineHeight: 17, fontWeight: "400", letterSpacing: 0.2},
@@ -248,11 +268,45 @@ export const typography: Record<TextVariant, {fontSize: number; lineHeight: numb
 /** 列表行标准高度（MD3 单行列表） */
 export const listRowHeight = 56;
 
-/** 动效时长（毫秒） */
+/**
+ * 动效：时长 + 缓动曲线
+ *
+ * MD3 的灵魂在曲线：`spring` 是带轻微过冲的弹簧感（0.34, 1.36 这组控制点），
+ * 用在容器变换、底栏胶囊吸附这类「有生命感」的动作上；
+ * `standard` 用于普通状态切换；`decelerate` 用于进入，`accelerate` 用于退出。
+ *
+ * 用法：Animated.timing(v, {duration: motion.slow, easing: Easing.bezier(...motion.easing.standard)})
+ */
 export const motion = {
     fast: 120,
     normal: 200,
     slow: 320,
+    emphasized: 500,
+    easing: {
+        /** 普通状态切换 */
+        standard: [0.2, 0, 0, 1] as [number, number, number, number],
+        /** 强调动作（带一点回弹观感） */
+        emphasized: [0.2, 0, 0, 1] as [number, number, number, number],
+        /** 弹簧感：带过冲，适合容器变换/吸附 */
+        spring: [0.34, 1.36, 0.64, 1] as [number, number, number, number],
+        /** 进入 */
+        decelerate: [0, 0, 0, 1] as [number, number, number, number],
+        /** 退出 */
+        accelerate: [0.3, 0, 1, 1] as [number, number, number, number],
+    },
+} as const;
+
+/**
+ * 状态层叠加强度（MD3 规范）
+ *
+ * 在组件底色上叠一层同色、不同透明度的「状态层」，是 MD3 统一的按压/悬停反馈。
+ * 用法：叠一个 absolute 的 View，backgroundColor = 内容色，opacity 取下面数值。
+ */
+export const stateLayer = {
+    hover: 0.08,
+    focus: 0.1,
+    pressed: 0.12,
+    dragged: 0.16,
 } as const;
 
 /** 阴影：用原生 elevation，不用多层 View 叠加 */

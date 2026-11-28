@@ -58,6 +58,13 @@ export function SettingStack() {
                 }}
             />
             <Stack.Screen
+                name="md3kitchen"
+                component={lazy(() =>
+                    import("@/screens/Md3KitchenSink.tsx").then(m => ({default: m.Md3KitchenSink})),
+                )}
+                options={{title: "MD3 组件预览"}}
+            />
+            <Stack.Screen
                 name="userPreferenceSetting"
                 component={lazy(() =>
                     import("@/screens/setting/account/preference/UserPreferenceSettingIndex.tsx").then(m => ({
