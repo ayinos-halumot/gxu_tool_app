@@ -8,6 +8,7 @@ import {HomeStack} from "@/route/screens/HomeStack.tsx";
 import {useWebView} from "@/hooks/app.ts";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {LiquidTabBar} from "@/components/app/LiquidTabBar.tsx";
+import {View} from "react-native";
 
 const Tab = createBottomTabNavigator();
 
