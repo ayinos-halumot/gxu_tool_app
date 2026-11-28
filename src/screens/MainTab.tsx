@@ -34,23 +34,10 @@ export default function MainTab() {
     return (
         <View style={{flex: 1}}>
             {/*
-              磨砂底：垫在导航容器下面，把壁纸"模糊后再透出"。
-              这样既保留玻璃背后的色彩，又不会让壁纸细节把文字糊掉。
-              Scene 本身设成透明，内容直接压在这层磨砂上。
+              注意：这里曾经铺过一张整页磨砂底，结果深色壁纸下整页发灰、卡片发蓝、字看不清。
+              正确做法是「内容区用高不透明表面色保证可读，只有顶栏/底栏做玻璃」，
+              所以整页磨砂已经去掉，改由 sceneStyle 给一个接近不透明的底色。
             */}
-            <BlurView
-                style={StyleSheet.absoluteFill}
-                blurType={theme.mode === "dark" ? "dark" : "light"}
-                blurAmount={18}
-                reducedTransparencyFallbackColor={theme.colors.background}
-            />
-            <View
-                pointerEvents="none"
-                style={[
-                    StyleSheet.absoluteFill,
-                    {backgroundColor: theme.mode === "dark" ? "rgba(12,15,18,0.42)" : "rgba(248,250,252,0.46)"},
-                ]}
-            />
             <Tab.Navigator
                 tabBar={props => <LiquidTabBar {...props} />}
                 screenOptions={{
@@ -61,9 +48,9 @@ export default function MainTab() {
                     },
                     sceneStyle: {
                         // 底栏是悬浮层，内容需让出底部空间，避免最后一屏被挡。
-                        // 背景设透明，让下层磨砂底透出来（磨砂底已在 Navigator 外层铺好）。
+                        // 内容区用 0.94 不透明表面色：可读性优先，壁纸从顶栏/底栏的玻璃里透出就够了。
                         paddingBottom: 96,
-                        backgroundColor: "transparent",
+                        backgroundColor: theme.mode === "dark" ? "rgba(16,19,23,0.94)" : "rgba(249,250,252,0.94)",
                     },
                     headerRight: headerRightEle,
                 }}>
