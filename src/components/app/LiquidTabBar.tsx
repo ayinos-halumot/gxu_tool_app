@@ -120,11 +120,11 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                  * 按库的设计要求配可读性，而不是自己叠遮罩层：
                  *   legibilityFloor —— 在图标文字下面自适应垫一层纱
                  *   tintColor      —— 给玻璃染一点底色/明度，也是唯一该用的调色手段
-                 *   edgeReflectionStrength —— 底栏是文字最密集的地方，边缘镜像会读成噪点，压到 0.4
                  */
-                legibilityFloor={0.4}
-                tintColor={isDark ? "rgba(24,28,34,0.32)" : "rgba(255,255,255,0.34)"}
-                edgeReflectionStrength={0.4}
+                /* 参数一律用 floatingTabBar 预设值（legibilityFloor 0.2 / edgeReflectionStrength 1），
+                   之前为了「消噪」把它们改低改高，结果玻璃发灰、倒影消失 */
+                tintColor={isDark ? "rgba(24,28,34,0.28)" : "rgba(255,255,255,0.30)"}
+                brightness={1.25}
                 interactive
                 style={styles.bar}
                 onLayout={e => setBarW(e.nativeEvent.layout.width)}>
@@ -140,9 +140,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                         */}
                         <LiquidGlassView
                             preset="compactControl"
-                            legibilityFloor={0.5}
-                            tintColor={isDark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.42)"}
-                            edgeReflectionStrength={0.3}
+                            interactive
+                            tintColor={isDark ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.5)"}
                             style={[StyleSheet.absoluteFill, {borderRadius: 999}]}
                         />
                     </Animated.View>
@@ -200,7 +199,11 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        paddingHorizontal: 16,
+        /*
+         * 左右内边距决定底栏宽度：数值越大底栏越短。
+         * 16 时几乎贴满屏宽，改成 34 后两侧各留出更多空间，看起来是一块独立的悬浮条。
+         */
+        paddingHorizontal: 34,
         backgroundColor: "transparent",
     },
     tierTag: {

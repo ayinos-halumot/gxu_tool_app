@@ -66,7 +66,7 @@ export const StackCourseItem = memo(
                         position: "absolute",
                         width: "96%",
                         marginHorizontal: "2%",
-                        borderRadius: 12,
+                        borderRadius: 8,
                     overflow: "hidden",
                     borderWidth: 1,
                     borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
@@ -81,7 +81,7 @@ export const StackCourseItem = memo(
                     },
                     /** 静态兜底背景 */
                 staticBg: {
-                    borderRadius: 12,
+                    borderRadius: 8,
                     borderWidth: 1,
                     borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
                     shadowColor: "#000",
@@ -112,56 +112,60 @@ export const StackCourseItem = memo(
             [span, y, store(useShallow(s => s.theme)), baseColor],
         );
 
+        const content = (
+            <>
+                    {course.length > 1 && (
+                        <Badge
+                            value={course.length}
+                            status="primary"
+                            textStyle={{fontSize: 11, fontWeight: "bold"}}
+                            containerStyle={styles.badgeContainer}
+                            badgeStyle={styles.badge}
+                        />
+                    )}
+                    <Flex
+                        direction="column"
+                        gap={2}
+                        style={{
+                            padding: 4,
+                            height: "100%",
+                            overflow: "hidden",
+                        }}
+                        align="center">
+                        <Text style={[styles.text, {fontWeight: "bold"}]} numberOfLines={5}>
+                            {showReschedule && active.isRescheduled && (
+                                <Text style={{color: theme.colors.warning}}>（调）</Text>
+                            )}
+                            {active.courseName}
+                        </Text>
+                        {!!active.venueName && (
+                            <Text style={styles.text}>
+                                <Icon name="map-marker" size={10} color={textColor} />
+                                {"\n" + active.venueName.replace("-", "\n")}
+                            </Text>
+                        )}
+                        {!!active.teacher && (
+                            <Text style={styles.text} ellipsizeMode="tail" numberOfLines={5}>
+                                <Icon name="account" style={styles.text} />
+                                {"\n" + active.teacher}
+                            </Text>
+                        )}
+                    </Flex>
+            </>
+        );
         return (
             <UnPressable style={styles.container} onPress={handlePress}>
-            {useRealGlass ? (
-                <LiquidGlassView
-                    preset="cardOverMedia"
-                    tintColor={glassTint}
-                    legibilityFloor={0.42}
-                    edgeReflectionStrength={0.35}
-                    style={[StyleSheet.absoluteFill, {borderRadius: 12}]}
-                />
-            ) : (
-                <View style={[StyleSheet.absoluteFill, styles.staticBg]} />
-            )}
-                {course.length > 1 && (
-                    <Badge
-                        value={course.length}
-                        status="primary"
-                        textStyle={{fontSize: 11, fontWeight: "bold"}}
-                        containerStyle={styles.badgeContainer}
-                        badgeStyle={styles.badge}
-                    />
+                {/* 内容放在玻璃 children 里，折射/倒影/交互光晕才生效 */}
+                {useRealGlass ? (
+                    <LiquidGlassView
+                        preset="cardOverMedia"
+                        tintColor={glassTint}
+                        style={[StyleSheet.absoluteFill, {borderRadius: 8}]}>
+                        {content}
+                    </LiquidGlassView>
+                ) : (
+                    <View style={[StyleSheet.absoluteFill, styles.staticBg]}>{content}</View>
                 )}
-                <Flex
-                    direction="column"
-                    gap={2}
-                    style={{
-                        padding: 4,
-                        height: "100%",
-                        overflow: "hidden",
-                    }}
-                    align="center">
-                    <Text style={[styles.text, {fontWeight: "bold"}]} numberOfLines={5}>
-                        {showReschedule && active.isRescheduled && (
-                            <Text style={{color: theme.colors.warning}}>（调）</Text>
-                        )}
-                        {active.courseName}
-                    </Text>
-                    {!!active.venueName && (
-                        <Text style={styles.text}>
-                            <Icon name="map-marker" size={10} color={textColor} />
-                            {"\n" + active.venueName.replace("-", "\n")}
-                        </Text>
-                    )}
-                    {!!active.teacher && (
-                        <Text style={styles.text} ellipsizeMode="tail" numberOfLines={5}>
-                            <Icon name="account" style={styles.text} />
-                            {"\n" + active.teacher}
-                        </Text>
-                    )}
-                </Flex>
             </UnPressable>
         );
     },

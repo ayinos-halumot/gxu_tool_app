@@ -78,9 +78,7 @@ export function HomeScreen() {
                         pointerEvents="none"
                         preset="navigationBar"
                         paused={!focused}
-                        legibilityFloor={0.42}
                         tintColor={theme.mode === "dark" ? "rgba(16,18,20,0.38)" : "rgba(249,250,251,0.4)"}
-                        edgeReflectionStrength={0.4}
                         style={StyleSheet.absoluteFill}
                     />
                     <View style={styles.barInner}>
@@ -173,7 +171,6 @@ function RoundGlassButton({
             <Animated.View style={{transform: [{scale}], opacity: disabled ? 0.5 : 1}}>
                 <LiquidGlassView
                     preset="compactControl"
-                    legibilityFloor={0.45}
                     tintColor={dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.3)"}
                     style={{
                         width: size,

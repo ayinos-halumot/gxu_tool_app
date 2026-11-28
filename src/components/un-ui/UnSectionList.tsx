@@ -182,8 +182,6 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
                     <LiquidGlassView
                         key={section.title + si}
                         preset="cardOverMedia"
-                        legibilityFloor={0.4}
-                        edgeReflectionStrength={0.4}
                         tintColor={theme.mode === "dark" ? "rgba(28,32,38,0.3)" : "rgba(255,255,255,0.34)"}
                         style={style.glassSection}>
                         <View style={style.glassHeader}>

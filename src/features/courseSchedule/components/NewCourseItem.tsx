@@ -55,14 +55,14 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled,
                     position: "absolute",
                     width: "96%",
                     marginHorizontal: "2%",
-                    borderRadius: 12,
+                    borderRadius: 8,
                     overflow: "hidden",
                     height: span * timeSpanHeight - courseItemMargin * 2,
                     top: y * timeSpanHeight + courseItemMargin,
                 },
                 /** 静态兜底背景（真玻璃不可用或主动关闭时） */
                 staticBg: {
-                    borderRadius: 12,
+                    borderRadius: 8,
                     borderWidth: 1,
                     borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
                     shadowColor: "#000",
@@ -101,70 +101,75 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled,
         [span, y, store(useShallow(s => s.theme)), baseColor, theme.mode],
     );
 
+    /*
+     * 课程块
+     *
+     * 关键结构：**内容必须是玻璃的 children**。
+     * 如果把玻璃只当 absoluteFill 背景、文字平级盖上去，折射/倒影/交互光晕全部失效，
+     * 看起来就是一块半透明色板（之前「做得奇怪」就是这么来的）。
+     */
+    const content = (
+        <>
+            {conflictCount && conflictCount > 1 && (
+            <View style={styles.badge}>
+            <Text style={styles.badgeText}>{conflictCount}</Text>
+            </View>
+            )}
+            <Flex
+            direction="column"
+            gap={8}
+            style={{
+            padding: 4,
+            paddingTop: conflictCount && conflictCount > 1 ? 18 : 4,
+            height: "100%",
+            overflow: "hidden",
+            }}
+            align="center">
+            <Text style={[styles.text, {fontWeight: "bold"}]} numberOfLines={5}>
+            {item.status && (
+            <AttendanceStateIcon
+            defaultColor={styles.text.color}
+            state={item.status ?? AST.AttendanceState.NotStarted}
+            />
+            )}
+            {(item.isShift || isRescheduled) && <Text style={styles.text}>（调）</Text>}
+            {item.title}
+            </Text>
+            {item.subtitle && <Text style={styles.text}>{item.subtitle}</Text>}
+            
+            {!!item.location && (
+            <Text style={styles.text}>
+            <Icon name="map-marker" size={10} color={textColor} />
+            {"\n" + item.location.replace("-", "\n")}
+            </Text>
+            )}
+            
+            {!!item.teacher && (
+            <Text style={styles.text} ellipsizeMode="tail" numberOfLines={5}>
+            <Icon name="account" style={styles.text} />
+            {"\n" + item.teacher}
+            </Text>
+            )}
+            </Flex>
+        </>
+    );
+
     return (
         <UnPressable
             style={styles.container}
             onPress={function () {
                 return onPress?.(item);
             }}>
-            {/*
-              课程块背景
-              真玻璃：preset=cardOverMedia（可读性卡片）+ 课程色做 tintColor，
-                      这样既保留"按课程区分颜色"的功能，又能透出背后的壁纸。
-              兜底：原来的实色块。
-            */}
             {useRealGlass ? (
                 <LiquidGlassView
                     preset="cardOverMedia"
                     tintColor={glassTint}
-                    legibilityFloor={0.42}
-                    edgeReflectionStrength={0.35}
-                    style={[StyleSheet.absoluteFill, {borderRadius: 12}]}
-                />
+                    style={[StyleSheet.absoluteFill, {borderRadius: 8}]}>
+                    {content}
+                </LiquidGlassView>
             ) : (
-                <View style={[StyleSheet.absoluteFill, style.staticBg]} />
+                <View style={[StyleSheet.absoluteFill, style.staticBg]}>{content}</View>
             )}
-            {conflictCount && conflictCount > 1 && (
-                <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{conflictCount}</Text>
-                </View>
-            )}
-            <Flex
-                direction="column"
-                gap={8}
-                style={{
-                    padding: 4,
-                    paddingTop: conflictCount && conflictCount > 1 ? 18 : 4,
-                    height: "100%",
-                    overflow: "hidden",
-                }}
-                align="center">
-                <Text style={[styles.text, {fontWeight: "bold"}]} numberOfLines={5}>
-                    {item.status && (
-                        <AttendanceStateIcon
-                            defaultColor={styles.text.color}
-                            state={item.status ?? AST.AttendanceState.NotStarted}
-                        />
-                    )}
-                    {(item.isShift || isRescheduled) && <Text style={styles.text}>（调）</Text>}
-                    {item.title}
-                </Text>
-                {item.subtitle && <Text style={styles.text}>{item.subtitle}</Text>}
-
-                {!!item.location && (
-                    <Text style={styles.text}>
-                        <Icon name="map-marker" size={10} color={textColor} />
-                        {"\n" + item.location.replace("-", "\n")}
-                    </Text>
-                )}
-
-                {!!item.teacher && (
-                    <Text style={styles.text} ellipsizeMode="tail" numberOfLines={5}>
-                        <Icon name="account" style={styles.text} />
-                        {"\n" + item.teacher}
-                    </Text>
-                )}
-            </Flex>
         </UnPressable>
     );
 });
