@@ -111,6 +111,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
             <LiquidGlassView
                 /* 直接用库为悬浮底栏调好的材质，不手调参数 */
                 preset="floatingTabBar"
+                /* 给内容垫一层纱，保证浅色壁纸下图标文字也看得清 */
+                legibilityFloor={0.35}
                 interactive
                 style={styles.bar}
                 onLayout={e => setBarW(e.nativeEvent.layout.width)}>
@@ -203,14 +205,20 @@ const styles = StyleSheet.create({
      * 边框内侧，而玻璃条本身在 16px 的 padding 之后，不补这 16 就会整体左偏。
      * 不加 borderWidth：加了会在放大时露出一圈方框，像"方块光晕"。
      */
+    /*
+     * 玻璃滴
+     *
+     * 关键：**不要设 zIndex**。它在玻璃内部、按渲染顺序先于图标绘制，
+     * 一旦给了 zIndex 就会盖到图标文字上面（之前"玻璃滴遮挡图文"就是 zIndex:6 造成的）。
+     * left 用 0：坐标基准是玻璃内容区，不是外层容器。
+     */
     pill: {
         position: "absolute",
-        left: 16,
+        left: 0,
         top: 9,
         height: 46,
         borderRadius: 999,
         overflow: "hidden",
-        zIndex: 6,
     },
     gesture: {
         position: "absolute",
