@@ -5,21 +5,28 @@ import {ToolboxStack} from "@/route/screens/ToolboxStack.tsx";
 import {useTheme} from "@rneui/themed";
 import {HomeStack} from "@/route/screens/HomeStack.tsx";
 import {useWebView} from "@/hooks/app.ts";
-import {FloatingTabBar} from "@/components/app/FloatingTabBar.tsx";
-import {radius, spacing, typography} from "@/shared/md3.ts";
-import {Pressable, Text} from "react-native";
+import {buildScheme, radius, spacing, typography} from "@/shared/md3.ts";
+import {Pressable, StyleSheet, Text, View} from "react-native";
 import {Color} from "@/shared/color.ts";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
 
 const Tab = createBottomTabNavigator();
 
+/**
+ * 主框架底部导航
+ *
+ * 采用标准 MD3 NavigationBar：贴底、surface 底色、选中项有一个
+ * secondaryContainer 胶囊指示器包住图标（这是 MD3 官方导航栏的标志）。
+ * 不再使用之前的悬浮玻璃胶囊底栏。
+ */
 export default function MainTab() {
     const {theme} = useTheme();
     const {store} = useUserConfig();
     const bgOpacity = store(s => s.theme.bgOpacity);
     const {openInJw} = useWebView();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
 
-    /** 顶栏右侧「打开教务」：MD3 文字按钮，按下有 state layer */
+    /** 顶栏右侧「打开教务」 */
     const headerRightEle = () => (
         <Pressable
             onPress={() => openInJw("/xtgl/index_initMenu.html")}
@@ -30,24 +37,28 @@ export default function MainTab() {
                 borderRadius: radius.full,
                 backgroundColor: pressed ? "rgba(72,166,239,0.12)" : "transparent",
             })}>
-            <Text
-                style={{
-                    color: theme.colors.primary,
-                    fontSize: typography.labelLarge.fontSize,
-                    fontWeight: "600",
-                }}>
+            <Text style={{color: theme.colors.primary, fontSize: typography.labelLarge.fontSize, fontWeight: "600"}}>
                 打开教务
             </Text>
         </Pressable>
     );
 
+    /** MD3 导航图标：选中时套一个 secondaryContainer 胶囊指示器 */
+    const tabIcon = (name: string) => ({focused, color}: {focused: boolean; color: string}) => (
+        <View
+            style={[
+                styles.indicator,
+                {backgroundColor: focused ? scheme.secondaryContainer : "transparent"},
+            ]}>
+            <Icon name={name} color={color} size={24} />
+        </View>
+    );
+
     return (
         <Tab.Navigator
-            tabBar={props => <FloatingTabBar {...props} />}
             screenOptions={{
                 headerShadowVisible: false,
                 headerStyle: {
-                    // 顶栏保留底色，但跟随「背景蒙版相对透明度」，让壁纸在顶栏下也能透出一点
                     backgroundColor: Color(theme.colors.background).setAlpha(
                         ((theme.mode === "dark" ? 0.7 : 0.9) * bgOpacity) / 100,
                     ).rgbaString,
@@ -58,42 +69,53 @@ export default function MainTab() {
                     color: theme.colors.grey0,
                 },
                 headerRightContainerStyle: {paddingRight: 0},
-                // 底栏是悬浮的，内容要向下延伸到栏下方，所以给 scene 补底部留白。
-                // 背景必须是透明的：壁纸在 Root 的 ImageBackground 上，
-                // 这里再铺一层不透明底色会把壁纸整层盖掉（背景图「设置了但不显示」就是这个原因）。
+                // MD3 标准 NavigationBar 样式
+                tabBarStyle: {
+                    backgroundColor: scheme.surface,
+                    borderTopColor: scheme.outlineVariant,
+                    borderTopWidth: StyleSheet.hairlineWidth,
+                    height: 80,
+                    paddingTop: 8,
+                    paddingBottom: 14,
+                    elevation: 0,
+                },
+                tabBarActiveTintColor: scheme.onSecondaryContainer,
+                tabBarInactiveTintColor: scheme.onSurfaceVariant,
+                tabBarLabelStyle: {
+                    fontSize: typography.labelMedium.fontSize,
+                    fontWeight: "600",
+                    letterSpacing: 0.2,
+                },
                 sceneStyle: {
                     backgroundColor: "transparent",
-                    paddingBottom: 96,
                 },
                 headerRight: headerRightEle,
             }}>
             <Tab.Screen
                 name="home"
-                options={{
-                    headerShown: false,
-                    title: "首页",
-                    tabBarIcon: props => Icon({name: "home", ...props}),
-                }}
+                options={{headerShown: false, title: "首页", tabBarIcon: tabIcon("home")}}
                 component={HomeStack}
             />
             <Tab.Screen
                 name="tool"
-                options={{
-                    headerShown: false,
-                    title: "工具箱",
-                    tabBarIcon: props => Icon({name: "toolbox", ...props}),
-                }}
+                options={{headerShown: false, title: "工具箱", tabBarIcon: tabIcon("toolbox")}}
                 component={ToolboxStack}
             />
             <Tab.Screen
                 name="setting"
-                options={{
-                    title: "设置",
-                    headerShown: false,
-                    tabBarIcon: props => Icon({name: "cog", ...props}),
-                }}
+                options={{headerShown: false, title: "设置", tabBarIcon: tabIcon("cog")}}
                 component={SettingStack}
             />
         </Tab.Navigator>
     );
 }
+
+const styles = StyleSheet.create({
+    indicator: {
+        minWidth: 64,
+        height: 32,
+        borderRadius: 16,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+});
