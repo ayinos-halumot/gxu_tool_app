@@ -123,14 +123,18 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                             {
                                 width: pillW,
                                 transform: [{translateX: x}, {scale}],
-                                backgroundColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(72,166,239,0.20)",
                                 shadowColor: theme.colors.primary,
                                 shadowOpacity: isDark ? 0.4 : 0.28,
                                 shadowRadius: 12,
                                 shadowOffset: {width: 0, height: 3},
                             },
-                        ]}
-                    />
+                        ]}>
+                        {/* 玻璃滴本体：直接用库给小控件调好的材质（compactControl） */}
+                        <LiquidGlassView
+                            preset="compactControl"
+                            style={[StyleSheet.absoluteFill, {borderRadius: 999}]}
+                        />
+                    </Animated.View>
                 )}
                 {/* 手势层 */}
                 <View style={StyleSheet.absoluteFill} {...panResponder.panHandlers} />
