@@ -16,9 +16,7 @@ export function HomeStack() {
             screenOptions={{
                 headerShadowVisible: false,
                 headerStyle: {
-                    backgroundColor: Color(theme.colors.background).setAlpha(
-                        ((theme.mode === "dark" ? 0.7 : 0.9) * bgOpacity) / 100,
-                    ).rgbaString,
+                    backgroundColor: "transparent",
                 },
                 contentStyle: {
                     backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.1).setAlpha(

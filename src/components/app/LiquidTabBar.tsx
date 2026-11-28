@@ -40,7 +40,7 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 variant="clear"
                 intensity={45}
                 thickness={1}
-                edgeReflectionStrength={1}
+                edgeReflectionStrength={0.55}
                 legibilityFloor={0.12}
                 tintColor={isDark ? "rgba(20,22,28,0.28)" : "rgba(255,255,255,0.10)"}
                 interactive
