@@ -48,7 +48,8 @@ export const StackCourseItem = memo(
         const y = timeRange[0] - 1;
 
         const baseColor = getColor({title: active.courseName, kind: "course"}) ?? theme.colors.primary;
-        const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.62 : 0.38).rgbaString;
+        // 课程块保持基本不透明：叠在壁纸上也要能看清课程名
+    const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.92 : 0.86).rgbaString;
         const textColor = Color.mix(baseColor, theme.colors.black, 0.82).rgbaString;
 
         const styles = useMemo(
@@ -60,7 +61,7 @@ export const StackCourseItem = memo(
                         marginHorizontal: "2%",
                         borderRadius: 12,
                     borderWidth: 1,
-                    borderColor: theme.mode === "light" ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.10)",
+                    borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
                     shadowColor: "#000",
                     shadowOpacity: 0.07,
                     shadowRadius: 3,
