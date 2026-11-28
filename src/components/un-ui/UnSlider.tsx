@@ -129,6 +129,8 @@ export function UnSlider(props: Props & SliderProps) {
                     value={slidingRef.current ?? value}
                     containerStyle={props.sliderContainerStyle as any}
                     minimumTrackTintColor={minimumTrackTintColor}
+                    maximumTrackTintColor={scheme.surfaceContainerHighest}
+                    thumbTintColor={scheme.primary}
                     trackStyle={styles.track}
                     thumbStyle={styles.thumb}
                 />
