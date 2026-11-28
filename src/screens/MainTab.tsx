@@ -48,7 +48,7 @@ export default function MainTab() {
                     sceneStyle: {
                         // 底栏是悬浮层，内容需让出底部空间，避免最后一屏被挡。
                         // 背景设透明，让下层磨砂底透出来（磨砂底已在 Navigator 外层铺好）。
-                        paddingBottom: 96,
+                        paddingBottom: 132,
                         backgroundColor: "transparent",
                     },
                     headerRight: headerRightEle,

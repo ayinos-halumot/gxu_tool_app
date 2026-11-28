@@ -115,7 +115,25 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 tilt
                 style={styles.bar}
                 onLayout={e => setBarW(e.nativeEvent.layout.width)}>
-                {/* 三个 tab 的视觉（胶囊已移至玻璃外层，方便按压时撑出底栏） */}
+                {/* 玻璃滴：放在玻璃「内部」且先于 tab 渲染，这样 tab 图标文字永远在它上面 */}
+                {barW > 0 && (
+                    <Animated.View
+                        pointerEvents="none"
+                        style={[
+                            styles.pill,
+                            {
+                                width: pillW,
+                                transform: [{translateX: x}, {scale}],
+                                backgroundColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(72,166,239,0.20)",
+                                shadowColor: theme.colors.primary,
+                                shadowOpacity: isDark ? 0.4 : 0.28,
+                                shadowRadius: 12,
+                                shadowOffset: {width: 0, height: 3},
+                            },
+                        ]}
+                    />
+                )}
+                {/* 手势层 */}
                 <View style={StyleSheet.absoluteFill} {...panResponder.panHandlers} />
                 {state.routes.map((route, index) => {
                     const {options} = descriptors[route.key];
@@ -135,32 +153,6 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                     );
                 })}
             </LiquidGlassView>
-            {/* 滑动胶囊：放在玻璃「外层」，这样按压放大时能超出底栏高度而不被裁剪 */}
-            {barW > 0 && (
-                <Animated.View
-                    pointerEvents="none"
-                    style={[
-                        styles.pill,
-                        {
-                            width: pillW,
-                            transform: [{translateX: x}, {scale}],
-                            // 柔和外发光（不用边框，边框放大时会露方框）
-                            shadowColor: theme.colors.primary,
-                            shadowOpacity: isDark ? 0.45 : 0.3,
-                            shadowRadius: 14,
-                            shadowOffset: {width: 0, height: 4},
-                            elevation: 6,
-                        },
-                    ]}>
-                    {/* 玻璃滴：极淡高亮 + 圆角裁剪；不用 BlurView（Android 上会黑屏） */}
-                    <View
-                        style={[
-                            StyleSheet.absoluteFill,
-                            {backgroundColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(72,166,239,0.20)"},
-                        ]}
-                    />
-                </Animated.View>
-            )}
             {/* 手势层：盖在玻璃上，捕获滑动 */}
             <View
                 style={[
