@@ -1,5 +1,5 @@
 import React, {lazy, useMemo} from "react";
-import {BlurView} from "@react-native-community/blur";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
 import {createNativeStackNavigator, type NativeStackNavigationProp} from "@react-navigation/native-stack";
 import type {ParamListBase} from "@react-navigation/native";
 import {Color} from "@/shared/color.ts";
@@ -59,12 +59,14 @@ export function ToolboxStack() {
                 // 顶栏改成磨砂玻璃：内容穿透到栏下，被 BlurView 糊掉
                 headerTransparent: true,
                 headerBackground: () => (
-                    <BlurView
+                    <LiquidGlassView
+                        variant="regular"
+                        intensity={60}
+                        thickness={1}
+                        edgeReflectionStrength={0.6}
+                        legibilityFloor={0.2}
+                        borderRadius={0}
                         style={{flex: 1}}
-                        blurType={theme.mode === "dark" ? "dark" : "light"}
-                        blurAmount={20}
-                        blurRadius={10}
-                        reducedTransparencyFallbackColor="transparent"
                     />
                 ),
                 headerStyle: {

@@ -3,7 +3,7 @@ import {ScheduleCard} from "@/features/courseSchedule/components/ScheduleCard.ts
 import React, {useCallback, useRef, useState} from "react";
 import {UpdateCard} from "@/components/UpdateCard.tsx";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
-import {BlurView} from "@react-native-community/blur";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
 import {
     ScheduleHeaderContext,
     ScheduleHeaderState,
@@ -60,15 +60,19 @@ export function HomeScreen() {
 
                 {/* 固定标题栏（绝对定位在最上层） */}
                 <View style={[styles.bar, {paddingTop: insets.top, height: headerHeight}]} pointerEvents="box-none">
-                    {/* 顶部持续模糊：BlurView 直接模糊它背后的内容，滚到这里的东西都会被吃掉 */}
-                    <BlurView
+                    {/*
+                      顶部霜化玻璃：用库自己的 LiquidGlassView(regular=霜化)，
+                      不用 @react-native-community/blur —— 后者在 Android 传 blurRadius 会整屏黑。
+                    */}
+                    <LiquidGlassView
                         pointerEvents="none"
+                        variant="regular"
+                        intensity={60}
+                        thickness={1}
+                        edgeReflectionStrength={0.6}
+                        legibilityFloor={0.2}
+                        borderRadius={0}
                         style={StyleSheet.absoluteFill}
-                        blurType={theme.mode === "dark" ? "dark" : "light"}
-                        blurAmount={24}
-                        // Android 只认 blurRadius，不传等于没模糊
-                        blurRadius={10}
-                        reducedTransparencyFallbackColor="transparent"
                     />
                     {/* 再垫一层很薄的底色，确保内容不会在标题栏下清晰透出 */}
                     <View
@@ -123,14 +127,15 @@ export function HomeScreen() {
                 <View
                     pointerEvents="none"
                     style={[styles.bottomBlur, {height: 96 + insets.bottom}]}>
-                    <BlurView
+                    <LiquidGlassView
                         pointerEvents="none"
+                        variant="regular"
+                        intensity={60}
+                        thickness={1}
+                        edgeReflectionStrength={0.6}
+                        legibilityFloor={0.2}
+                        borderRadius={0}
                         style={StyleSheet.absoluteFill}
-                        blurType={theme.mode === "dark" ? "dark" : "light"}
-                        blurAmount={24}
-                        // Android 只认 blurRadius，不传等于没模糊
-                        blurRadius={10}
-                        reducedTransparencyFallbackColor="transparent"
                     />
                     <View
                         style={[

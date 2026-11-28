@@ -4,7 +4,6 @@ import type {BottomTabBarProps} from "@react-navigation/bottom-tabs";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {useTheme} from "@rneui/themed";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
-import {BlurView} from "@react-native-community/blur";
 import {glassTokens, getGlassCapability} from "@/shared/glass.ts";
 
 /**
@@ -153,18 +152,11 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                             elevation: 6,
                         },
                     ]}>
-                    {/* 玻璃滴本体：磨砂它背后的内容 + 一层极淡的高亮着色，就是苹果那种"水滴"质感 */}
-                    <BlurView
-                        style={StyleSheet.absoluteFill}
-                        blurType={isDark ? "dark" : "light"}
-                        blurAmount={20}
-                        blurRadius={18}
-                        reducedTransparencyFallbackColor="transparent"
-                    />
+                    {/* 玻璃滴：极淡高亮 + 圆角裁剪；不用 BlurView（Android 上会黑屏） */}
                     <View
                         style={[
                             StyleSheet.absoluteFill,
-                            {backgroundColor: isDark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.22)"},
+                            {backgroundColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(72,166,239,0.20)"},
                         ]}
                     />
                 </Animated.View>
