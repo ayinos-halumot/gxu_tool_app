@@ -45,12 +45,12 @@ export default function MainTab() {
                     headerStyle: {
                         backgroundColor: "transparent",
                     },
-                    sceneStyle: {
-                        // 底栏是悬浮层，内容需让出底部空间，避免最后一屏被挡。
-                        // 背景设透明，让下层磨砂底透出来（磨砂底已在 Navigator 外层铺好）。
-                        paddingBottom: 132,
-                        backgroundColor: "transparent",
-                    },
+                                    sceneStyle: {
+                    backgroundColor: "transparent",
+                    // 不留底部空白：内容必须铺到屏幕最底，这样底栏下方的组件能透过玻璃看见。
+                    // 滚动到底不被遮挡靠各页面自己的 contentContainerStyle.paddingBottom。
+                    paddingBottom: 0,
+                },
                     headerRight: headerRightEle,
                 }}>
                 <Tab.Screen
