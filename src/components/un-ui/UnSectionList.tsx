@@ -1,7 +1,7 @@
 import {Linking, SectionList, SectionListProps, StyleSheet, ToastAndroid, View} from "react-native";
 import Clipboard from "@react-native-clipboard/clipboard";
 import {Color} from "@/shared/color.ts";
-import {buildScheme, radius, spacing} from "@/shared/md3.ts";
+import {buildScheme, radius, spacing, typography} from "@/shared/md3.ts";
 import {useNavigation} from "@react-navigation/native";
 import {Text, useTheme} from "@rneui/themed";
 import {Icon} from "@/components/un-ui/Icon.tsx";
@@ -39,7 +39,13 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
     const style = StyleSheet.create({
         settingSectionContainer: {
             paddingBottom: "5%",
-            marginBottom: 10,
+            marginBottom: spacing.md + 2,
+        },
+        sectionTitle: {
+            fontSize: typography.titleMedium.fontSize,
+            lineHeight: typography.titleMedium.lineHeight,
+            fontWeight: "700",
+            letterSpacing: -0.2,
         },
         settingSectionHeader: {
             backgroundColor: bgColor,
@@ -65,8 +71,9 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
         settingItem: {
             flexDirection: "row",
             justifyContent: "space-between",
-            paddingVertical: 15,
-            paddingHorizontal: 10,
+            alignItems: "center",
+            paddingVertical: spacing.md + 2,
+            paddingHorizontal: spacing.sm + 2,
         },
         linkText: {
             borderBottomWidth: 1,
@@ -74,7 +81,9 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
             textAlign: "center",
         },
         labelText: {
-            fontSize: 16,
+            fontSize: typography.bodyLarge.fontSize,
+            lineHeight: typography.bodyLarge.lineHeight,
+            letterSpacing: 0.1,
         },
     });
 
@@ -153,7 +162,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
             contentContainerStyle={style.settingSectionContainer}
             renderSectionHeader={({section: {title}}) => (
                 <View style={style.settingSectionHeader}>
-                    <Text h4>{title}</Text>
+                    <Text style={style.sectionTitle}>{title}</Text>
                 </View>
             )}
             renderSectionFooter={() => <View style={style.settingSectionFooter} />}

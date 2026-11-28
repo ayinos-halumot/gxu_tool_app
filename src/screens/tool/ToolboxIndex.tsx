@@ -263,6 +263,7 @@ export function ToolboxIndex() {
             {toolList.map(section => (
                 <UnCard
                     titleColor={theme.colors.black}
+                    titleStyle={{fontSize: 15, fontWeight: "700"}}
                     style={style.settingSectionContainer}
                     title={section.title}
                     key={`tool-${section.title}`}>

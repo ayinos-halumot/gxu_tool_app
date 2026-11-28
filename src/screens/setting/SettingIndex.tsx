@@ -207,5 +207,5 @@ export function SettingIndex() {
         },
     ];
 
-    return <UnSectionList sections={settingList} contentContainerStyle={{padding: "5%"}} />;
+    return <UnSectionList sections={settingList} contentContainerStyle={{padding: "5%", paddingTop: "6%"}} />;
 }

@@ -33,7 +33,18 @@ function colorsFrom(scheme: Md3Scheme) {
     };
 }
 
-/** 组件级默认样式：统一圆角与文字尺度，避免每个页面各写一套 */
+/**
+ * 组件级默认样式（MD3 化）
+ *
+ * 作用：让项目里所有直接使用 @rneui/themed 自带组件的页面，无需改一行 JSX，
+ *      也自动获得 MD3 的圆角、间距、字号、字重。
+ *
+ * 修改注意：
+ *   1. 这里只写「形态」（圆角/间距/字号/字重），不要写死颜色——
+ *      components 是深色浅色共用的一份，写死颜色会导致深色模式发白；
+ *      颜色统一由 colorsFrom() 的灰色层级映射来。
+ *   2. 改间距/字号一律用 spacing / typography token，不要写魔法数字。
+ */
 const sharedComponents = {
     Divider: {
         style: {marginVertical: spacing.sm},
@@ -42,15 +53,53 @@ const sharedComponents = {
     Text: {
         style: {
             fontSize: typography.bodyMedium.fontSize,
+            lineHeight: typography.bodyMedium.lineHeight,
+            letterSpacing: typography.bodyMedium.letterSpacing,
             color: undefined as string | undefined,
         },
     },
     Button: {
-        buttonStyle: {borderRadius: radius.full},
-        titleStyle: {fontWeight: "600" as const, letterSpacing: 0.2},
+        buttonStyle: {
+            borderRadius: radius.full,
+            paddingVertical: spacing.sm + 2,
+            paddingHorizontal: spacing.lg,
+        },
+        titleStyle: {
+            fontSize: typography.labelLarge.fontSize,
+            fontWeight: "600" as const,
+            letterSpacing: 0.2,
+        },
     },
     Card: {
         containerStyle: {borderRadius: radius.lg},
+    },
+    Chip: {
+        buttonStyle: {borderRadius: radius.full},
+        containerStyle: {borderRadius: radius.full},
+        titleStyle: {
+            fontSize: typography.labelMedium.fontSize,
+            fontWeight: "600" as const,
+        },
+    },
+    Dialog: {
+        overlayStyle: {borderRadius: radius.xl},
+    },
+    ListItem: {
+        containerStyle: {paddingVertical: spacing.xs + 2},
+    },
+    SearchBar: {
+        containerStyle: {
+            borderRadius: radius.full,
+            borderWidth: 0,
+            borderTopWidth: 0,
+            borderBottomWidth: 0,
+        },
+        inputContainerStyle: {borderRadius: radius.full, borderBottomWidth: 0},
+        inputStyle: {fontSize: typography.bodyMedium.fontSize},
+    },
+    Slider: {
+        thumbStyle: {height: 18, width: 18, borderRadius: 9},
+        trackStyle: {height: 4, borderRadius: 2},
     },
 };
 
