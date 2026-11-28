@@ -66,12 +66,8 @@ export function HomeScreen() {
                     */}
                     <LiquidGlassView
                         pointerEvents="none"
-                        variant="regular"
-                        intensity={60}
-                        thickness={1}
-                        edgeReflectionStrength={0.6}
-                        legibilityFloor={0.2}
-                        borderRadius={0}
+                        /* 顶栏/底栏磨砂：用库的 navigationBar 预设 */
+                        preset="navigationBar"
                         style={StyleSheet.absoluteFill}
                     />
                     {/* 再垫一层很薄的底色，确保内容不会在标题栏下清晰透出 */}
@@ -129,12 +125,8 @@ export function HomeScreen() {
                     style={[styles.bottomBlur, {height: 96 + insets.bottom}]}>
                     <LiquidGlassView
                         pointerEvents="none"
-                        variant="regular"
-                        intensity={60}
-                        thickness={1}
-                        edgeReflectionStrength={0.6}
-                        legibilityFloor={0.2}
-                        borderRadius={0}
+                        /* 顶栏/底栏磨砂：用库的 navigationBar 预设 */
+                        preset="navigationBar"
                         style={StyleSheet.absoluteFill}
                     />
                     <View

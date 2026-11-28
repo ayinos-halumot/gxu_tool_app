@@ -4,7 +4,7 @@ import type {BottomTabBarProps} from "@react-navigation/bottom-tabs";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {useTheme} from "@rneui/themed";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
-import {glassTokens, getGlassCapability} from "@/shared/glass.ts";
+import {getGlassCapability} from "@/shared/glass.ts";
 
 /**
  * 液态玻璃悬浮底栏（带滑动胶囊）
@@ -109,10 +109,9 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
         <View pointerEvents="box-none" style={[styles.wrap, {paddingBottom: Math.max(insets.bottom, 10)}]}>
             {degraded && <Text style={styles.tierTag}>玻璃已降级：{caps.tier}（API {caps.osVersion}）</Text>}
             <LiquidGlassView
-                {...glassTokens.bar}
-                tintColor={isDark ? "rgba(20,22,28,0.26)" : "rgba(255,255,255,0.08)"}
+                /* 直接用库为悬浮底栏调好的材质，不手调参数 */
+                preset="floatingTabBar"
                 interactive
-                tilt
                 style={styles.bar}
                 onLayout={e => setBarW(e.nativeEvent.layout.width)}>
                 {/* 玻璃滴：放在玻璃「内部」且先于 tab 渲染，这样 tab 图标文字永远在它上面 */}

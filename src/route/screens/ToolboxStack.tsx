@@ -60,12 +60,7 @@ export function ToolboxStack() {
                 headerTransparent: true,
                 headerBackground: () => (
                     <LiquidGlassView
-                        variant="regular"
-                        intensity={60}
-                        thickness={1}
-                        edgeReflectionStrength={0.6}
-                        legibilityFloor={0.2}
-                        borderRadius={0}
+                        preset="navigationBar"
                         style={{flex: 1}}
                     />
                 ),
