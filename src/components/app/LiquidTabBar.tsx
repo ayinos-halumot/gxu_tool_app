@@ -4,6 +4,8 @@ import type {BottomTabBarProps} from "@react-navigation/bottom-tabs";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {useTheme} from "@rneui/themed";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {useIsFocused} from "@react-navigation/native";
+import {Text as RNText} from "react-native";
 import {getGlassCapability} from "@/shared/glass.ts";
 
 /**
@@ -24,6 +26,7 @@ import {getGlassCapability} from "@/shared/glass.ts";
  *   - 指示器本身不叠玻璃（否则每帧多一次截屏），液态感由整条底栏的玻璃提供。
  */
 export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps) {
+    const isFocused = useIsFocused();
     const insets = useSafeAreaInsets();
     const {theme} = useTheme();
     const isDark = theme.mode === "dark";
@@ -111,6 +114,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
             <LiquidGlassView
                 /* 直接用库为悬浮底栏调好的材质，不手调参数 */
                 preset="floatingTabBar"
+                /* 离屏/失焦时暂停每帧截屏（库的性能调优第 1 条） */
+                paused={!isFocused}
                 /* 给内容垫一层纱，保证浅色壁纸下图标文字也看得清 */
                 legibilityFloor={0.35}
                 interactive

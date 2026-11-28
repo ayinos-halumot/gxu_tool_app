@@ -1,5 +1,6 @@
 import React, {lazy, useMemo} from "react";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {useIsFocused} from "@react-navigation/native";
 import {createNativeStackNavigator, type NativeStackNavigationProp} from "@react-navigation/native-stack";
 import type {ParamListBase} from "@react-navigation/native";
 import {Color} from "@/shared/color.ts";
@@ -33,6 +34,7 @@ function emptyClassroomOptions({navigation}: {navigation: NativeStackNavigationP
 }
 
 export function ToolboxStack() {
+    const focused = useIsFocused();
     const {theme} = useTheme();
     const {primary} = theme.colors;
     const detailSurface = useMemo(() => todoDetailSurface(primary, todoToneSwatches(primary)[0]), [primary]);
@@ -79,7 +81,7 @@ export function ToolboxStack() {
                     headerTransparent: true,
                     headerStyle: {backgroundColor: "transparent"},
                     headerBackground: () => (
-                        <LiquidGlassView preset="navigationBar" style={{flex: 1}} />
+                        <LiquidGlassView preset="navigationBar" paused={!focused} style={{flex: 1}} />
                     ),
                     title: "工具箱",
                     contentStyle: {

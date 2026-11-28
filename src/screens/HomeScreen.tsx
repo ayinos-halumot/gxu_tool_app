@@ -4,6 +4,7 @@ import React, {useCallback, useRef, useState} from "react";
 import {UpdateCard} from "@/components/UpdateCard.tsx";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {useIsFocused} from "@react-navigation/native";
 import {
     ScheduleHeaderContext,
     ScheduleHeaderState,
@@ -25,6 +26,8 @@ import {useTheme} from "@rneui/themed";
 const TITLE_BAR_H = 56;
 
 export function HomeScreen() {
+    // 切到别的 tab 时暂停顶栏玻璃的每帧截屏
+    const focused = useIsFocused();
     const insets = useSafeAreaInsets();
     const {theme} = useTheme();
     const [header, setHeader] = useState<ScheduleHeaderState | null>(null);
@@ -68,6 +71,7 @@ export function HomeScreen() {
                         pointerEvents="none"
                         /* 顶栏/底栏磨砂：用库的 navigationBar 预设 */
                         preset="navigationBar"
+                        paused={!focused}
                         style={StyleSheet.absoluteFill}
                     />
                     {/* 再垫一层很薄的底色，确保内容不会在标题栏下清晰透出 */}

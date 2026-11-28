@@ -1,5 +1,6 @@
 import React, {lazy} from "react";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {useIsFocused} from "@react-navigation/native";
 import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import {Color} from "@/shared/color.ts";
 import {Button, useTheme} from "@rneui/themed";
@@ -10,6 +11,7 @@ import {useUserConfig} from "@/hooks/useUserConfig.ts";
 const Stack = createNativeStackNavigator();
 
 export function SettingStack() {
+    const focused = useIsFocused();
     const {theme} = useTheme();
     const {store} = useUserConfig();
     const bgOpacity = store(s => s.theme.bgOpacity);
@@ -57,7 +59,7 @@ export function SettingStack() {
                     headerTransparent: true,
                     headerStyle: {backgroundColor: "transparent"},
                     headerBackground: () => (
-                        <LiquidGlassView preset="navigationBar" style={{flex: 1}} />
+                        <LiquidGlassView preset="navigationBar" paused={!focused} style={{flex: 1}} />
                     ),
                     title: "工具箱设置",
                     contentStyle: {
