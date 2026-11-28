@@ -20,8 +20,8 @@ export function NextEventBanner({items, startDay, ready}: {
     }).filter(event => event.date.isAfter(now)).sort((a, b) => a.date.valueOf() - b.date.valueOf())[0]?.item;
     const {theme} = useTheme();
     const baseColor = theme.colors.primary;
-    const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.3 : 0.1).rgbaString;
-    const textColor = Color.mix(baseColor, theme.colors.black, 0.5).rgbaString;
+    const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.62 : 0.38).rgbaString;
+    const textColor = Color.mix(baseColor, theme.colors.black, 0.82).rgbaString;
 
     const daysFromNow = (item: {week: number; day: number}) => {
         if (!startDay) return "未知时间";
@@ -40,7 +40,7 @@ export function NextEventBanner({items, startDay, ready}: {
         container: {
             paddingHorizontal: 12,
             paddingVertical: 10,
-            borderRadius: 8,
+            borderRadius: 16,
             marginHorizontal: 6,
             justifyContent: "center",
             alignItems: "center",

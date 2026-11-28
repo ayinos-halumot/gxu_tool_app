@@ -62,12 +62,12 @@ export function PracticalCourseList(props: Props) {
             {courseList.map((course, index) => {
                 const itemStyle = StyleSheet.create({
                     course: {
-                        backgroundColor: Color(course.backgroundColor).setAlpha(theme.mode === "light" ? 0.3 : 0.1)
+                        backgroundColor: Color(course.backgroundColor).setAlpha(theme.mode === "light" ? 0.62 : 0.38)
                             .rgbaString,
                         borderColor: Color.mix(course.backgroundColor, theme.colors.grey4, 0.8).rgbaString,
                     },
                     text: {
-                        color: Color.mix(course.backgroundColor, theme.colors.black, 0.5).rgbaString,
+                        color: Color.mix(course.backgroundColor, theme.colors.black, 0.82).rgbaString,
                     },
                 });
                 return (

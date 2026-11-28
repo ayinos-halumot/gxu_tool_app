@@ -23,8 +23,8 @@ export const HolidayItem = memo(({item, onPress}: HolidayItemProps) => {
     const y = item.begin - 1;
 
     const baseColor = "#10B981";
-    const backgroundColor = Color(baseColor).setAlpha(0.12).rgbaString;
-    const textColor = Color.mix(baseColor, theme.colors.black, 0.7).rgbaString;
+    const backgroundColor = Color(baseColor).setAlpha(0.3).rgbaString;
+    const textColor = Color.mix(baseColor, theme.colors.black, 0.82).rgbaString;
 
     const isFullDay = span >= 8;
     const isShort = span <= 2;
@@ -36,7 +36,7 @@ export const HolidayItem = memo(({item, onPress}: HolidayItemProps) => {
                     position: "absolute",
                     width: "96%",
                     marginHorizontal: "2%",
-                    borderRadius: 6,
+                    borderRadius: 12,
                     backgroundColor: backgroundColor,
                     height: timeSpanHeight * (timeSpanHeight <= 40 ? 14 : 13),
                     top: y * timeSpanHeight + courseItemMargin,

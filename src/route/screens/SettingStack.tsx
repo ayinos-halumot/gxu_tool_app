@@ -1,4 +1,5 @@
 import React, {lazy} from "react";
+import {ScrollEdgeBlurView} from "react-native-liquid-glassmorphism";
 import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import {Color} from "@/shared/color.ts";
 import {Button, useTheme} from "@rneui/themed";
@@ -50,6 +51,11 @@ export function SettingStack() {
                 )}
                 options={{
                     title: "工具箱设置",
+                    // 内容延伸到顶栏下方，滚动穿过模糊层；标题保持清晰
+                    headerTransparent: true,
+                    headerBackground: () => (
+                        <ScrollEdgeBlurView edge="top" maxBlurRadius={20} falloff={0.85} style={{flex: 1}} />
+                    ),
                     contentStyle: {
                         backgroundColor: "transparent",
                     },

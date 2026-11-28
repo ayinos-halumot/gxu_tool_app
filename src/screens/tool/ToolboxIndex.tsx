@@ -2,6 +2,7 @@ import {ScrollView, StyleSheet, View} from "react-native";
 import {Text, useTheme} from "@rneui/themed";
 import {Color} from "@/shared/color.ts";
 import {type NavigationProp, type ParamListBase, useNavigation} from "@react-navigation/native";
+import {useHeaderHeight} from "@react-navigation/elements";
 import {Icon} from "@/components/un-ui/Icon.tsx";
 import React from "react";
 import {Flex, UnCard, UnPressable} from "@/components/un-ui";
@@ -259,7 +260,7 @@ export function ToolboxIndex() {
     }
 
     return (
-        <ScrollView contentContainerStyle={style.settingContainer}>
+        <ScrollView contentContainerStyle={[style.settingContainer, {paddingTop: headerHeight + 8, paddingBottom: 110}]}>
             {toolList.map(section => (
                 <UnCard
                     titleColor={theme.colors.black}
