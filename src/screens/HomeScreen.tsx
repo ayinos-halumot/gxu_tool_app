@@ -3,7 +3,7 @@ import {ScheduleCard} from "@/features/courseSchedule/components/ScheduleCard.ts
 import React, {useCallback, useRef, useState} from "react";
 import {UpdateCard} from "@/components/UpdateCard.tsx";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
-import {ScrollEdgeBlurView} from "react-native-liquid-glassmorphism";
+import {BlurView} from "@react-native-community/blur";
 import {
     ScheduleHeaderContext,
     ScheduleHeaderState,
@@ -53,27 +53,20 @@ export function HomeScreen() {
                     bounces={true}
                     showsVerticalScrollIndicator={false}
                     nestedScrollEnabled={true}
-                    contentContainerStyle={{gap: 8, paddingTop: headerHeight + 6, paddingBottom: 110}}>
+                    contentContainerStyle={{gap: 8, paddingTop: headerHeight + 6, paddingBottom: 96 + insets.bottom + 24}}>
                     <UpdateCard />
                     <ScheduleCard />
                 </ScrollView>
 
                 {/* 固定标题栏（绝对定位在最上层） */}
                 <View style={[styles.bar, {paddingTop: insets.top, height: headerHeight}]} pointerEvents="box-none">
-                    {/* 两层叠加：单层模糊在标题栏这种小高度里太弱，叠两层并把半径拉大 */}
-                    <ScrollEdgeBlurView
-                        edge="top"
-                        maxBlurRadius={70}
-                        falloff={1}
+                    {/* 顶部持续模糊：BlurView 直接模糊它背后的内容，滚到这里的东西都会被吃掉 */}
+                    <BlurView
                         pointerEvents="none"
                         style={StyleSheet.absoluteFill}
-                    />
-                    <ScrollEdgeBlurView
-                        edge="top"
-                        maxBlurRadius={70}
-                        falloff={0.85}
-                        pointerEvents="none"
-                        style={StyleSheet.absoluteFill}
+                        blurType={theme.mode === "dark" ? "dark" : "light"}
+                        blurAmount={24}
+                        reducedTransparencyFallbackColor="transparent"
                     />
                     {/* 再垫一层很薄的底色，确保内容不会在标题栏下清晰透出 */}
                     <View
@@ -128,11 +121,12 @@ export function HomeScreen() {
                 <View
                     pointerEvents="none"
                     style={[styles.bottomBlur, {height: 96 + insets.bottom}]}>
-                    <ScrollEdgeBlurView
-                        edge="bottom"
-                        maxBlurRadius={64}
-                        falloff={0.9}
+                    <BlurView
+                        pointerEvents="none"
                         style={StyleSheet.absoluteFill}
+                        blurType={theme.mode === "dark" ? "dark" : "light"}
+                        blurAmount={24}
+                        reducedTransparencyFallbackColor="transparent"
                     />
                     <View
                         style={[
