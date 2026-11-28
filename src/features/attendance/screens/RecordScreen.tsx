@@ -1,4 +1,5 @@
 import {Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Md3Chip} from "@/components/md3";
 import {Divider, Switch, useTheme} from "@rneui/themed";
 import moment from "moment";
 import {useRecord} from "@/features/attendance/hooks/useRecord.ts";
@@ -147,24 +148,19 @@ export function RecordScreen({selectedTerm}: Props) {
     return (
         <>
             <View style={{flex: 1}}>
-                <View style={[styles.filterRow, {backgroundColor: theme.colors.white}]}>
+                <View style={[styles.filterRow, {backgroundColor: theme.colors.white, borderRadius: 16, marginHorizontal: 12, marginTop: 8}]}>
                     <View>
                         <View style={styles.filterHeader}>
                             <Text style={[styles.filterTitle, {color: theme.colors.black}]}>仅看异常与近一周记录</Text>
 
-                            <TouchableOpacity
-                                style={styles.helpButton}
-                                accessibilityRole="button"
-                                accessibilityLabel="查看异常考勤说明"
-                                onPress={() => setShowModal(true)}>
-                                <Text style={[styles.helpText, {color: theme.colors.primary}]}>迟到与踩点</Text>
-                                <Icon
-                                    type="fontawesome"
-                                    name="circle-question"
-                                    color={theme.colors.primary}
-                                    size={14}
-                                />
-                            </TouchableOpacity>
+                            <Md3Chip
+                                variant="assist"
+                                label="迟到与踩点"
+                                leading={
+                                    <Icon type="fontawesome" name="circle-question" color={theme.colors.primary} size={14} />
+                                }
+                                onPress={() => setShowModal(true)}
+                            />
                         </View>
 
                         <Text style={[styles.filterHint, {color: theme.colors.grey2}]}>
@@ -189,7 +185,7 @@ export function RecordScreen({selectedTerm}: Props) {
                                         {formatRecordDate(date)}
                                     </Text>
                                 </View>
-                                <View style={[styles.groupBody, {backgroundColor: theme.colors.white}]}>
+                                <View style={[styles.groupBody, {backgroundColor: theme.colors.white, borderRadius: 16, overflow: "hidden"}]}>
                                     {items.map((record, index) => (
                                         <RecordCard
                                             key={`${record.courseName}-${record.periodRange}-${index}`}

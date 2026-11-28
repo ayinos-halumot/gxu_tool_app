@@ -1,6 +1,7 @@
 import React, {useState} from "react";
-import {ScrollView, StyleSheet, TouchableOpacity, View} from "react-native";
+import {ScrollView, StyleSheet, View} from "react-native";
 import {Divider, Text, useTheme} from "@rneui/themed";
+import {Md3Card, Md3SegmentedButton} from "@/components/md3";
 import type {HolidayItem, HolidayTab} from "../notices";
 import {NOTICES} from "../notices";
 
@@ -14,14 +15,7 @@ const HolidayCard = ({item}: {item: HolidayItem}) => {
     const {theme} = useTheme();
 
     return (
-        <View
-            style={[
-                styles.card,
-                {
-                    backgroundColor: theme.mode === "light" ? theme.colors.white : theme.colors.grey5,
-                    borderLeftColor: theme.colors.primary,
-                },
-            ]}>
+        <Md3Card variant="elevated" style={[styles.card, {borderLeftWidth: 4, borderLeftColor: theme.colors.primary}]}>
             <View style={styles.holidayHeader}>
                 <Text style={[styles.holidayName, {color: theme.colors.primary}]}>{item.name}</Text>
                 <Text
@@ -36,7 +30,7 @@ const HolidayCard = ({item}: {item: HolidayItem}) => {
                     <Text style={[styles.workText, {color: theme.colors.error}]}>调休：{item.workSchedule}</Text>
                 </>
             )}
-        </View>
+        </Md3Card>
     );
 };
 
@@ -48,24 +42,12 @@ export const HolidayScreen = () => {
 
     return (
         <View style={[styles.screen, {backgroundColor: theme.colors.background}]}>
-            <View style={styles.tabContainer}>
-                {TABS.map(tab => (
-                    <TouchableOpacity
-                        key={tab.id}
-                        style={[
-                            styles.tab,
-                            activeTab === tab.id && [styles.activeTab, {borderBottomColor: theme.colors.primary}],
-                        ]}
-                        onPress={() => setActiveTab(tab.id)}>
-                        <Text
-                            style={[
-                                styles.tabText,
-                                activeTab === tab.id && [styles.activeTabText, {color: theme.colors.primary}],
-                            ]}>
-                            {tab.label}
-                        </Text>
-                    </TouchableOpacity>
-                ))}
+            <View style={{paddingHorizontal: 20, paddingTop: 4}}>
+                <Md3SegmentedButton
+                    options={TABS.map(t => ({label: t.label, value: t.id}))}
+                    value={activeTab}
+                    onChange={v => setActiveTab(v as HolidayTab)}
+                />
             </View>
             <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
                 <View style={styles.header}>
@@ -111,15 +93,8 @@ const styles = StyleSheet.create({
         marginTop: 8,
     },
     card: {
-        borderRadius: 12,
-        padding: 16,
         marginBottom: 16,
-        borderLeftWidth: 4,
-        elevation: 2,
-        shadowColor: "#000",
-        shadowOffset: {width: 0, height: 2},
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
+        padding: 16,
     },
     holidayHeader: {
         flexDirection: "row",

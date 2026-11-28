@@ -1,4 +1,4 @@
-import {ActivityIndicator, ScrollView, StyleSheet, TouchableOpacity, View} from "react-native";
+import {ActivityIndicator, ScrollView, StyleSheet, View} from "react-native";
 import {Button, Divider, Text, useTheme} from "@rneui/themed";
 import React, {useMemo, useState} from "react";
 import Flex from "@/components/un-ui/Flex.tsx";
@@ -10,6 +10,7 @@ import {ChooseTerm} from "@/components/tool/infoQuery/examInfo/ChooseTerm.tsx";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {Icon, UnJsonEditor, UnPressable, UnText} from "@/components/un-ui";
 import {useScore} from "@/features/examScore/hooks/useScore.ts";
+import {Md3Button, Md3Chip} from "@/components/md3";
 
 export function ExamScore() {
     const {store: ucStore} = useUserConfig();
@@ -82,11 +83,11 @@ export function ExamScore() {
                                         {isLoading && <ActivityIndicator size="small" color={theme.colors.primary} />}
                                     </Flex>
                                 </Flex>
-                                <TouchableOpacity
-                                    onPress={() => navigation.navigate("gpaCalculator", {year: +year, term: +term})}
-                                    style={style.gpaCal}>
-                                    <Text style={{color: "white", fontSize: 16, fontWeight: "bold"}}>绩点计算器</Text>
-                                </TouchableOpacity>
+                                <Md3Button
+                                    variant="filled"
+                                    onPress={() => navigation.navigate("gpaCalculator", {year: +year, term: +term})}>
+                                    绩点计算器
+                                </Md3Button>
                             </Flex>
 
                             <Flex style={{width: "100%"}}>
