@@ -5,6 +5,7 @@ import {type NavigationProp, type ParamListBase, useNavigation} from "@react-nav
 import {Icon} from "@/components/un-ui/Icon.tsx";
 import React from "react";
 import {Flex, UnCard, UnPressable} from "@/components/un-ui";
+import {buildScheme} from "@/shared/md3.ts";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
 
 interface settingSection {
@@ -31,6 +32,7 @@ const iconSize = 25;
 export function ToolboxIndex() {
     const navigation = useNavigation<NavigationProp<ParamListBase>>();
     const {theme} = useTheme();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
     const {store} = useUserConfig();
     const bgOpacity = store(s => s.theme.bgOpacity);
 
@@ -236,11 +238,16 @@ export function ToolboxIndex() {
         },
         settingItem: {
             width: "33%",
-            borderRadius: 8,
-            paddingVertical: 10,
+            borderRadius: 14,
+            paddingVertical: 12,
         },
         toolIcon: {
-            marginVertical: 10,
+            width: 50,
+            height: 50,
+            borderRadius: 16,
+            alignItems: "center",
+            justifyContent: "center",
+            marginVertical: 8,
         },
         toolLabel: {
             fontSize: 14,
@@ -276,7 +283,7 @@ export function ToolboxIndex() {
                                     return itemClick(tool);
                                 }}>
                                 <Flex direction="column" inline>
-                                    <View style={style.toolIcon}>{tool.icon}</View>
+                                    <View style={[style.toolIcon, {backgroundColor: scheme.primaryContainer}]}>{tool.icon}</View>
                                     <Text style={style.toolLabel}>{tool.label}</Text>
                                 </Flex>
                             </UnPressable>

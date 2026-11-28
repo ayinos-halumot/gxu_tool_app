@@ -1,4 +1,6 @@
 import {Modal, ScrollView, StyleSheet, TouchableOpacity, View} from "react-native";
+import {Md3Button} from "@/components/md3";
+import {UnText} from "@/components/un-ui/UnText.tsx";
 import {ChooseTerm} from "@/components/tool/infoQuery/examInfo/ChooseTerm.tsx";
 import {Text, useTheme} from "@rneui/themed";
 import {useState} from "react";
@@ -70,11 +72,16 @@ export function GPAcalculator() {
         gpaContainer: {
             marginHorizontal: 10,
             marginTop: 10,
-            padding: 20,
+            paddingVertical: 26,
             backgroundColor: theme.colors.white,
-            borderRadius: 15,
+            borderRadius: 24,
             alignItems: "center",
             justifyContent: "center",
+            elevation: 3,
+            shadowColor: "#0a1520",
+            shadowOpacity: 0.12,
+            shadowRadius: 12,
+            shadowOffset: {width: 0, height: 5},
         },
         gpaValue: {
             fontSize: 32,
@@ -140,9 +147,9 @@ export function GPAcalculator() {
                 }}
             />
             <View style={styles.gpaContainer}>
-                <Text style={styles.gpaValue}>
+                <UnText variant="displayLarge" color={theme.colors.primary} style={{fontWeight: "800"}}>
                     {showWam?`WAM:${wam.toFixed(2)}`:`GPA:${gpa.toFixed(3)}`}
-                </Text>
+                </UnText>
             </View>
             <View style={[styles.listTitle, {flexDirection: "row", alignItems: "center",justifyContent:"space-between"}]}>
                 <View style={{flexDirection:"row",alignItems:"center"}}>
@@ -154,13 +161,9 @@ export function GPAcalculator() {
                        <Icon type="fontawesome" name="circle-question" color={theme.colors.primary} size={18} />
                     </TouchableOpacity>
                 </View>
-                <TouchableOpacity
-                    onPress={()=>setShowWam(prev=>!prev)}
-                    style={{backgroundColor:theme.colors.primary,paddingVertical:10,paddingHorizontal:12,borderRadius:6}}>
-                    <Text style={{color:"white",fontSize:16,fontWeight:"bold"}}>
-                        {showWam?"平均学分绩点":"加权平均成绩"}
-                    </Text>
-                </TouchableOpacity>
+                <Md3Button variant="filled" onPress={() => setShowWam(prev => !prev)}>
+                    {showWam ? "平均学分绩点" : "加权平均成绩"}
+                </Md3Button>
             </View>
             <ScrollView style={styles.listContainer}>
                 {scores && scores.length > 0 && (

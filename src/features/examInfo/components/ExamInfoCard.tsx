@@ -1,5 +1,6 @@
 import {StyleSheet, View} from "react-native";
-import {Card, Text, useTheme} from "@rneui/themed";
+import {Text, useTheme} from "@rneui/themed";
+import {Md3Card} from "@/components/md3";
 import dayjs from "dayjs";
 import Flex from "@/components/un-ui/Flex.tsx";
 import {Icon} from "@/components/un-ui";
@@ -99,7 +100,7 @@ export const ExamInfoCard = ({item}: Props) => {
     const timeText = isValidDayjs(item.date) ? `${item.date.format("MM月DD日 HH:mm")}` : item.time || "时间未定";
 
     return (
-        <Card containerStyle={styles.cardContainer}>
+        <Md3Card variant="elevated" style={styles.cardContainer}>
             <StatusBadge item={item} />
             <View style={styles.header}>
                 <Text h4 style={{textAlign: "center"}}>
@@ -114,6 +115,6 @@ export const ExamInfoCard = ({item}: Props) => {
             <View style={styles.footer}>
                 <Text style={{color: theme.colors.grey2, fontSize: 12}}>{item.type}</Text>
             </View>
-        </Card>
+        </Md3Card>
     );
 };
