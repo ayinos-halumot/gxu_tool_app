@@ -29,7 +29,7 @@ export function HomeStack() {
             <Stack.Screen
                 name="HomeScreen"
                 options={{
-                    headerShown: false,
+                    title: "日程表",
                 }}
                 component={lazy(() => import("@/screens/HomeScreen.tsx").then(m => ({default: m.HomeScreen})))}
             />

@@ -6,7 +6,6 @@ import {Icon} from "@/components/un-ui/Icon.tsx";
 import React from "react";
 import {Flex, UnCard, UnPressable} from "@/components/un-ui";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
 
 interface settingSection {
     title: string;
@@ -31,8 +30,6 @@ const iconSize = 25;
 
 export function ToolboxIndex() {
     const navigation = useNavigation<NavigationProp<ParamListBase>>();
-    const insets = useSafeAreaInsets();
-    const headerHeight = insets.top + 56;
     const {theme} = useTheme();
     const {store} = useUserConfig();
     const bgOpacity = store(s => s.theme.bgOpacity);
@@ -262,7 +259,7 @@ export function ToolboxIndex() {
     }
 
     return (
-        <ScrollView contentContainerStyle={[style.settingContainer, {paddingTop: headerHeight + 8, paddingBottom: 110}]}>
+        <ScrollView contentContainerStyle={[style.settingContainer, {paddingBottom: 110}]}>
             {toolList.map(section => (
                 <UnCard
                     titleColor={theme.colors.black}

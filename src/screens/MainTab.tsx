@@ -40,6 +40,8 @@ export default function MainTab() {
                         backgroundColor: "transparent",
                     },
                     sceneStyle: {
+                        // 底栏是悬浮层，内容需让出底部空间，避免最后一屏被挡
+                        paddingBottom: 92,
                         backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.2).setAlpha(
                             ((theme.mode === "dark" ? 0.8 : 0.4) * bgOpacity) / 100,
                         ).rgbaString,

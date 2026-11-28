@@ -7,15 +7,12 @@ import {UnSlider} from "@/components/un-ui/UnSlider.tsx";
 import {UnListSection, UnSectionList} from "@/components/un-ui/UnSectionList.tsx";
 import {ToastAndroid} from "react-native";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {useCourseData} from "@/hooks/useCourseData.ts";
 import {Color} from "@/shared/color.ts";
 import {getCurrentOTAVersionCode, getCurrentOTAVersionName} from "@/core/ota.ts";
 import {apkVersionName, runningOtaCode, runningOtaName} from "@/core/appInfo.ts";
 
 export function SettingIndex() {
-    const insets = useSafeAreaInsets();
-    const headerHeight = insets.top + 56;
     const {store: ucStore} = useUserConfig();
     const {store} = useCourseData();
 
@@ -212,6 +209,6 @@ export function SettingIndex() {
 
     return <UnSectionList
             sections={settingList}
-            contentContainerStyle={{padding: "5%", paddingTop: headerHeight + 12, paddingBottom: 110}}
+            contentContainerStyle={{padding: "5%", paddingBottom: 110}}
         />;
 }

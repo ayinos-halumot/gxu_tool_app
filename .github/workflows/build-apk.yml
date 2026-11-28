@@ -61,7 +61,7 @@ jobs:
           # RN 0.84 的 debug 变体不内嵌 JS，只能走 release；仓库无 release.keystore，复用 debug 签名
           sed -i 's/signingConfig signingConfigs.release/signingConfig signingConfigs.debug/' android/app/build.gradle
           sed -i 's/def enableProguardInReleaseBuilds = true/def enableProguardInReleaseBuilds = false/' android/app/build.gradle
-          sed -i 's/applicationId "com.gxu_tool_app"/applicationId "com.gxu_tool_app.md3"/' android/app/build.gradle
+          sed -i 's/applicationId "com.gxu_tool_app"/applicationId "com.gxu_tool_app.glass"/' android/app/build.gradle
           grep -nE 'signingConfig signingConfigs|enableProguardInReleaseBuilds|applicationId' android/app/build.gradle
 
       - name: Build release APK

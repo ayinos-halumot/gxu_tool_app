@@ -1,5 +1,4 @@
 import React, {lazy, useMemo} from "react";
-import {ScrollEdgeBlurView} from "react-native-liquid-glassmorphism";
 import {createNativeStackNavigator, type NativeStackNavigationProp} from "@react-navigation/native-stack";
 import type {ParamListBase} from "@react-navigation/native";
 import {Color} from "@/shared/color.ts";
@@ -73,11 +72,6 @@ export function ToolboxStack() {
                 component={lazy(() => import("@/screens/tool/ToolboxIndex.tsx").then(m => ({default: m.ToolboxIndex})))}
                 options={{
                     title: "工具箱",
-                    // 内容延伸到顶栏下方，滚动穿过模糊层；标题保持清晰
-                    headerTransparent: true,
-                    headerBackground: () => (
-                        <ScrollEdgeBlurView edge="top" maxBlurRadius={20} falloff={0.85} style={{flex: 1}} />
-                    ),
                     contentStyle: {
                         backgroundColor: "transparent",
                     },
