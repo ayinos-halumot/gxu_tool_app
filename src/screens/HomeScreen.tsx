@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet, Text, View} from "react-native";
+import {Animated, Pressable, ScrollView, StyleSheet, Text, View} from "react-native";
 import {ScheduleCard} from "@/features/courseSchedule/components/ScheduleCard.tsx";
 import React, {useCallback, useRef, useState} from "react";
 import {UpdateCard} from "@/components/UpdateCard.tsx";
@@ -9,7 +9,6 @@ import {
     ScheduleHeaderState,
 } from "@/features/courseSchedule/components/ScheduleHeaderContext.tsx";
 import {Icon} from "@/components/un-ui/Icon.tsx";
-import {UnPressable} from "@/components/un-ui/UnPressable.tsx";
 import {useTheme} from "@rneui/themed";
 
 /**
@@ -107,21 +106,20 @@ export function HomeScreen() {
                             {header?.solarTerm}
                         </View>
                         <View style={styles.barRight}>
-                            <UnPressable onPress={() => header?.onRefresh()} disabled={header?.refreshing}>
-                                <Icon
-                                    name={header?.refreshing ? "loading" : "refresh"}
-                                    size={22}
-                                    style={header?.refreshing ? {opacity: 0.5} : undefined}
-                                />
-                            </UnPressable>
+                            <RoundGlassButton
+                                onPress={() => header?.onRefresh()}
+                                disabled={header?.refreshing}
+                                dark={theme.mode === "dark"}>
+                                <Icon name={header?.refreshing ? "loading" : "refresh"} size={20} />
+                            </RoundGlassButton>
                             {header?.showHistory && (
-                                <UnPressable onPress={() => header?.onGoCurrent()}>
-                                    <Icon name="history" size={22} />
-                                </UnPressable>
+                                <RoundGlassButton onPress={() => header?.onGoCurrent()} dark={theme.mode === "dark"}>
+                                    <Icon name="history" size={20} />
+                                </RoundGlassButton>
                             )}
-                            <UnPressable onPress={() => header?.onOpenMenu()}>
-                                <Icon name="menu" size={22} />
-                            </UnPressable>
+                            <RoundGlassButton onPress={() => header?.onOpenMenu()} dark={theme.mode === "dark"}>
+                                <Icon name="menu" size={20} />
+                            </RoundGlassButton>
                         </View>
                     </View>
                 </View>
@@ -151,3 +149,47 @@ const styles = StyleSheet.create({
     barRight: {flexDirection: "row", alignItems: "center", gap: 16},
     title: {fontSize: 22, fontWeight: "700", letterSpacing: -0.2},
 });
+
+/**
+ * 圆形玻璃按钮
+ *
+ * 作用：顶栏可互动组件统一用这个——圆形半透明底 + 按压缩放反馈。
+ *      深色/浅色各自一档底色，避免在壁纸上糊成一团。
+ *
+ * 修改注意：size 决定圆角（= size / 2），不要再用方角。
+ */
+function RoundGlassButton({
+    children,
+    onPress,
+    disabled,
+    size = 40,
+    dark,
+}: {
+    children: React.ReactNode;
+    onPress?: () => void;
+    disabled?: boolean;
+    size?: number;
+    dark?: boolean;
+}) {
+    const scale = useRef(new Animated.Value(1)).current;
+    const to = (v: number) => Animated.spring(scale, {toValue: v, useNativeDriver: true, friction: 6}).start();
+    return (
+        <Pressable onPress={onPress} disabled={disabled} onPressIn={() => to(0.88)} onPressOut={() => to(1)}>
+            <Animated.View
+                style={{
+                    width: size,
+                    height: size,
+                    borderRadius: size / 2,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: dark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.34)",
+                    borderWidth: 1,
+                    borderColor: dark ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.55)",
+                    transform: [{scale}],
+                    opacity: disabled ? 0.5 : 1,
+                }}>
+                {children}
+            </Animated.View>
+        </Pressable>
+    );
+}

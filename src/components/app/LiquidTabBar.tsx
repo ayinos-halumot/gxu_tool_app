@@ -1,24 +1,26 @@
-import React from "react";
-import {Pressable, StyleSheet, Text, View} from "react-native";
+import React, {useEffect, useMemo, useRef, useState} from "react";
+import {Animated, PanResponder, StyleSheet, Text, View} from "react-native";
 import type {BottomTabBarProps} from "@react-navigation/bottom-tabs";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {useTheme} from "@rneui/themed";
 import {LiquidGlassView, getGlassCapabilities} from "react-native-liquid-glassmorphism";
 
 /**
- * 液态玻璃悬浮底栏
+ * 液态玻璃悬浮底栏（带滑动胶囊）
  *
- * 作用：用 react-native-liquid-glassmorphism 的原生玻璃层替代默认底栏。
+ * 作用：
+ *   1. 整条底栏是原生玻璃层（LiquidGlassView）；
+ *   2. 选中态是一个胶囊指示器，手指在底栏上滑动时它会实时跟随，
+ *      按下时放大（scale 1.14），松手吸附到最近的 tab 并切换。
  *
- * 参数说明（这里是调过一轮的）：
- *   - 不用 preset="floatingTabBar"：那个预设是 variant='regular'（霜化）+ legibilityFloor 0.2，
- *     在浅色纯色背景上会显得像一块实心板，所以改为 variant="clear" + 极淡 tint，
- *     让背后内容能透出来；
- *   - legibilityFloor 保留 0.12，给图标文字垫一层很薄的纱，避免完全看不清；
- *   - interactive 依赖 children，图标与文字必须放在 <LiquidGlassView> 内部。
+ * 为什么不用 Pressable 而用 PanResponder：
+ *   要实现「滑动跟随」，必须捕获整个底栏的连续手势；Pressable 只能给到点击，
+ *   做不到手指移动过程中胶囊跟着走。
  *
- * 降级提示：设备如果不是 refraction/glass 档（比如低于 Android 13），
- *           会在底栏上方显示一行小字，方便判断"没效果"是参数问题还是设备问题。
+ * 修改注意：
+ *   - 指示器宽度按「格宽 × 0.86」算，格宽来自底栏实测宽度；
+ *   - 动画统一走 Animated（native driver），不要在这里引第三方动画库；
+ *   - 指示器本身不叠玻璃（否则每帧多一次截屏），液态感由整条底栏的玻璃提供。
  */
 export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps) {
     const insets = useSafeAreaInsets();
@@ -27,15 +29,82 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
     const caps = getGlassCapabilities();
     const degraded = caps.tier !== "refraction" && caps.tier !== "glass";
 
+    const count = state.routes.length;
+    const [barW, setBarW] = useState(0);
+    const cellW = barW > 0 ? barW / count : 0;
+    const pillW = cellW * 0.86;
+
+    const x = useRef(new Animated.Value(0)).current;
+    const scale = useRef(new Animated.Value(1)).current;
+    const xRef = useRef(0);
+    const draggingRef = useRef(false);
+
+    // 胶囊目标位置（居中于第 idx 格）
+    const targetFor = (idx: number) => idx * cellW + (cellW - pillW) / 2;
+
+    // 首次布局完成 / tab 变化时，把胶囊弹到对应位置
+    useEffect(() => {
+        if (cellW <= 0) return;
+        const to = targetFor(state.index);
+        xRef.current = to;
+        Animated.spring(x, {toValue: to, useNativeDriver: true, friction: 9, tension: 90}).start();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [state.index, cellW, pillW]);
+
+    const goTo = (idx: number) => {
+        const route = state.routes[idx];
+        if (!route) return;
+        const event = navigation.emit({type: "tabPress", target: route.key, canPreventDefault: true});
+        if (state.index !== idx && !event.defaultPrevented) {
+            navigation.navigate(route.name);
+        }
+    };
+
+    const panResponder = useMemo(
+        () =>
+            PanResponder.create({
+                onStartShouldSetPanResponder: () => true,
+                onMoveShouldSetPanResponder: () => true,
+                onPanResponderGrant: () => {
+                    draggingRef.current = true;
+                    Animated.spring(scale, {toValue: 1.14, useNativeDriver: true, friction: 6}).start();
+                },
+                onPanResponderMove: (_, g) => {
+                    if (cellW <= 0) return;
+                    // 以胶囊起始位置为基准，跟随手指横向位移，限制在底栏范围内
+                    const next = Math.max(0, Math.min(barW - pillW, xRef.current + g.dx));
+                    x.setValue(next);
+                },
+                onPanResponderRelease: (_, g) => {
+                    draggingRef.current = false;
+                    Animated.spring(scale, {toValue: 1, useNativeDriver: true, friction: 6}).start();
+                    if (cellW <= 0) return;
+                    const moved = Math.abs(g.dx) > 6;
+                    // 滑动：按最终位置吸附到最近的格；点击：按点击到的格
+                    const fingerX = (xRef.current + g.dx) + pillW / 2;
+                    let idx = Math.round((fingerX - cellW / 2) / cellW);
+                    idx = Math.max(0, Math.min(count - 1, idx));
+                    if (!moved) {
+                        // 点击：用按下的实际 x
+                        idx = Math.max(0, Math.min(count - 1, Math.round((g.x0 - cellW / 2) / cellW)));
+                    }
+                    const to = targetFor(idx);
+                    xRef.current = to;
+                    Animated.spring(x, {toValue: to, useNativeDriver: true, friction: 9, tension: 90}).start();
+                    goTo(idx);
+                },
+                onPanResponderTerminate: () => {
+                    draggingRef.current = false;
+                    Animated.spring(scale, {toValue: 1, useNativeDriver: true}).start();
+                },
+            }),
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [cellW, pillW, barW, count, state.index],
+    );
+
     return (
-        <View
-            pointerEvents="box-none"
-            style={[styles.wrap, {paddingBottom: Math.max(insets.bottom, 10)}]}>
-            {degraded && (
-                <Text style={styles.tierTag}>
-                    玻璃已降级：{caps.tier}（API {caps.osVersion}）
-                </Text>
-            )}
+        <View pointerEvents="box-none" style={[styles.wrap, {paddingBottom: Math.max(insets.bottom, 10)}]}>
+            {degraded && <Text style={styles.tierTag}>玻璃已降级：{caps.tier}（API {caps.osVersion}）</Text>}
             <LiquidGlassView
                 variant="clear"
                 intensity={55}
@@ -46,54 +115,40 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 interactive
                 tilt
                 borderRadius={32}
-                style={styles.bar}>
+                style={styles.bar}
+                onLayout={e => setBarW(e.nativeEvent.layout.width)}>
+                {/* 滑动胶囊指示器（绝对定位，跟随手指） */}
+                {barW > 0 && (
+                    <Animated.View
+                        pointerEvents="none"
+                        style={[
+                            styles.pill,
+                            {
+                                width: pillW,
+                                transform: [{translateX: x}, {scale}],
+                                backgroundColor: isDark ? "rgba(255,255,255,0.20)" : "rgba(72,166,239,0.20)",
+                                borderColor: isDark ? "rgba(255,255,255,0.28)" : "rgba(72,166,239,0.35)",
+                            },
+                        ]}
+                    />
+                )}
+                {/* 手势层 + 三个 tab 的视觉 */}
+                <View style={StyleSheet.absoluteFill} {...panResponder.panHandlers} />
                 {state.routes.map((route, index) => {
                     const {options} = descriptors[route.key];
                     const label = (options.title ?? options.tabBarLabel ?? route.name) as string;
                     const focused = state.index === index;
                     const color = focused ? theme.colors.primary : theme.colors.grey2;
-
-                    const onPress = () => {
-                        const event = navigation.emit({
-                            type: "tabPress",
-                            target: route.key,
-                            canPreventDefault: true,
-                        });
-                        if (!focused && !event.defaultPrevented) {
-                            navigation.navigate(route.name);
-                        }
-                    };
-                    const onLongPress = () => {
-                        navigation.emit({type: "tabLongPress", target: route.key});
-                    };
-
                     const icon = options.tabBarIcon?.({focused, color, size: focused ? 21 : 20});
-
                     return (
-                        <Pressable
-                            key={route.key}
-                            accessibilityRole="button"
-                            accessibilityState={focused ? {selected: true} : {}}
-                            onPress={onPress}
-                            onLongPress={onLongPress}
-                            style={styles.tabHit}>
-                            <View
-                                style={[
-                                    styles.tabInner,
-                                    focused && {
-                                        backgroundColor: isDark
-                                            ? "rgba(255,255,255,0.22)"
-                                            : "rgba(72,166,239,0.22)",
-                                    },
-                                ]}>
+                        <View key={route.key} pointerEvents="none" style={styles.tab}>
+                            <View style={styles.tabInner}>
                                 {icon}
-                                <Text
-                                    numberOfLines={1}
-                                    style={[styles.tabLabel, {color}, focused && {fontWeight: "700"}]}>
+                                <Text numberOfLines={1} style={[styles.tabLabel, {color}, focused && {fontWeight: "700"}]}>
                                     {label}
                                 </Text>
                             </View>
-                        </Pressable>
+                        </View>
                     );
                 })}
             </LiquidGlassView>
@@ -129,21 +184,22 @@ const styles = StyleSheet.create({
         paddingHorizontal: 6,
         overflow: "hidden",
     },
-    tabHit: {flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 2},
-    // 选中胶囊：alignSelf + flexGrow/Shrink=0 保证它贴合内容、不被 tabHit 拉宽，
-    // 这样 borderRadius 999 才会呈现出真正的「药丸」而不是宽矩形。
+    pill: {
+        position: "absolute",
+        left: 0,
+        top: 9,
+        height: 46,
+        borderRadius: 999,
+        borderWidth: 1,
+    },
+    tab: {flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 2},
     tabInner: {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        alignSelf: "center",
-        flexGrow: 0,
-        flexShrink: 0,
         gap: 6,
         paddingVertical: 8,
-        paddingHorizontal: 16,
-        borderRadius: 999,
-        overflow: "hidden",
+        paddingHorizontal: 12,
     },
     tabLabel: {fontSize: 11.5, letterSpacing: 0.2},
 });
