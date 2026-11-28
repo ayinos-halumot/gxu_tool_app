@@ -12,7 +12,6 @@ import {useCourseData} from "@/hooks/useCourseData.ts";
 import {Color} from "@/shared/color.ts";
 import {getCurrentOTAVersionCode, getCurrentOTAVersionName} from "@/core/ota.ts";
 import {apkVersionName, runningOtaCode, runningOtaName} from "@/core/appInfo.ts";
-import {useSafeAreaInsets} from "react-native-safe-area-context";
 
 export function SettingIndex() {
     const insets = useSafeAreaInsets();
