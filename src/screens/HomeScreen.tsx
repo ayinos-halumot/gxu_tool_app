@@ -67,7 +67,7 @@ export function HomeScreen() {
                         blurType={theme.mode === "dark" ? "dark" : "light"}
                         blurAmount={24}
                         // Android 只认 blurRadius，不传等于没模糊
-                        blurRadius={20}
+                        blurRadius={10}
                         reducedTransparencyFallbackColor="transparent"
                     />
                     {/* 再垫一层很薄的底色，确保内容不会在标题栏下清晰透出 */}
@@ -129,7 +129,7 @@ export function HomeScreen() {
                         blurType={theme.mode === "dark" ? "dark" : "light"}
                         blurAmount={24}
                         // Android 只认 blurRadius，不传等于没模糊
-                        blurRadius={20}
+                        blurRadius={10}
                         reducedTransparencyFallbackColor="transparent"
                     />
                     <View

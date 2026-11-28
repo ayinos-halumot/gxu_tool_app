@@ -4,6 +4,7 @@ import type {BottomTabBarProps} from "@react-navigation/bottom-tabs";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {useTheme} from "@rneui/themed";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {BlurView} from "@react-native-community/blur";
 import {glassTokens, getGlassCapability} from "@/shared/glass.ts";
 
 /**
@@ -144,10 +145,29 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                         {
                             width: pillW,
                             transform: [{translateX: x}, {scale}],
-                            backgroundColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(72,166,239,0.18)",
+                            // 柔和外发光（不用边框，边框放大时会露方框）
+                            shadowColor: theme.colors.primary,
+                            shadowOpacity: isDark ? 0.45 : 0.3,
+                            shadowRadius: 14,
+                            shadowOffset: {width: 0, height: 4},
+                            elevation: 6,
                         },
-                    ]}
-                />
+                    ]}>
+                    {/* 玻璃滴本体：磨砂它背后的内容 + 一层极淡的高亮着色，就是苹果那种"水滴"质感 */}
+                    <BlurView
+                        style={StyleSheet.absoluteFill}
+                        blurType={isDark ? "dark" : "light"}
+                        blurAmount={20}
+                        blurRadius={18}
+                        reducedTransparencyFallbackColor="transparent"
+                    />
+                    <View
+                        style={[
+                            StyleSheet.absoluteFill,
+                            {backgroundColor: isDark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.22)"},
+                        ]}
+                    />
+                </Animated.View>
             )}
             {/* 手势层：盖在玻璃上，捕获滑动 */}
             <View
@@ -202,6 +222,7 @@ const styles = StyleSheet.create({
         top: 9,
         height: 46,
         borderRadius: 999,
+        overflow: "hidden",
         zIndex: 6,
     },
     gesture: {

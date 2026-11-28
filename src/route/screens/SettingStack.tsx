@@ -1,4 +1,5 @@
 import React, {lazy} from "react";
+import {BlurView} from "@react-native-community/blur";
 import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import {Color} from "@/shared/color.ts";
 import {Button, useTheme} from "@rneui/themed";
@@ -31,6 +32,17 @@ export function SettingStack() {
             initialRouteName="settingIndex"
             screenOptions={{
                 headerShadowVisible: false,
+                // 顶栏改成磨砂玻璃：内容穿透到栏下，被 BlurView 糊掉
+                headerTransparent: true,
+                headerBackground: () => (
+                    <BlurView
+                        style={{flex: 1}}
+                        blurType={theme.mode === "dark" ? "dark" : "light"}
+                        blurAmount={20}
+                        blurRadius={10}
+                        reducedTransparencyFallbackColor="transparent"
+                    />
+                ),
                 headerStyle: {
                     backgroundColor: "transparent",
                 },
@@ -65,10 +77,9 @@ export function SettingStack() {
                 options={{
                     title: "偏好设置",
                     headerStyle: {
-                        backgroundColor: Color(theme.colors.background).setAlpha(
-                            ((theme.mode === "dark" ? 0.5 : 0.4) * bgOpacity) / 100,
-                        ).rgbaString,
-                    },
+                    // 必须透明：否则会盖住下面的 headerBackground 磨砂层
+                    backgroundColor: "transparent",
+                },
                     contentStyle: {
                         backgroundColor: "transparent",
                     },
