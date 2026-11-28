@@ -8,7 +8,7 @@ import {HomeStack} from "@/route/screens/HomeStack.tsx";
 import {useWebView} from "@/hooks/app.ts";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {LiquidTabBar} from "@/components/app/LiquidTabBar.tsx";
-import {StyleSheet, View} from "react-native";
+import {View} from "react-native";
 import {BlurView} from "@react-native-community/blur";
 import {glassTokens} from "@/shared/glass.ts";
 
@@ -34,23 +34,9 @@ export default function MainTab() {
     return (
         <View style={{flex: 1}}>
             {/*
-              磨砂底：垫在导航容器下面，把壁纸"模糊后再透出"。
-              这样既保留玻璃背后的色彩，又不会让壁纸细节把文字糊掉。
-              Scene 本身设成透明，内容直接压在这层磨砂上。
+              不铺全页磨砂：参考效果里壁纸是「清晰可见」的，只靠卡片自身的半透明
+              和顶/底两端的磨砂来分层。整页模糊会把壁纸糊成一片灰，反而失去玻璃意义。
             */}
-            <BlurView
-                style={StyleSheet.absoluteFill}
-                blurType={theme.mode === "dark" ? "dark" : "light"}
-                blurAmount={18}
-                reducedTransparencyFallbackColor={theme.colors.background}
-            />
-            <View
-                pointerEvents="none"
-                style={[
-                    StyleSheet.absoluteFill,
-                    {backgroundColor: theme.mode === "dark" ? "rgba(12,15,18,0.42)" : "rgba(248,250,252,0.46)"},
-                ]}
-            />
             <Tab.Navigator
                 tabBar={props => <LiquidTabBar {...props} />}
                 screenOptions={{

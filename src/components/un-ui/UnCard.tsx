@@ -33,7 +33,7 @@ export function UnCard(props: UnCardProps) {
                 theme.mode === "light" ? "#ffffff" : "#1a2230",
                 theme.colors.primary,
                 0.06,
-            ).setAlpha(0.42 + (0.45 * bgOpacity) / 100).rgbaString,
+            ).setAlpha(0.5 + (0.34 * bgOpacity) / 100).rgbaString,
             borderRadius: 18,
             padding: 12,
             borderWidth: 1,

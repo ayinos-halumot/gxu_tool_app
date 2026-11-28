@@ -32,7 +32,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
         theme.mode === "light" ? theme.colors.background : theme.colors.grey5,
         theme.colors.primary,
         0.3,
-    ).setAlpha(0.18 + ((theme.mode === "light" ? 0.78 : 0.42) * bgOpacity) / 100).rgbaString;
+    ).setAlpha(0.24 + ((theme.mode === "light" ? 0.46 : 0.3) * bgOpacity) / 100).rgbaString;
     const borderRadius = 8;
     const span = 18;
     const style = StyleSheet.create({
