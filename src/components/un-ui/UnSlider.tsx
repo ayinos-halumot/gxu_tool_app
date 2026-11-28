@@ -2,7 +2,7 @@ import {SliderProps} from "@rneui/base";
 import {Slider, Text, useTheme} from "@rneui/themed";
 import {StyleProp, StyleSheet, View, ViewStyle} from "react-native";
 import Flex from "./Flex.tsx";
-import {Color} from "@/shared/color.ts";
+import {buildScheme, radius} from "@/shared/md3.ts";
 import {useCallback, useMemo, useRef, useState} from "react";
 import {NumberInput} from "@/components/un-ui/NumberInput.tsx";
 
@@ -27,6 +27,7 @@ const styles = StyleSheet.create({
 
 export function UnSlider(props: Props & SliderProps) {
     const {theme} = useTheme();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
     const [inputMode, setInputMode] = useState(props.inputMode);
     const [inputValue, setInputValue] = useState<number | null>(null);
     const slidingRef = useRef<number | null>(null);
@@ -41,18 +42,15 @@ export function UnSlider(props: Props & SliderProps) {
             String(props.maximumValue ?? 0).length,
         );
         return {
-            backgroundColor: Color(theme.colors.black).setAlpha(0.1).rgbaString,
+            backgroundColor: scheme.surfaceContainerHigh,
             width: maxLen * 9 + 20,
             textAlign: "center" as const,
             paddingVertical: 6,
-            borderRadius: 4,
+            borderRadius: radius.xs,
         };
-    }, [theme.colors.black, props.minimumValue, props.maximumValue]);
+    }, [scheme.surfaceContainerHigh, props.minimumValue, props.maximumValue]);
 
-    const minimumTrackTintColor = useMemo(
-        () => Color.mix(theme.colors.primary, theme.colors.grey2).rgbaString,
-        [theme.colors.primary, theme.colors.grey2],
-    );
+    const minimumTrackTintColor = useMemo(() => scheme.primary, [scheme.primary]);
 
     const clamp = useCallback(
         (v: number) => {

@@ -30,7 +30,7 @@ export type UnIconProps = Omit<IconProps, "type"> & {
 
 export function Icon({type = "material", name, size = 12, color, rotate, ...props}: UnIconProps) {
     const {theme} = useTheme();
-    const iconColor = color || theme.colors.black;
+    const iconColor = color || theme.colors.grey0;
     const rotateStyle: TextStyle | undefined =
         rotate !== undefined ? {transform: [{rotate: `${rotate}deg`}]} : undefined;
 

@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import {forwardRef, useImperativeHandle, useMemo, useRef, useState} from "react";
 import {useTheme} from "@rneui/themed";
+import {radius} from "@/shared/md3.ts";
 
 export interface GridInputProps extends Omit<TextInputProps, "style"> {
     /** 格子总数，例如学号为 10 */
@@ -147,12 +148,8 @@ export const UnGridInput = forwardRef<TextInput, GridInputProps>((props, ref) =>
                                                 ? theme.colors.primary
                                                 : theme.colors.grey4,
                                         backgroundColor: isDisabled
-                                            ? theme.mode === "dark"
-                                                ? "rgba(255,255,255,0.02)"
-                                                : "#F3F4F6"
-                                            : theme.mode === "dark"
-                                              ? "rgba(255,255,255,0.05)"
-                                              : "#F9FAFB",
+                                            ? theme.colors.grey5
+                                            : theme.colors.grey4,
                                     },
                                     cellStyle,
                                     isCellActive && activeCellStyle,
@@ -161,7 +158,7 @@ export const UnGridInput = forwardRef<TextInput, GridInputProps>((props, ref) =>
                                     style={[
                                         styles.cellText,
                                         {
-                                            color: isDisabled ? theme.colors.grey3 : theme.colors.black,
+                                            color: isDisabled ? theme.colors.grey3 : theme.colors.grey0,
                                             fontSize: Math.max(14, Math.floor(cellWidth * 0.55)),
                                         },
                                         textStyle,
@@ -194,7 +191,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     cell: {
-        borderRadius: 6,
+        borderRadius: radius.sm,
         borderWidth: 1.5,
         alignItems: "center",
         justifyContent: "center",

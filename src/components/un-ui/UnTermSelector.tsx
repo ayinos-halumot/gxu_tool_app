@@ -2,7 +2,7 @@ import {SchoolTerms, SchoolTermValue, SchoolYears, SchoolYearValue} from "@/type
 import {ScrollView, StyleSheet, View} from "react-native";
 import {Flex, Icon, UnPressable, UnText, UnTooltip, vh, vw} from "@/components/un-ui/index.ts";
 import {Divider, useTheme} from "@rneui/themed";
-import {Color} from "@/shared/color.ts";
+import {buildScheme, radius, spacing} from "@/shared/md3.ts";
 import {useEffect, useState} from "react";
 
 export interface UnTermSelectorProps {
@@ -32,13 +32,13 @@ export function UnTermSelector(props: UnTermSelectorProps) {
             paddingHorizontal: 16,
         },
         option: {
-            borderRadius: 8,
+            borderRadius: radius.sm,
             paddingHorizontal: 8,
             paddingVertical: 12,
         },
         selectedOption: {
-            backgroundColor: Color.mix(theme.colors.primary, theme.colors.grey3, 0.7).rgbaString,
-            borderRadius: 8,
+            backgroundColor: scheme.primaryContainer,
+            borderRadius: radius.sm,
             paddingVertical: 12,
             paddingHorizontal: 8,
         },

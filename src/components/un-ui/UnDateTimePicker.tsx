@@ -1,6 +1,6 @@
 import {StyleSheet} from "react-native";
 import {Dialog, Text, useTheme} from "@rneui/themed";
-import {Color} from "@/shared/color.ts";
+import {buildScheme, radius, spacing} from "@/shared/md3.ts";
 import React, {useEffect, useState} from "react";
 import DateTimePicker, {type DateType, useDefaultStyles} from "react-native-ui-datepicker";
 import moment from "moment/moment";
@@ -27,18 +27,15 @@ interface Props {
 export function UnDateTimePicker(props: Props) {
     const defaultStyles = useDefaultStyles();
     const {theme} = useTheme();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
     const [dialogVisible, setDialogVisible] = useState(false);
     const [value, setValue] = useState(props.value);
     const style = StyleSheet.create({
         labelContainer: {
-            backgroundColor: Color.mix(
-                theme.colors.grey5,
-                theme.colors.primary,
-                theme.mode === "light" ? 0.15 : 0.2,
-            ).setAlpha(theme.mode === "light" ? 0.7 : 0.55).rgbaString,
-            borderRadius: 5,
-            paddingHorizontal: 15,
-            paddingVertical: 10,
+            backgroundColor: scheme.surfaceContainerHigh,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.lg - 1,
+            paddingVertical: spacing.sm + 2,
         },
     });
 

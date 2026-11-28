@@ -1,6 +1,7 @@
 import React, {useState} from "react";
 import {Text, useTheme} from "@rneui/themed";
 import {StyleSheet, TouchableOpacity, View, ViewProps} from "react-native";
+import {buildScheme, radius, spacing, typography} from "@/shared/md3.ts";
 
 interface Props {
     options: Option[];
@@ -16,44 +17,54 @@ interface Option {
     checked: boolean;
 }
 
+/**
+ * 单选组（横向胶囊）
+ *
+ * 作用：把一组互斥选项渲染成等宽胶囊，跟随 MD3 的容器色与描边色。
+ *
+ * 修改注意：
+ *   1. 未选中用 surfaceContainerLow + outlineVariant 描边，选中用 primaryContainer；
+ *   2. 圆角走 radius.md，不要写死数字。
+ */
 export function UnOption(props: Props & ViewProps) {
     const {options, label, onSelect, selectedIndex, ...viewProps} = props;
     const {theme} = useTheme();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
     const [selectIdx, setSelectIdx] = useState<number>(-1);
 
     const styles = StyleSheet.create({
-        item: {marginBottom: 16},
+        item: {marginBottom: spacing.lg},
         itemTitle: {
-            fontSize: 14,
-            lineHeight: 22,
-            color: theme.colors.black,
-            marginBottom: 12,
+            fontSize: typography.bodyMedium.fontSize,
+            lineHeight: typography.bodyMedium.lineHeight,
+            color: scheme.onSurface,
+            marginBottom: spacing.md,
         },
         radioRow: {
             flexDirection: "row",
             justifyContent: "space-between",
-            gap: 6,
+            gap: spacing.xs + 2,
         },
         radioWrap: {
             flex: 1,
             alignItems: "center",
             justifyContent: "center",
-            paddingVertical: 10,
-            borderRadius: 10,
+            paddingVertical: spacing.sm + 2,
+            borderRadius: radius.md,
             borderWidth: 1,
-            borderColor: theme.mode === "dark" ? "rgba(255,255,255,0.08)" : "#f0f0f0",
-            backgroundColor: theme.mode === "dark" ? "rgba(255,255,255,0.03)" : "#fafafa",
+            borderColor: scheme.outlineVariant,
+            backgroundColor: scheme.surfaceContainerLow,
         },
         radioDot: {
             width: 8,
             height: 8,
-            borderRadius: 4,
-            backgroundColor: theme.mode === "dark" ? "rgba(255,255,255,0.2)" : "#d9d9d9",
-            marginBottom: 6,
+            borderRadius: radius.xs,
+            backgroundColor: scheme.outline,
+            marginBottom: spacing.xs + 2,
         },
         radioText: {
-            fontSize: 11,
-            color: theme.colors.grey2,
+            fontSize: typography.labelMedium.fontSize,
+            color: scheme.onSurfaceVariant,
             textAlign: "center",
         },
     });
@@ -76,17 +87,20 @@ export function UnOption(props: Props & ViewProps) {
                             style={[
                                 styles.radioWrap,
                                 active && {
-                                    borderColor: theme.colors.primary,
-                                    backgroundColor: `${theme.colors.primary}15`,
+                                    borderColor: scheme.primary,
+                                    backgroundColor: scheme.primaryContainer,
                                 },
                             ]}
                             onPress={() => {
                                 onSelect?.(optIdx);
                                 if (selectedIndex === undefined) setSelectIdx(optIdx);
                             }}>
-                            <View style={[styles.radioDot, active && {backgroundColor: theme.colors.primary}]} />
+                            <View style={[styles.radioDot, active && {backgroundColor: scheme.primary}]} />
                             <Text
-                                style={[styles.radioText, active && {color: theme.colors.primary, fontWeight: "600"}]}>
+                                style={[
+                                    styles.radioText,
+                                    active && {color: scheme.onPrimaryContainer, fontWeight: "600"},
+                                ]}>
                                 {opt.label}
                             </Text>
                         </TouchableOpacity>

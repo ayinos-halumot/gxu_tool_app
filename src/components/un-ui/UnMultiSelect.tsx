@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from "react";
 import {Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View} from "react-native";
 import {useTheme} from "@rneui/themed";
 import {Color} from "@/shared/color";
+import {buildScheme, radius, spacing} from "@/shared/md3.ts";
 import {Icon} from "./Icon";
 import {UnPressable} from "./UnPressable";
 import {UnText} from "./UnText";
@@ -43,17 +44,10 @@ export function UnMultiSelect(props: UnMultiSelectProps) {
     const triggerRef = useRef<View>(null);
     const selected = new Set(selectedValues);
     const selectedLabels = options.filter(option => selected.has(option.value)).map(option => option.label);
-    const controlBackground = Color.mix(
-        theme.colors.grey5,
-        theme.colors.primary,
-        theme.mode === "light" ? 0.15 : 0.2,
-    ).setAlpha(theme.mode === "light" ? 0.7 : 0.55).rgbaString;
-    const floatingBackground = Color.mix(
-        theme.colors.background,
-        theme.colors.primary,
-        theme.mode === "light" ? 0.1 : 0.2,
-    ).rgbaString;
-    const floatingShadow = Color.mix(theme.colors.grey2, theme.colors.primary, 0.25).setAlpha(0.4).rgbaString;
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
+    const controlBackground = scheme.surfaceContainerHigh;
+    const floatingBackground = scheme.surfaceContainerLow;
+    const floatingShadow = scheme.shadow;
     const summary =
         selectedLabels.length === 0
             ? emptyLabel
@@ -209,7 +203,7 @@ const styles = StyleSheet.create({
     },
     field: {
         minHeight: 40,
-        borderRadius: 8,
+        borderRadius: radius.sm,
         paddingHorizontal: 12,
         flexDirection: "row",
         alignItems: "center",
@@ -226,7 +220,7 @@ const styles = StyleSheet.create({
     },
     dropdown: {
         position: "absolute",
-        borderRadius: 10,
+        borderRadius: radius.md,
         zIndex: 1000,
         elevation: 12,
         shadowOffset: {width: 0, height: 4},
@@ -235,7 +229,7 @@ const styles = StyleSheet.create({
     },
     dropdownSurface: {
         flexShrink: 1,
-        borderRadius: 10,
+        borderRadius: radius.md,
         overflow: "hidden",
     },
     dropdownScroll: {

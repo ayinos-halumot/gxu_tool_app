@@ -1,5 +1,5 @@
 import {ScrollView, StyleSheet, TextStyle, ViewStyle} from "react-native";
-import {Color} from "@/shared/color.ts";
+import {buildScheme, radius, spacing, typography} from "@/shared/md3.ts";
 import {useTheme} from "@rneui/themed";
 import React, {useMemo} from "react";
 import {Cell, Row, Table} from "react-native-reanimated-table";
@@ -41,7 +41,7 @@ export function UnTable<T = any>(props: UnTableProps<T>) {
     const {theme} = useTheme();
     const style = StyleSheet.create({
         tableText: {
-            color: theme.colors.black,
+            color: scheme.onSurface,
             textAlign: "center",
             margin: 5,
         },
@@ -50,16 +50,12 @@ export function UnTable<T = any>(props: UnTableProps<T>) {
             borderBottomColor: theme.colors.grey2,
         },
         table: {
-            borderRadius: 16,
+            borderRadius: radius.lg,
             paddingBottom: 16,
             overflow: "hidden",
         },
         tableHeader: {
-            backgroundColor: Color.mix(
-                Color(theme.colors.primary),
-                Color(theme.colors.background),
-                theme.mode === "dark" ? 0.5 : 0.2,
-            ).setAlpha(theme.mode === "dark" ? 0.4 : 0.6).rgbaString,
+            backgroundColor: scheme.surfaceContainerHigh,
         },
         noData: {
             padding: 8,

@@ -1,6 +1,7 @@
 import {Linking, SectionList, SectionListProps, StyleSheet, ToastAndroid, View} from "react-native";
 import Clipboard from "@react-native-clipboard/clipboard";
 import {Color} from "@/shared/color.ts";
+import {buildScheme, radius, spacing} from "@/shared/md3.ts";
 import {useNavigation} from "@react-navigation/native";
 import {Text, useTheme} from "@rneui/themed";
 import {Icon} from "@/components/un-ui/Icon.tsx";
@@ -27,14 +28,14 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
     const navigation = useNavigation();
     const {theme} = useTheme();
     const bgOpacity = store(s => s.theme.bgOpacity);
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
 
-    const bgColor = Color.mix(
-        theme.mode === "light" ? theme.colors.background : theme.colors.grey5,
-        theme.colors.primary,
-        0.3,
-    ).setAlpha(0.1 + ((theme.mode === "light" ? 0.7 : 0.1) * bgOpacity) / 100).rgbaString;
-    const borderRadius = 8;
-    const span = 8;
+    // 底色取 MD3 的 surfaceContainerLow，透明度仍跟随用户的「背景蒙版相对透明度」
+    const bgColor = Color(scheme.surfaceContainerLow)
+        .setAlpha(Math.min(1, 0.1 + ((theme.mode === "light" ? 0.7 : 0.1) * bgOpacity) / 100))
+        .rgbaString;
+    const sectionRadius = radius.md;
+    const span = spacing.sm;
     const style = StyleSheet.create({
         settingSectionContainer: {
             paddingBottom: "5%",
@@ -42,20 +43,20 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
         },
         settingSectionHeader: {
             backgroundColor: bgColor,
-            paddingHorizontal: borderRadius,
-            borderTopLeftRadius: borderRadius,
-            borderTopRightRadius: borderRadius,
-            paddingTop: borderRadius,
-            paddingBottom: 4,
+            paddingHorizontal: sectionRadius,
+            borderTopLeftRadius: sectionRadius,
+            borderTopRightRadius: sectionRadius,
+            paddingTop: sectionRadius,
+            paddingBottom: spacing.xs,
         },
         settingSectionFooter: {
             marginBottom: span,
             backgroundColor: bgColor,
-            height: borderRadius,
-            paddingHorizontal: borderRadius,
-            borderBottomLeftRadius: borderRadius,
-            borderBottomRightRadius: borderRadius,
-            paddingTop: borderRadius,
+            height: sectionRadius,
+            paddingHorizontal: sectionRadius,
+            borderBottomLeftRadius: sectionRadius,
+            borderBottomRightRadius: sectionRadius,
+            paddingTop: sectionRadius,
         },
         settingItemContainer: {
             backgroundColor: bgColor,
@@ -69,7 +70,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
         },
         linkText: {
             borderBottomWidth: 1,
-            borderBottomColor: theme.colors.black,
+            borderBottomColor: scheme.onSurface,
             textAlign: "center",
         },
         labelText: {
@@ -91,7 +92,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
         const itemStyle = [
             style.settingItem,
             underlined && {
-                borderBottomColor: Color.mix(theme.colors.grey3, theme.colors.primary).setAlpha(0.3).rgbaString,
+                borderBottomColor: scheme.outlineVariant,
                 borderBottomWidth: 1,
             },
         ];

@@ -2,6 +2,7 @@ import {StyleSheet, View} from "react-native";
 import Flex from "./Flex.tsx";
 import {Dialog, Text, useTheme} from "@rneui/themed";
 import {BaseColor, Color} from "@/shared/color.ts";
+import {buildScheme, radius, spacing} from "@/shared/md3.ts";
 import {useCallback, useEffect, useRef, useState} from "react";
 import type {ComponentType} from "react";
 import {UnPressable} from "@/components/un-ui";
@@ -45,6 +46,7 @@ function toHex(color: string | undefined): string {
  */
 export function ColorPicker(props: Partial<Props>) {
     const {theme} = useTheme();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
     const [visible, setVisible] = useState(false);
     const [hex, setHex] = useState(() => toHex(props.color));
     const [wheelColor, setWheelColor] = useState(hex);
@@ -81,16 +83,16 @@ export function ColorPicker(props: Partial<Props>) {
 
     const style = StyleSheet.create({
         labelContainer: {
-            borderColor: theme.colors.grey4,
+            borderColor: scheme.outlineVariant,
             borderWidth: 1,
-            borderRadius: 5,
-            padding: 5,
+            borderRadius: radius.md,
+            padding: spacing.xs + 1,
             height: size,
         },
         colorLabel: {
             width: size * (2 / 3),
             height: size * (2 / 3),
-            borderRadius: 3,
+            borderRadius: radius.xs - 1,
             backgroundColor: hex,
         },
         dialog: {
@@ -118,8 +120,8 @@ export function ColorPicker(props: Partial<Props>) {
             <Dialog
                 isVisible={visible}
                 onBackdropPress={handleConfirm}
-                overlayStyle={[style.dialog, {backgroundColor: theme.colors.grey5}]}>
-                <Dialog.Title title="选择颜色" titleStyle={{color: theme.colors.black}} />
+                overlayStyle={[style.dialog, {backgroundColor: scheme.surfaceContainerHigh}]}>
+                <Dialog.Title title="选择颜色" titleStyle={{color: scheme.onSurface}} />
                 <View style={style.wheelContainer}>
                     <WheelColorPicker
                         color={wheelColor}

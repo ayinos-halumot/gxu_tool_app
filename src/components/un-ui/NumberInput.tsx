@@ -1,7 +1,7 @@
 import {StyleSheet, TextInput, View} from "react-native";
 import Flex from "./Flex.tsx";
 import {Icon} from "./Icon.tsx";
-import {Color} from "@/shared/color.ts";
+import {buildScheme, radius} from "@/shared/md3.ts";
 import {useRef} from "react";
 import {useTheme} from "@rneui/themed";
 import {UnPressable} from "@/components/un-ui";
@@ -20,36 +20,33 @@ export interface NumberInputProps {
 
 export function NumberInput(props: NumberInputProps) {
     const {theme} = useTheme();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
     const style = StyleSheet.create({
         container: {
-            borderRadius: 5,
+            borderRadius: radius.md,
             height: props.size ?? 30,
-            backgroundColor: Color(theme.colors.black).setAlpha(0.1).rgbaString,
+            backgroundColor: scheme.surfaceContainerHigh,
         },
         leftIcon: {
             width: props.size ?? 30,
             height: "100%",
             borderRightWidth: 1,
-            borderRightColor: theme.colors.grey4,
+            borderRightColor: scheme.outlineVariant,
             backgroundColor:
-                props.value <= (props.min ?? Number.MIN_SAFE_INTEGER)
-                    ? Color(theme.colors.grey5).setAlpha(0.7).rgbaString
-                    : undefined,
+                props.value <= (props.min ?? Number.MIN_SAFE_INTEGER) ? scheme.surfaceContainerHighest : undefined,
         },
         input: {
             paddingHorizontal: 10,
-            color: theme.colors.black,
+            color: scheme.onSurface,
             marginVertical: -10,
         },
         rightIcon: {
             width: props.size ?? 30,
             height: "100%",
             borderLeftWidth: 1,
-            borderLeftColor: theme.colors.grey4,
+            borderLeftColor: scheme.outlineVariant,
             backgroundColor:
-                props.value >= (props.max ?? Number.MAX_SAFE_INTEGER)
-                    ? Color(theme.colors.grey5).setAlpha(0.7).rgbaString
-                    : undefined,
+                props.value >= (props.max ?? Number.MAX_SAFE_INTEGER) ? scheme.surfaceContainerHighest : undefined,
         },
     });
 
@@ -77,9 +74,7 @@ export function NumberInput(props: NumberInputProps) {
                         name="minus"
                         size={(props.size ?? 30) / 2}
                         color={
-                            props.value <= (props.min ?? Number.MIN_SAFE_INTEGER)
-                                ? Color(theme.colors.black).setAlpha(0.5).rgbaString
-                                : undefined
+                            props.value <= (props.min ?? Number.MIN_SAFE_INTEGER) ? scheme.onSurfaceVariant : undefined
                         }
                     />
                 </Flex>
@@ -120,9 +115,7 @@ export function NumberInput(props: NumberInputProps) {
                         name="plus"
                         size={(props.size ?? 30) / 2}
                         color={
-                            props.value >= (props.max ?? Number.MAX_SAFE_INTEGER)
-                                ? Color(theme.colors.black).setAlpha(0.5).rgbaString
-                                : undefined
+                            props.value >= (props.max ?? Number.MAX_SAFE_INTEGER) ? scheme.onSurfaceVariant : undefined
                         }
                     />
                 </Flex>

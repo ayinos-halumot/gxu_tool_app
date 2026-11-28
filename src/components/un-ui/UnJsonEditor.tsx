@@ -7,6 +7,7 @@ import {Icon} from "./Icon";
 import {NumberInput} from "./NumberInput";
 import {UnText} from "./UnText";
 import {Color} from "@/shared/color";
+import {radius} from "@/shared/md3.ts";
 import {UnPressable} from "./UnPressable";
 import {SafeAreaView} from "react-native-safe-area-context";
 
@@ -231,7 +232,7 @@ function PrimitiveLine(props: PrimitiveLineProps) {
     const line = props.line;
     const theme = props.theme;
     const value = line.value;
-    const dimColor = Color(theme.colors.black).setAlpha(0.5).rgbaString;
+    const dimColor = theme.colors.grey1;
 
     const nullEditingState = useState(false);
     const nullEditing = nullEditingState[0];
@@ -256,12 +257,12 @@ function PrimitiveLine(props: PrimitiveLineProps) {
                     fontFamily: MONO_FONT,
                     fontSize: 13,
                     fontWeight: "600",
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                 },
                 keyInput: {
                     fontFamily: MONO_FONT,
                     fontSize: 13,
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                     borderBottomWidth: 1,
                     borderBottomColor: theme.colors.grey4,
                     paddingVertical: 0,
@@ -297,7 +298,7 @@ function PrimitiveLine(props: PrimitiveLineProps) {
                 nullPressable: {
                     paddingHorizontal: 6,
                     paddingVertical: 2,
-                    borderRadius: 4,
+                    borderRadius: radius.xs,
                     borderWidth: 1,
                     borderColor: theme.colors.grey4,
                     borderStyle: "dashed",
@@ -487,7 +488,7 @@ type CollapsibleLineProps = {
 function CollapsibleLine(props: CollapsibleLineProps) {
     const line = props.line;
     const theme = props.theme;
-    const dimColor = Color(theme.colors.black).setAlpha(0.5).rgbaString;
+    const dimColor = theme.colors.grey1;
     const isObject = line.collapsibleType === "object";
     const isArray = line.collapsibleType === "array";
 
@@ -508,7 +509,7 @@ function CollapsibleLine(props: CollapsibleLineProps) {
                     fontFamily: MONO_FONT,
                     fontSize: 13,
                     fontWeight: "600",
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                 },
                 colon: {
                     fontFamily: MONO_FONT,
@@ -523,7 +524,7 @@ function CollapsibleLine(props: CollapsibleLineProps) {
                 replaceInput: {
                     fontFamily: MONO_FONT,
                     fontSize: 12,
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                     borderBottomWidth: 1,
                     borderBottomColor: theme.colors.grey4,
                     paddingVertical: 0,
@@ -710,25 +711,24 @@ function UnJsonEditorFn({
         [value, onChange],
     );
 
-    const dimColor = Color(theme.colors.black).setAlpha(0.5).rgbaString;
+    const dimColor = theme.colors.grey1;
 
     const styles = useMemo(
         function () {
             return StyleSheet.create({
                 container: {
-                    borderRadius: 8,
+                    borderRadius: radius.sm,
                     padding: 8,
-                    backgroundColor: Color.mix(theme.colors.primary, theme.colors.background, 0.5).setAlpha(0.3)
-                        .rgbaString,
+                    backgroundColor: theme.colors.grey5,
                     borderWidth: 1,
-                    borderColor: Color(theme.colors.primary).setAlpha(0.15).rgbaString,
+                    borderColor: theme.colors.divider,
                 },
                 toolbar: {
                     marginBottom: 6,
                 },
                 toolbarBtn: {
                     padding: 4,
-                    borderRadius: 4,
+                    borderRadius: radius.xs,
                 },
                 emptyText: {
                     fontFamily: MONO_FONT,
@@ -1017,16 +1017,16 @@ function UnJsonEditorModal({visible, onClose, title, animationType, ...editorPro
                     paddingHorizontal: 16,
                     paddingVertical: 12,
                     borderBottomWidth: StyleSheet.hairlineWidth,
-                    borderBottomColor: Color(theme.colors.black).setAlpha(0.1).rgbaString,
+                    borderBottomColor: theme.colors.divider,
                 },
                 headerTitle: {
                     fontSize: 17,
                     fontWeight: "600",
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                 },
                 headerBtn: {
                     padding: 4,
-                    borderRadius: 4,
+                    borderRadius: radius.xs,
                 },
                 body: {
                     flex: 1,
@@ -1052,7 +1052,7 @@ function UnJsonEditorModal({visible, onClose, title, animationType, ...editorPro
                         style={styles.headerBtn}
                         onPress={onClose}
                         android_ripple={{color: theme.colors.grey4}}>
-                        <Icon name="close" size={22} color={theme.colors.black} />
+                        <Icon name="close" size={22} color={theme.colors.grey0} />
                     </UnPressable>
                     <UnText style={styles.headerTitle}>{title || "JSON Editor"}</UnText>
                     <View style={{width: 30}} />
