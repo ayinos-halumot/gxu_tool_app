@@ -208,6 +208,7 @@ export function SettingIndex() {
     ];
 
     return <UnSectionList
+            glass
             sections={settingList}
             contentContainerStyle={{padding: "5%", paddingTop: 110, paddingBottom: 110}}
         />;

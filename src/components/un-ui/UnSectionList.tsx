@@ -1,4 +1,4 @@
-import {Linking, SectionList, SectionListProps, StyleSheet, ToastAndroid, View} from "react-native";
+import {Linking, ScrollView, SectionList, SectionListProps, StyleSheet, ToastAndroid, View} from "react-native";
 import Clipboard from "@react-native-clipboard/clipboard";
 import {Color} from "@/shared/color.ts";
 import {useNavigation} from "@react-navigation/native";
@@ -7,6 +7,8 @@ import {Icon} from "@/components/un-ui/Icon.tsx";
 import Flex from "@/components/un-ui/Flex.tsx";
 import {UnPressable} from "@/components/un-ui";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {getGlassCapability} from "@/shared/glass.ts";
 
 export interface UnListSection {
     title: string;
@@ -20,7 +22,13 @@ interface UnListItem {
     url?: string;
 }
 
-interface Props {}
+interface Props {
+    /**
+     * 用真玻璃渲染每个分组卡。
+     * 只适合分组少、行数少的页面（设置页一类）；长列表不要开，玻璃实例会失控。
+     */
+    glass?: boolean;
+}
 
 export function UnSectionList(props: Props & SectionListProps<UnListItem, UnListSection>) {
     const {store} = useUserConfig();
@@ -78,6 +86,16 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
         },
         labelText: {
             fontSize: 16,
+        },
+        glassSection: {
+            borderRadius: 16,
+            overflow: "hidden",
+            marginBottom: 14,
+        },
+        glassHeader: {
+            paddingHorizontal: 16,
+            paddingTop: 14,
+            paddingBottom: 6,
         },
     });
 
@@ -147,6 +165,39 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
                 );
         }
     };
+    const useRealGlass = props.glass && getGlassCapability().useRealGlass;
+
+    /*
+     * 玻璃分支
+     *
+     * SectionList 是分段渲染（头/行/脚分开画），一张玻璃包不住整段，
+     * 所以这里换成普通滚动容器 + 每段一张玻璃卡。段数少（设置页 2~3 段）没问题，
+     * 长列表请继续走下面的 SectionList 分支。
+     */
+    if (useRealGlass && props.sections) {
+        const {sections, contentContainerStyle, glass, ...restProps} = props as any;
+        return (
+            <ScrollView contentContainerStyle={[style.settingSectionContainer, contentContainerStyle]} {...restProps}>
+                {sections.map((section: UnListSection, si: number) => (
+                    <LiquidGlassView
+                        key={section.title + si}
+                        preset="cardOverMedia"
+                        legibilityFloor={0.4}
+                        edgeReflectionStrength={0.4}
+                        tintColor={theme.mode === "dark" ? "rgba(28,32,38,0.3)" : "rgba(255,255,255,0.34)"}
+                        style={style.glassSection}>
+                        <View style={style.glassHeader}>
+                            <Text h4>{section.title}</Text>
+                        </View>
+                        {section.data.map((item, index) => (
+                            <View key={index}>{renderItem(item, index !== section.data.length - 1)}</View>
+                        ))}
+                    </LiquidGlassView>
+                ))}
+            </ScrollView>
+        );
+    }
+
     return (
         <SectionList<UnListItem, UnListSection>
             getItemCount={() => 5}

@@ -12,15 +12,23 @@ import {AttendanceSystemType as AST} from "@/type/api/auth/attendanceSystem.ts";
 import {AttendanceStateIcon} from "@/features/courseSchedule/components/AttendanceStateIcon.tsx";
 import {ScheduleTableItem} from "@/features/courseSchedule/type/schedule.ts";
 import {useShallow} from "zustand/react/shallow";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {getGlassCapability} from "@/shared/glass.ts";
 
 interface NewCourseItemProps {
     item: ScheduleTableItem;
     onPress?: (item: ScheduleTableItem) => void;
     conflictCount?: number;
     isRescheduled?: boolean;
+    /**
+     * 是否用真玻璃。
+     * 课程块数量由当天课程决定：日程页通常 1~6 个，可以用；
+     * 全课表那种一屏几十个的页面必须传 false，否则每帧几十次截屏直接卡死。
+     */
+    glass?: boolean;
 }
 
-export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled}: NewCourseItemProps) => {
+export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled, glass = true}: NewCourseItemProps) => {
     const {store} = useCourseData();
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
     const courseItemMargin = store(s => s.theme.courseItemMargin);
@@ -32,17 +40,28 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled}
 
     // Replicate legacy color logic
     const baseColor = item.color ?? getColor({title: item.title, kind: "course"}) ?? theme.colors.primary;
-    // 课程块保持基本不透明：叠在壁纸上也要能看清课程名
+    // 静态兜底用的实底色
     const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.92 : 0.86).rgbaString;
+    // 玻璃模式下的染色：淡很多，让玻璃能透出壁纸，同时保留课程色标识
+    const glassTint = Color(baseColor).setAlpha(theme.mode === "light" ? 0.42 : 0.34).rgbaString;
+    const useRealGlass = glass && getGlassCapability().useRealGlass;
     const textColor = Color.mix(baseColor, theme.colors.black, 0.82).rgbaString;
 
     const styles = useMemo(
         () =>
             StyleSheet.create({
+                /** 只负责几何与定位 */
                 container: {
                     position: "absolute",
                     width: "96%",
                     marginHorizontal: "2%",
+                    borderRadius: 12,
+                    overflow: "hidden",
+                    height: span * timeSpanHeight - courseItemMargin * 2,
+                    top: y * timeSpanHeight + courseItemMargin,
+                },
+                /** 静态兜底背景（真玻璃不可用或主动关闭时） */
+                staticBg: {
                     borderRadius: 12,
                     borderWidth: 1,
                     borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
@@ -52,8 +71,6 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled}
                     shadowOffset: {width: 0, height: 1},
                     elevation: 1,
                     backgroundColor: backgroundColor,
-                    height: span * timeSpanHeight - courseItemMargin * 2,
-                    top: y * timeSpanHeight + courseItemMargin,
                 },
                 text: {
                     textAlign: "center",
@@ -90,6 +107,23 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled}
             onPress={function () {
                 return onPress?.(item);
             }}>
+            {/*
+              课程块背景
+              真玻璃：preset=cardOverMedia（可读性卡片）+ 课程色做 tintColor，
+                      这样既保留"按课程区分颜色"的功能，又能透出背后的壁纸。
+              兜底：原来的实色块。
+            */}
+            {useRealGlass ? (
+                <LiquidGlassView
+                    preset="cardOverMedia"
+                    tintColor={glassTint}
+                    legibilityFloor={0.42}
+                    edgeReflectionStrength={0.35}
+                    style={[StyleSheet.absoluteFill, {borderRadius: 12}]}
+                />
+            ) : (
+                <View style={[StyleSheet.absoluteFill, style.staticBg]} />
+            )}
             {conflictCount && conflictCount > 1 && (
                 <View style={styles.badge}>
                     <Text style={styles.badgeText}>{conflictCount}</Text>

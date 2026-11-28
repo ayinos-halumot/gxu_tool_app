@@ -36,7 +36,7 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
     const count = state.routes.length;
     const [barW, setBarW] = useState(0);
     const cellW = barW > 0 ? barW / count : 0;
-    const pillW = cellW * 0.86;
+    const pillW = PILL_W;
 
     const x = useRef(new Animated.Value(0)).current;
     const scale = useRef(new Animated.Value(1)).current;
@@ -116,8 +116,15 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 preset="floatingTabBar"
                 /* 离屏/失焦时暂停每帧截屏（库的性能调优第 1 条） */
                 paused={!isFocused}
-                /* 给内容垫一层纱，保证浅色壁纸下图标文字也看得清 */
-                legibilityFloor={0.35}
+                /*
+                 * 按库的设计要求配可读性，而不是自己叠遮罩层：
+                 *   legibilityFloor —— 在图标文字下面自适应垫一层纱
+                 *   tintColor      —— 给玻璃染一点底色/明度，也是唯一该用的调色手段
+                 *   edgeReflectionStrength —— 底栏是文字最密集的地方，边缘镜像会读成噪点，压到 0.4
+                 */
+                legibilityFloor={0.4}
+                tintColor={isDark ? "rgba(24,28,34,0.32)" : "rgba(255,255,255,0.34)"}
+                edgeReflectionStrength={0.4}
                 interactive
                 style={styles.bar}
                 onLayout={e => setBarW(e.nativeEvent.layout.width)}>
@@ -125,20 +132,17 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 {barW > 0 && (
                     <Animated.View
                         pointerEvents="none"
-                        style={[
-                            styles.pill,
-                            {
-                                width: pillW,
-                                transform: [{translateX: x}, {scale}],
-                                shadowColor: theme.colors.primary,
-                                shadowOpacity: isDark ? 0.4 : 0.28,
-                                shadowRadius: 12,
-                                shadowOffset: {width: 0, height: 3},
-                            },
-                        ]}>
-                        {/* 玻璃滴本体：直接用库给小控件调好的材质（compactControl） */}
+                        style={[styles.pill, {transform: [{translateX: x}, {scale}]}]}>
+                        {/*
+                          选中指示器
+                          库的规范：可读性靠 legibilityFloor 垫纱、靠 tintColor 调色，
+                          不要自己再叠一层半透明 View（那样等于手写 scrim，且会跟玻璃的折射打架）。
+                        */}
                         <LiquidGlassView
                             preset="compactControl"
+                            legibilityFloor={0.5}
+                            tintColor={isDark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.42)"}
+                            edgeReflectionStrength={0.3}
                             style={[StyleSheet.absoluteFill, {borderRadius: 999}]}
                         />
                     </Animated.View>
@@ -149,7 +153,12 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                     const {options} = descriptors[route.key];
                     const label = (options.title ?? options.tabBarLabel ?? route.name) as string;
                     const focused = state.index === index;
-                    const color = focused ? theme.colors.primary : theme.colors.grey2;
+                    // 未选中用高对比色（原来用 grey2 太淡，在玻璃上几乎看不清）
+                    const color = focused
+                        ? theme.colors.primary
+                        : isDark
+                          ? "rgba(255,255,255,0.92)"
+                          : "rgba(18,28,38,0.88)";
                     const icon = options.tabBarIcon?.({focused, color, size: focused ? 21 : 20});
                     return (
                         <View key={route.key} pointerEvents="none" style={styles.tab}>
@@ -174,6 +183,16 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
         </View>
     );
 }
+
+/**
+ * 选中指示器尺寸（短胶囊）
+ *
+ * 参照 iOS 底栏：一个「矮胖的圆角矩形」，高度略小于底栏、宽度只够包住当前项的图标+文字。
+ * 不要做成圆（会显得小气），也不要做成整格宽的长胶囊（会显得笨重）。
+ */
+const PILL_W = 68;
+const PILL_H = 46;
+const PILL_TOP = (64 - PILL_H) / 2;
 
 const styles = StyleSheet.create({
     wrap: {
@@ -204,24 +223,22 @@ const styles = StyleSheet.create({
         overflow: "hidden",
     },
     /*
-     * 玻璃滴（选中指示器）
-     *
-     * left 必须等于 wrap 的 paddingHorizontal(16)：absolute 定位的 left:0 是相对父容器
-     * 边框内侧，而玻璃条本身在 16px 的 padding 之后，不补这 16 就会整体左偏。
-     * 不加 borderWidth：加了会在放大时露出一圈方框，像"方块光晕"。
-     */
-    /*
      * 玻璃滴
      *
      * 关键：**不要设 zIndex**。它在玻璃内部、按渲染顺序先于图标绘制，
      * 一旦给了 zIndex 就会盖到图标文字上面（之前"玻璃滴遮挡图文"就是 zIndex:6 造成的）。
      * left 用 0：坐标基准是玻璃内容区，不是外层容器。
      */
+    /*
+     * 选中指示器几何：小圆胶囊，只覆盖图标区域（不含文字）。
+     * PILL_W 是固定宽度，位置由 targetFor() 按每个 tab 的中心算。
+     */
     pill: {
         position: "absolute",
         left: 0,
-        top: 9,
-        height: 46,
+        top: PILL_TOP,
+        width: PILL_W,
+        height: PILL_H,
         borderRadius: 999,
         overflow: "hidden",
     },
@@ -232,13 +249,18 @@ const styles = StyleSheet.create({
         zIndex: 8,
     },
     tab: {flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 2},
+    /*
+     * 竖向排布：图标在上、文字在下。
+     * 之前是横排（图标+文字一行），选中指示器只能做成宽胶囊去盖住整行；
+     * 改成竖排后指示器只需要一个小圆包住图标，和 iOS / 示例底栏一致。
+     */
     tabInner: {
-        flexDirection: "row",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 6,
-        paddingVertical: 8,
-        paddingHorizontal: 12,
+        gap: 3,
+        paddingTop: 6,
+        paddingBottom: 6,
     },
     tabLabel: {fontSize: 11.5, letterSpacing: 0.2},
 });

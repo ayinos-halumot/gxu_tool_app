@@ -3,6 +3,8 @@ import {useCourseData} from "@/hooks/useCourseData.ts";
 import React, {memo, useMemo} from "react";
 import {Color} from "@/shared/color.ts";
 import {UnPressable} from "@/components/un-ui";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {getGlassCapability} from "@/shared/glass.ts";
 import Flex from "@/components/un-ui/Flex.tsx";
 import {Badge, Text, useTheme} from "@rneui/themed";
 import {Icon} from "@/components/un-ui/Icon.tsx";
@@ -17,10 +19,12 @@ interface StackCourseItemProps {
     timeRange: [number, number];
     onPress?: (courses: CourseClass[]) => void;
     showReschedule?: boolean;
+    /** 是否用真玻璃；课程块密集的页面（全课表/班级课表）必须传 false */
+    glass?: boolean;
 }
 
 export const StackCourseItem = memo(
-    ({course, activeCourse, timeRange, onPress, showReschedule}: StackCourseItemProps) => {
+    ({course, activeCourse, timeRange, onPress, showReschedule, glass = true}: StackCourseItemProps) => {
         const parsed = useMemo(() => course.map(c => c._ori), [course]);
         const toKey = (c: (typeof parsed)[0]) => c.courseName + "_" + c.teacher;
         const activeParsed = useMemo(
@@ -50,7 +54,10 @@ export const StackCourseItem = memo(
         const baseColor = getColor({title: active.courseName, kind: "course"}) ?? theme.colors.primary;
         // 课程块保持基本不透明：叠在壁纸上也要能看清课程名
     const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.92 : 0.86).rgbaString;
-        const textColor = Color.mix(baseColor, theme.colors.black, 0.82).rgbaString;
+    // 玻璃模式染色：淡一些，保留课程色标识又能透出壁纸
+    const glassTint = Color(baseColor).setAlpha(theme.mode === "light" ? 0.42 : 0.34).rgbaString;
+    const textColor = Color.mix(baseColor, theme.colors.black, 0.82).rgbaString;
+    const useRealGlass = glass && getGlassCapability().useRealGlass;
 
         const styles = useMemo(
             () =>
@@ -60,6 +67,7 @@ export const StackCourseItem = memo(
                         width: "96%",
                         marginHorizontal: "2%",
                         borderRadius: 12,
+                    overflow: "hidden",
                     borderWidth: 1,
                     borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
                     shadowColor: "#000",
@@ -67,11 +75,22 @@ export const StackCourseItem = memo(
                     shadowRadius: 3,
                     shadowOffset: {width: 0, height: 1},
                     elevation: 1,
-                        backgroundColor: backgroundColor,
+    
                         height: span * timeSpanHeight - courseItemMargin * 2,
                         top: y * timeSpanHeight + courseItemMargin,
                     },
-                    text: {
+                    /** 静态兜底背景 */
+                staticBg: {
+                    borderRadius: 12,
+                    borderWidth: 1,
+                    borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
+                    shadowColor: "#000",
+                    shadowOpacity: 0.07,
+                    shadowRadius: 3,
+                    shadowOffset: {width: 0, height: 1},
+                    backgroundColor: backgroundColor,
+                },
+                text: {
                         textAlign: "center",
                         color: textColor,
                         fontSize: 10,
@@ -95,6 +114,17 @@ export const StackCourseItem = memo(
 
         return (
             <UnPressable style={styles.container} onPress={handlePress}>
+            {useRealGlass ? (
+                <LiquidGlassView
+                    preset="cardOverMedia"
+                    tintColor={glassTint}
+                    legibilityFloor={0.42}
+                    edgeReflectionStrength={0.35}
+                    style={[StyleSheet.absoluteFill, {borderRadius: 12}]}
+                />
+            ) : (
+                <View style={[StyleSheet.absoluteFill, styles.staticBg]} />
+            )}
                 {course.length > 1 && (
                     <Badge
                         value={course.length}

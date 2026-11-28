@@ -8,7 +8,7 @@ import {useNavigation} from "@react-navigation/native";
 import type {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {ChooseTerm} from "@/components/tool/infoQuery/examInfo/ChooseTerm.tsx";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
-import {Icon, UnJsonEditor, UnPressable, UnText} from "@/components/un-ui";
+import {Icon, UnCard, UnJsonEditor, UnPressable, UnText} from "@/components/un-ui";
 import {useScore} from "@/features/examScore/hooks/useScore.ts";
 
 export function ExamScore() {
@@ -66,7 +66,7 @@ export function ExamScore() {
             <View style={style.container}>
                 <Flex direction="column" style={{alignSelf: "stretch", marginBottom: 12}} gap={4}>
                     {scores.length > 0 && (
-                        <>
+                        <UnCard style={{marginBottom: 14}}>
                             <Flex
                                 justify="space-between"
                                 align="center"
@@ -92,7 +92,7 @@ export function ExamScore() {
                             <Flex style={{width: "100%"}}>
                                 <ExamScoreTable data={scores} year={year} term={term} />
                             </Flex>
-                        </>
+                        </UnCard>
                     )}
                     {notScore.length > 0 && (
                         <View style={{width: "100%"}}>

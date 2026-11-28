@@ -161,7 +161,7 @@ export function CourseScheduleQuery() {
                                     return item.week === week && item.day === day.isoWeekday();
                                 },
                                 itemRender: (item, day) => (
-                                    <NewCourseItem item={item} onPress={() => onItemPress(item, day)} />
+                                    <NewCourseItem item={item} onPress={() => onItemPress(item, day)} glass={false} />
                                 ),
                                 isItemStack: (a, b) => a.begin <= b.end && b.begin <= a.end,
                                 stackRender: (items, day, _week, timeRange) => {

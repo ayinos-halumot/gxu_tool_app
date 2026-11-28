@@ -67,25 +67,21 @@ export function HomeScreen() {
                       顶部霜化玻璃：用库自己的 LiquidGlassView(regular=霜化)，
                       不用 @react-native-community/blur —— 后者在 Android 传 blurRadius 会整屏黑。
                     */}
+                    {/*
+                      顶栏霜化：按库规范只调三个属性，不再自己叠底色。
+                        preset         —— navigationBar（内容从下面滚过）
+                        legibilityFloor—— 标题/图标下面自适应垫纱
+                        tintColor      —— 唯一正确的调色手段
+                        edgeReflectionStrength —— 标题区文字密集，压低边缘镜像避免看成噪点
+                    */}
                     <LiquidGlassView
                         pointerEvents="none"
-                        /* 顶栏/底栏磨砂：用库的 navigationBar 预设 */
                         preset="navigationBar"
                         paused={!focused}
+                        legibilityFloor={0.42}
+                        tintColor={theme.mode === "dark" ? "rgba(16,18,20,0.38)" : "rgba(249,250,251,0.4)"}
+                        edgeReflectionStrength={0.4}
                         style={StyleSheet.absoluteFill}
-                    />
-                    {/* 再垫一层很薄的底色，确保内容不会在标题栏下清晰透出 */}
-                    <View
-                        pointerEvents="none"
-                        style={[
-                            StyleSheet.absoluteFill,
-                            {
-                                backgroundColor:
-                                    theme.mode === "dark"
-                                        ? "rgba(16,18,20,0.42)"
-                                        : "rgba(249,250,251,0.42)",
-                            },
-                        ]}
                     />
                     <View style={styles.barInner}>
                         <View style={styles.barLeft}>
@@ -153,10 +149,9 @@ const styles = StyleSheet.create({
 /**
  * 圆形玻璃按钮
  *
- * 作用：顶栏可互动组件统一用这个——圆形半透明底 + 按压缩放反馈。
- *      深色/浅色各自一档底色，避免在壁纸上糊成一团。
- *
- * 修改注意：size 决定圆角（= size / 2），不要再用方角。
+ * 顶栏的可互动控件：圆形玻璃 + 按压缩放反馈。
+ * 材质走库的 compactControl 预设（小控件专用），可读性用 legibilityFloor 垫纱，
+ * 不再手写半透明底和描边——描边交给库的 rim。
  */
 function RoundGlassButton({
     children,
@@ -175,20 +170,20 @@ function RoundGlassButton({
     const to = (v: number) => Animated.spring(scale, {toValue: v, useNativeDriver: true, friction: 6}).start();
     return (
         <Pressable onPress={onPress} disabled={disabled} onPressIn={() => to(0.88)} onPressOut={() => to(1)}>
-            <Animated.View
-                style={{
-                    width: size,
-                    height: size,
-                    borderRadius: size / 2,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: dark ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.34)",
-                    borderWidth: 1,
-                    borderColor: dark ? "rgba(255,255,255,0.14)" : "rgba(255,255,255,0.55)",
-                    transform: [{scale}],
-                    opacity: disabled ? 0.5 : 1,
-                }}>
-                {children}
+            <Animated.View style={{transform: [{scale}], opacity: disabled ? 0.5 : 1}}>
+                <LiquidGlassView
+                    preset="compactControl"
+                    legibilityFloor={0.45}
+                    tintColor={dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.3)"}
+                    style={{
+                        width: size,
+                        height: size,
+                        borderRadius: size / 2,
+                        alignItems: "center",
+                        justifyContent: "center",
+                    }}>
+                    {children}
+                </LiquidGlassView>
             </Animated.View>
         </Pressable>
     );
