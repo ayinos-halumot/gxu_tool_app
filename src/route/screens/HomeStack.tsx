@@ -29,7 +29,8 @@ export function HomeStack() {
             <Stack.Screen
                 name="HomeScreen"
                 options={{
-                    title: "日程表",
+                    // 标题栏改由 HomeScreen 内部的固定栏渲染，这里不再显示 Stack header
+                    headerShown: false,
                 }}
                 component={lazy(() => import("@/screens/HomeScreen.tsx").then(m => ({default: m.HomeScreen})))}
             />

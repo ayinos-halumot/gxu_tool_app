@@ -81,8 +81,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                                     styles.tabInner,
                                     focused && {
                                         backgroundColor: isDark
-                                            ? "rgba(255,255,255,0.18)"
-                                            : "rgba(72,166,239,0.18)",
+                                            ? "rgba(255,255,255,0.22)"
+                                            : "rgba(72,166,239,0.22)",
                                     },
                                 ]}>
                                 {icon}
@@ -129,14 +129,20 @@ const styles = StyleSheet.create({
         overflow: "hidden",
     },
     tabHit: {flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 2},
+    // 选中胶囊：alignSelf + flexGrow/Shrink=0 保证它贴合内容、不被 tabHit 拉宽，
+    // 这样 borderRadius 999 才会呈现出真正的「药丸」而不是宽矩形。
     tabInner: {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
+        alignSelf: "center",
+        flexGrow: 0,
+        flexShrink: 0,
         gap: 6,
-        paddingVertical: 9,
-        paddingHorizontal: 14,
+        paddingVertical: 8,
+        paddingHorizontal: 16,
         borderRadius: 999,
+        overflow: "hidden",
     },
     tabLabel: {fontSize: 11.5, letterSpacing: 0.2},
 });
