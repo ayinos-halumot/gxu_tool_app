@@ -8,7 +8,9 @@ import {HomeStack} from "@/route/screens/HomeStack.tsx";
 import {useWebView} from "@/hooks/app.ts";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {LiquidTabBar} from "@/components/app/LiquidTabBar.tsx";
-import {View} from "react-native";
+import {StyleSheet, View} from "react-native";
+import {BlurView} from "@react-native-community/blur";
+import {glassTokens} from "@/shared/glass.ts";
 
 const Tab = createBottomTabNavigator();
 
@@ -31,6 +33,24 @@ export default function MainTab() {
     };
     return (
         <View style={{flex: 1}}>
+            {/*
+              磨砂底：垫在导航容器下面，把壁纸"模糊后再透出"。
+              这样既保留玻璃背后的色彩，又不会让壁纸细节把文字糊掉。
+              Scene 本身设成透明，内容直接压在这层磨砂上。
+            */}
+            <BlurView
+                style={StyleSheet.absoluteFill}
+                blurType={theme.mode === "dark" ? "dark" : "light"}
+                blurAmount={18}
+                reducedTransparencyFallbackColor={theme.colors.background}
+            />
+            <View
+                pointerEvents="none"
+                style={[
+                    StyleSheet.absoluteFill,
+                    {backgroundColor: theme.mode === "dark" ? "rgba(12,15,18,0.42)" : "rgba(248,250,252,0.46)"},
+                ]}
+            />
             <Tab.Navigator
                 tabBar={props => <LiquidTabBar {...props} />}
                 screenOptions={{
@@ -40,11 +60,10 @@ export default function MainTab() {
                         backgroundColor: "transparent",
                     },
                     sceneStyle: {
-                        // 底栏是悬浮层，内容需让出底部空间，避免最后一屏被挡
-                        paddingBottom: 92,
-                        backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.2).setAlpha(
-                            ((theme.mode === "dark" ? 0.8 : 0.4) * bgOpacity) / 100,
-                        ).rgbaString,
+                        // 底栏是悬浮层，内容需让出底部空间，避免最后一屏被挡。
+                        // 背景设透明，让下层磨砂底透出来（磨砂底已在 Navigator 外层铺好）。
+                        paddingBottom: 96,
+                        backgroundColor: "transparent",
                     },
                     headerRight: headerRightEle,
                 }}>

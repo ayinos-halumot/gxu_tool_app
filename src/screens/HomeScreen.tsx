@@ -123,6 +123,29 @@ export function HomeScreen() {
                         </View>
                     </View>
                 </View>
+
+                {/* 底部强模糊：让滚到底部的内容也被吃掉，和顶部形成上下呼应 */}
+                <View
+                    pointerEvents="none"
+                    style={[styles.bottomBlur, {height: 96 + insets.bottom}]}>
+                    <ScrollEdgeBlurView
+                        edge="bottom"
+                        maxBlurRadius={64}
+                        falloff={0.9}
+                        style={StyleSheet.absoluteFill}
+                    />
+                    <View
+                        style={[
+                            StyleSheet.absoluteFill,
+                            {
+                                backgroundColor:
+                                    theme.mode === "dark"
+                                        ? "rgba(16,18,20,0.38)"
+                                        : "rgba(249,250,251,0.38)",
+                            },
+                        ]}
+                    />
+                </View>
             </View>
         </ScheduleHeaderContext.Provider>
     );
@@ -137,6 +160,13 @@ const styles = StyleSheet.create({
         right: 0,
         zIndex: 20,
         justifyContent: "flex-end",
+    },
+    bottomBlur: {
+        position: "absolute",
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 15,
     },
     barInner: {
         height: TITLE_BAR_H,

@@ -70,7 +70,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 onMoveShouldSetPanResponder: () => true,
                 onPanResponderGrant: () => {
                     draggingRef.current = true;
-                    Animated.spring(scale, {toValue: 1.14, useNativeDriver: true, friction: 6}).start();
+                    // 放大到 1.5：胶囊原始 46 高 × 1.5 ≈ 69，比 64 高的底栏更大，按下时有"鼓出来"的液体感
+                    Animated.spring(scale, {toValue: 1.5, useNativeDriver: true, friction: 5, tension: 90}).start();
                     Animated.spring(stretch, {toValue: 1.12, useNativeDriver: true, friction: 5}).start();
                 },
                 onPanResponderMove: (_, g) => {
@@ -118,22 +119,7 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 tilt
                 style={styles.bar}
                 onLayout={e => setBarW(e.nativeEvent.layout.width)}>
-                {/* 滑动胶囊指示器（绝对定位，跟随手指） */}
-                {barW > 0 && (
-                    <Animated.View
-                        pointerEvents="none"
-                        style={[
-                            styles.pill,
-                            {
-                                width: pillW,
-                                transform: [{translateX: x}, {scale}, {scaleX: stretch}],
-                                backgroundColor: isDark ? "rgba(255,255,255,0.20)" : "rgba(72,166,239,0.20)",
-                                borderColor: isDark ? "rgba(255,255,255,0.28)" : "rgba(72,166,239,0.35)",
-                            },
-                        ]}
-                    />
-                )}
-                {/* 手势层 + 三个 tab 的视觉 */}
+                {/* 三个 tab 的视觉（胶囊已移至玻璃外层，方便按压时撑出底栏） */}
                 <View style={StyleSheet.absoluteFill} {...panResponder.panHandlers} />
                 {state.routes.map((route, index) => {
                     const {options} = descriptors[route.key];
@@ -153,6 +139,29 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                     );
                 })}
             </LiquidGlassView>
+            {/* 滑动胶囊：放在玻璃「外层」，这样按压放大时能超出底栏高度而不被裁剪 */}
+            {barW > 0 && (
+                <Animated.View
+                    pointerEvents="none"
+                    style={[
+                        styles.pill,
+                        {
+                            width: pillW,
+                            transform: [{translateX: x}, {scale}, {scaleX: stretch}],
+                            backgroundColor: isDark ? "rgba(255,255,255,0.20)" : "rgba(72,166,239,0.22)",
+                            borderColor: isDark ? "rgba(255,255,255,0.30)" : "rgba(72,166,239,0.38)",
+                        },
+                    ]}
+                />
+            )}
+            {/* 手势层：盖在玻璃上，捕获滑动 */}
+            <View
+                style={[
+                    styles.gesture,
+                    {bottom: Math.max(insets.bottom, 10), height: 64},
+                ]}
+                {...panResponder.panHandlers}
+            />
         </View>
     );
 }
@@ -192,6 +201,13 @@ const styles = StyleSheet.create({
         height: 46,
         borderRadius: 999,
         borderWidth: 1,
+        zIndex: 6,
+    },
+    gesture: {
+        position: "absolute",
+        left: 16,
+        right: 16,
+        zIndex: 8,
     },
     tab: {flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 2},
     tabInner: {
