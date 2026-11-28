@@ -38,7 +38,6 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
     const x = useRef(new Animated.Value(0)).current;
     const scale = useRef(new Animated.Value(1)).current;
     // 横向拉伸：滑动时胶囊被"拉长"一点，松手回弹，做出液体的形变感
-    const stretch = useRef(new Animated.Value(1)).current;
     const xRef = useRef(0);
     const draggingRef = useRef(false);
 
@@ -72,7 +71,6 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                     draggingRef.current = true;
                     // 放大到 1.5：胶囊原始 46 高 × 1.5 ≈ 69，比 64 高的底栏更大，按下时有"鼓出来"的液体感
                     Animated.spring(scale, {toValue: 1.5, useNativeDriver: true, friction: 5, tension: 90}).start();
-                    Animated.spring(stretch, {toValue: 1.12, useNativeDriver: true, friction: 5}).start();
                 },
                 onPanResponderMove: (_, g) => {
                     if (cellW <= 0) return;
@@ -83,7 +81,6 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 onPanResponderRelease: (_, g) => {
                     draggingRef.current = false;
                     Animated.spring(scale, {toValue: 1, useNativeDriver: true, friction: 6}).start();
-                    Animated.spring(stretch, {toValue: 1, useNativeDriver: true, friction: 4, tension: 120}).start();
                     if (cellW <= 0) return;
                     const moved = Math.abs(g.dx) > 6;
                     // 滑动：按最终位置吸附到最近的格；点击：按点击到的格
@@ -102,7 +99,6 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                 onPanResponderTerminate: () => {
                     draggingRef.current = false;
                     Animated.spring(scale, {toValue: 1, useNativeDriver: true}).start();
-                    Animated.spring(stretch, {toValue: 1, useNativeDriver: true}).start();
                 },
             }),
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -147,9 +143,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                         styles.pill,
                         {
                             width: pillW,
-                            transform: [{translateX: x}, {scale}, {scaleX: stretch}],
-                            backgroundColor: isDark ? "rgba(255,255,255,0.20)" : "rgba(72,166,239,0.22)",
-                            borderColor: isDark ? "rgba(255,255,255,0.30)" : "rgba(72,166,239,0.38)",
+                            transform: [{translateX: x}, {scale}],
+                            backgroundColor: isDark ? "rgba(255,255,255,0.16)" : "rgba(72,166,239,0.18)",
                         },
                     ]}
                 />
@@ -194,13 +189,19 @@ const styles = StyleSheet.create({
         paddingHorizontal: 6,
         overflow: "hidden",
     },
+    /*
+     * 玻璃滴（选中指示器）
+     *
+     * left 必须等于 wrap 的 paddingHorizontal(16)：absolute 定位的 left:0 是相对父容器
+     * 边框内侧，而玻璃条本身在 16px 的 padding 之后，不补这 16 就会整体左偏。
+     * 不加 borderWidth：加了会在放大时露出一圈方框，像"方块光晕"。
+     */
     pill: {
         position: "absolute",
-        left: 0,
+        left: 16,
         top: 9,
         height: 46,
         borderRadius: 999,
-        borderWidth: 1,
         zIndex: 6,
     },
     gesture: {

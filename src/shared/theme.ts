@@ -9,6 +9,8 @@ export const theme = createTheme({
             style: {
                 marginVertical: 10,
             },
+            // 必须给淡色：rneui 的默认分隔线颜色在自定义主题下会变成亮白，出现"大白条"
+            color: "#8a94a0",
         },
         Slider: {
             style: {
