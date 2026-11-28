@@ -168,7 +168,7 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled,
                     {content}
                 </LiquidGlassView>
             ) : (
-                <View style={[StyleSheet.absoluteFill, style.staticBg]}>{content}</View>
+                <View style={[StyleSheet.absoluteFill, styles.staticBg]}>{content}</View>
             )}
         </UnPressable>
     );
