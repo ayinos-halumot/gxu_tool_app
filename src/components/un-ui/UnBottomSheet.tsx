@@ -1,13 +1,24 @@
 import React from "react";
-import {StyleProp, View, ViewStyle} from "react-native";
+import {StyleProp, StyleSheet, View, ViewStyle} from "react-native";
 import {BottomSheet, BottomSheetProps, useTheme} from "@rneui/themed";
 import {Color} from "@/shared/color";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {getGlassCapability} from "@/shared/glass.ts";
 
 export interface UnBottomSheetProps extends Omit<BottomSheetProps, "containerStyle"> {
     containerStyle?: StyleProp<ViewStyle>;
     useDefaultContainer?: boolean;
     sheetStyle?: BottomSheetProps["containerStyle"];
 }
+
+const styles = StyleSheet.create({
+    glassSheet: {
+        borderTopLeftRadius: 28,
+        borderTopRightRadius: 28,
+        overflow: "hidden",
+        padding: 14,
+    },
+});
 
 export function UnBottomSheet(props: React.PropsWithChildren<UnBottomSheetProps>) {
     const {containerStyle, sheetStyle, useDefaultContainer = true, children, ...rest} = props;
@@ -36,14 +47,21 @@ export function UnBottomSheet(props: React.PropsWithChildren<UnBottomSheetProps>
 
     return (
         <BottomSheet {...rest} containerStyle={sheetStyle}>
-            <View
-                style={
-                    useDefaultContainer
-                        ? ([defaultContainerStyle, containerStyle] as StyleProp<ViewStyle>)
-                        : containerStyle
-                }>
-                {children}
-            </View>
+            {getGlassCapability().useRealGlass ? (
+                /* 弹层改用库的 frosted 预设（只渲染一个，不会拖垮性能） */
+                <LiquidGlassView preset="frosted" style={[styles.glassSheet, containerStyle as any]}>
+                    {children}
+                </LiquidGlassView>
+            ) : (
+                <View
+                    style={
+                        useDefaultContainer
+                            ? ([defaultContainerStyle, containerStyle] as StyleProp<ViewStyle>)
+                            : containerStyle
+                    }>
+                    {children}
+                </View>
+            )}
         </BottomSheet>
     );
 }

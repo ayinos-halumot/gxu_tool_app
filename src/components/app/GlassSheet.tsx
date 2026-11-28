@@ -1,7 +1,7 @@
 import React, {useEffect, useRef} from "react";
 import {Animated, Easing, Pressable, StyleSheet, View} from "react-native";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
-import {glassTokens, getGlassCapability} from "@/shared/glass.ts";
+import {getGlassCapability} from "@/shared/glass.ts";
 
 /**
  * 真玻璃浮层（GlassSheet）
@@ -55,8 +55,9 @@ export function GlassSheet({visible, onClose, children, maxHeightRatio = 0.8}: G
                     styles.wrap,
                     {maxHeight: `${maxHeightRatio * 100}%`, transform: [{translateY}], opacity: anim},
                 ]}>
+                {/* 真玻璃用库的 frosted 预设（重磨砂，可读性优先） */}
                 {realGlass ? (
-                    <LiquidGlassView {...glassTokens.panel} style={styles.sheet}>
+                    <LiquidGlassView preset="frosted" style={styles.sheet}>
                         {children}
                     </LiquidGlassView>
                 ) : (

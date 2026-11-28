@@ -87,7 +87,7 @@ const ToastItem: React.FC<ToastData> = ({content, title, color, progress, ...pro
     // 支持真玻璃时用原生玻璃承载 Toast；否则退回静态卡片
     if (realGlass) {
         return (
-            <LiquidGlassView {...glassTokens.panel} style={{overflow: "hidden"}}>
+            <LiquidGlassView preset="compactControl" style={{overflow: "hidden", borderRadius: 20}}>
                 {inner}
             </LiquidGlassView>
         );
