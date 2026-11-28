@@ -8,11 +8,15 @@ import {useWebView} from "@/hooks/app.ts";
 import {FloatingTabBar} from "@/components/app/FloatingTabBar.tsx";
 import {radius, spacing, typography} from "@/shared/md3.ts";
 import {Pressable, Text} from "react-native";
+import {Color} from "@/shared/color.ts";
+import {useUserConfig} from "@/hooks/useUserConfig.ts";
 
 const Tab = createBottomTabNavigator();
 
 export default function MainTab() {
     const {theme} = useTheme();
+    const {store} = useUserConfig();
+    const bgOpacity = store(s => s.theme.bgOpacity);
     const {openInJw} = useWebView();
 
     /** 顶栏右侧「打开教务」：MD3 文字按钮，按下有 state layer */
@@ -43,7 +47,10 @@ export default function MainTab() {
             screenOptions={{
                 headerShadowVisible: false,
                 headerStyle: {
-                    backgroundColor: theme.colors.background,
+                    // 顶栏保留底色，但跟随「背景蒙版相对透明度」，让壁纸在顶栏下也能透出一点
+                    backgroundColor: Color(theme.colors.background).setAlpha(
+                        ((theme.mode === "dark" ? 0.7 : 0.9) * bgOpacity) / 100,
+                    ).rgbaString,
                 },
                 headerTitleStyle: {
                     fontSize: typography.titleMedium.fontSize,
@@ -51,9 +58,11 @@ export default function MainTab() {
                     color: theme.colors.grey0,
                 },
                 headerRightContainerStyle: {paddingRight: 0},
-                // 底栏是悬浮的，内容要向下延伸到栏下方，所以给 scene 补底部留白
+                // 底栏是悬浮的，内容要向下延伸到栏下方，所以给 scene 补底部留白。
+                // 背景必须是透明的：壁纸在 Root 的 ImageBackground 上，
+                // 这里再铺一层不透明底色会把壁纸整层盖掉（背景图「设置了但不显示」就是这个原因）。
                 sceneStyle: {
-                    backgroundColor: theme.colors.background,
+                    backgroundColor: "transparent",
                     paddingBottom: 96,
                 },
                 headerRight: headerRightEle,
