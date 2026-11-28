@@ -1,4 +1,5 @@
 import React, {lazy} from "react";
+import {typography} from "@/shared/md3.ts";
 import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import {Color} from "@/shared/color.ts";
 import {useTheme} from "@rneui/themed";
@@ -20,13 +21,18 @@ export function HomeStack() {
                         ((theme.mode === "dark" ? 0.7 : 0.9) * bgOpacity) / 100,
                     ).rgbaString,
                 },
+                headerTitleStyle: {
+                    fontSize: typography.titleLarge.fontSize,
+                    fontWeight: "600",
+                    color: theme.colors.grey0,
+                },
                 contentStyle: {
                     backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.1).setAlpha(
                         ((theme.mode === "dark" ? 0.5 : 0.6) * bgOpacity) / 100,
                     ).rgbaString,
                 },
-                animation: "fade",
-                animationDuration: 100,
+                animation: "slide_from_right",
+                animationDuration: 260,
             }}>
             <Stack.Screen
                 name="HomeScreen"

@@ -1,4 +1,5 @@
 import React, {lazy, useMemo} from "react";
+import {typography} from "@/shared/md3.ts";
 import {createNativeStackNavigator, type NativeStackNavigationProp} from "@react-navigation/native-stack";
 import type {ParamListBase} from "@react-navigation/native";
 import {Color} from "@/shared/color.ts";
@@ -55,18 +56,24 @@ export function ToolboxStack() {
             initialRouteName="toolboxIndex"
             screenOptions={{
                 headerShadowVisible: false,
+                // MD3：顶栏用纯表面色（不带主色调），标题按 titleLarge
                 headerStyle: {
-                    backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.2).setAlpha(
+                    backgroundColor: Color(theme.colors.background).setAlpha(
                         ((theme.mode === "dark" ? 0.7 : 0.9) * bgOpacity) / 100,
                     ).rgbaString,
+                },
+                headerTitleStyle: {
+                    fontSize: typography.titleLarge.fontSize,
+                    fontWeight: "600",
+                    color: theme.colors.grey0,
                 },
                 contentStyle: {
                     backgroundColor: Color(theme.colors.background).setAlpha(
                         ((theme.mode === "dark" ? 0.5 : 0.6) * bgOpacity) / 100,
                     ).rgbaString,
                 },
-                animation: "fade",
-                animationDuration: 100,
+                animation: "slide_from_right",
+                animationDuration: 260,
                 headerRight: headerRightEle,
             }}>
             <Stack.Screen

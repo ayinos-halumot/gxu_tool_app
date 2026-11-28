@@ -34,7 +34,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
     const bgColor = Color(scheme.surfaceContainerLow)
         .setAlpha(Math.min(1, 0.1 + ((theme.mode === "light" ? 0.7 : 0.1) * bgOpacity) / 100))
         .rgbaString;
-    const sectionRadius = radius.md;
+    const sectionRadius = radius.lg;
     const span = spacing.sm;
     const style = StyleSheet.create({
         settingSectionContainer: {

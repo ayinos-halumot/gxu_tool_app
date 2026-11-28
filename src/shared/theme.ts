@@ -50,11 +50,15 @@ const sharedComponents = {
         style: {marginVertical: spacing.sm},
         color: undefined as string | undefined,
     },
+    /**
+     * 文字：只设默认颜色，不强制字号
+     *
+     * 原因：页面里大量使用 rneui 的 <Text h1~h4> 预设标题，
+     *      如果这里写死 fontSize，会把标题压成正文大小、丢掉层级。
+     *      字号交给各页面自己的 h1~h4 / UnText variant 决定。
+     */
     Text: {
         style: {
-            fontSize: typography.bodyMedium.fontSize,
-            lineHeight: typography.bodyMedium.lineHeight,
-            letterSpacing: typography.bodyMedium.letterSpacing,
             color: undefined as string | undefined,
         },
     },
