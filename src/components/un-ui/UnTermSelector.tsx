@@ -16,6 +16,7 @@ export interface UnTermSelectorProps {
 
 export function UnTermSelector(props: UnTermSelectorProps) {
     const {theme} = useTheme();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
 
     const [selectedYear, setSelectedYear] = useState<SchoolYearValue>(props.year);
     const [selectedTerm, setSelectedTerm] = useState<SchoolTermValue>(props.term);

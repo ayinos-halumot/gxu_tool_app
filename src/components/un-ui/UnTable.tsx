@@ -39,6 +39,7 @@ export type UnTableCols<T = any> = Partial<UnTableCol<T>>[];
 
 export function UnTable<T = any>(props: UnTableProps<T>) {
     const {theme} = useTheme();
+    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
     const style = StyleSheet.create({
         tableText: {
             color: scheme.onSurface,
