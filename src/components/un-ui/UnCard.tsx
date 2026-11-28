@@ -24,16 +24,16 @@ export function UnCard(props: UnCardProps) {
         /**
          * 静态玻璃卡片
          *
-         * 用「接近不透明的中性底 + 顶部亮边 + 柔和投影」模拟液态玻璃。
-         * 不走真玻璃（每帧截屏），也刻意不透：卡片太透会被深色壁纸染成灰蓝、字看不清，
-         * 玻璃感改由顶部亮边和投影交代。
+         * 用「半透明底 + 顶部亮边 + 柔和投影」模拟液态玻璃，
+         * 不走真玻璃（LiquidGlassView 每帧截屏，列表里多个卡片会掉帧）。
+         * 顶部 borderTopColor 更亮，是为了做出玻璃上沿的反光。
          */
         card: {
             backgroundColor: Color.mix(
-                theme.mode === "light" ? "#ffffff" : "#1b1f24",
+                theme.mode === "light" ? "#ffffff" : "#1a2230",
                 theme.colors.primary,
-                0.03,
-            ).setAlpha(0.86 + (0.12 * bgOpacity) / 100).rgbaString,
+                0.06,
+            ).setAlpha(0.42 + (0.45 * bgOpacity) / 100).rgbaString,
             borderRadius: 18,
             padding: 12,
             borderWidth: 1,
