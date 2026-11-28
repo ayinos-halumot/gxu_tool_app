@@ -1,4 +1,5 @@
 import {ScrollView, StyleSheet, ToastAndroid, View} from "react-native";
+import {UnText} from "@/components/un-ui/UnText.tsx";
 import {useEffect, useMemo, useState} from "react";
 import {jwxt} from "@/js/jw/jwxt.ts";
 import {ButtonGroup, ListItem, Switch, Text, useTheme} from "@rneui/themed";
@@ -150,7 +151,7 @@ export function RescheduleNotificationScreen() {
                                     newValue={`${item.newSection}节`}
                                 />
                                 <ChangeDetail label="地点" oldValue={item.oldPlace} newValue={item.newPlace} />
-                                <Text>{`原文：${item.text}`}</Text>
+                                <UnText variant="bodyMedium">{`原文：${item.text}`}</UnText>
                             </View>
                         </ListItem.Accordion>
                     ))

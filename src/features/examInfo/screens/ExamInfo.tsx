@@ -85,8 +85,8 @@ export function ExamInfo() {
                 <Divider />
                 <Flex direction="column" gap={15} align="flex-start">
                     <Flex align="flex-end" gap={5}>
-                        <Text h4>查询结果</Text>
-                        <Text>{`共有${examInfo.length}条结果`}</Text>
+                        <UnText variant="headlineSmall">查询结果</UnText>
+                        <UnText variant="bodyMedium">{`共有${examInfo.length}条结果`}</UnText>
                     </Flex>
 
                     {/* 首次加载（无任何数据时）：整页 loading */}

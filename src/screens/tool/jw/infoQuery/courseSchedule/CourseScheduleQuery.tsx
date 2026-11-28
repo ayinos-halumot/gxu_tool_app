@@ -138,9 +138,9 @@ export function CourseScheduleQuery() {
                     onPress={() => navigation.navigate("ExportScheduleScreen", {tab: "personal"})}
                     containerStyle={{marginVertical: 8}}
                 />
-                <Text h4>预览</Text>
+                <UnText variant="headlineSmall">预览</UnText>
                 <Flex style={{padding: 10}} align="flex-start" direction="column" gap={10}>
-                    <Text>课表周数</Text>
+                    <UnText variant="bodyMedium">课表周数</UnText>
                     <UnSlider
                         step={1}
                         minimumValue={1}
@@ -200,7 +200,7 @@ export function CourseScheduleQuery() {
                     </Flex>
                 )}
                 <Divider />
-                <Text h4>课程列表</Text>
+                <UnText variant="headlineSmall">课程列表</UnText>
                 <ScrollView horizontal style={{marginTop: 10}}>
                     <UnTable<ScheduleTableItem> data={tableData} cols={cols} />
                 </ScrollView>

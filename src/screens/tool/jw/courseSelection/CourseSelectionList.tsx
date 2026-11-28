@@ -76,9 +76,9 @@ export default function CourseSelectionList() {
                 contentContainerStyle={{
                     padding: "5%",
                 }}>
-                <Text>课程名称筛选</Text>
+                <UnText variant="bodyMedium">课程名称筛选</UnText>
                 <Input placeholder="输入关键词" value={keyword} onChangeText={setKeyword} />
-                <Text>课程类型</Text>
+                <UnText variant="bodyMedium">课程类型</UnText>
                 <UnPicker<CourseListTypeId> selectedValue={listType} onValueChange={setListType}>
                     {Object.entries(listTypeMap).map(([id, name]) => (
                         <Picker.Item label={name} key={id} value={id} />
@@ -88,10 +88,10 @@ export default function CourseSelectionList() {
 
                 <Flex direction="column" gap={10} align="flex-start" style={{marginTop: 10}}>
                     <Flex align="flex-end" gap={5}>
-                        <Text h4>查询结果</Text>
-                        <Text>
+                        <UnText variant="headlineSmall">查询结果</UnText>
+                        <UnText variant="bodyMedium">
                             {`共有${Object.entries(courseListGroup).length ?? 0}门课程，${courseList.length}个教学班`}
-                        </Text>
+                        </UnText>
                     </Flex>
 
                     {Object.entries(courseListGroup).map(([kch, courseGroup]) => (

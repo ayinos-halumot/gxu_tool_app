@@ -1,4 +1,5 @@
 import Flex from "@/components/un-ui/Flex";
+import {UnText} from "@/components/un-ui/UnText.tsx";
 import {UnBottomSheet, UnPressable} from "@/components/un-ui";
 import {ScrollView, StyleSheet, ToastAndroid, View} from "react-native";
 import {Divider, Input, Text, useTheme} from "@rneui/themed";
@@ -129,7 +130,7 @@ export function ScheduleEdit() {
         <ScrollView contentContainerStyle={{padding: "5%"}}>
             <Flex gap={10} direction="column" align="flex-start">
                 <Flex gap={10}>
-                    <Text>学期</Text>
+                    <UnText variant="bodyMedium">学期</UnText>
                     <View style={{flex: 1}}>
                         <UnTermSelector
                             disableSelectAll
@@ -143,7 +144,7 @@ export function ScheduleEdit() {
                     </View>
                 </Flex>
                 <Divider />
-                <Text h4>日程表预览</Text>
+                <UnText variant="headlineSmall">日程表预览</UnText>
                 <Flex style={{padding: 10}}>
                     <UnSlider
                         step={1}
@@ -175,7 +176,7 @@ export function ScheduleEdit() {
                 />
                 <Divider />
                 <Flex justify="space-between">
-                    <Text h4>日程列表</Text>
+                    <UnText variant="headlineSmall">日程列表</UnText>
                     <Flex gap={5} justify="flex-end">
                         <UnPressable onPress={addActivity} style={{padding: 5}}>
                             <Icon name="plus" size={24} />
@@ -248,7 +249,7 @@ export function ScheduleEdit() {
             {/* 日程编辑 */}
             <UnBottomSheet isVisible={editModalOpen} onBackdropPress={() => closeEditModal()}>
                 <Flex direction="column" align="flex-start" gap={10}>
-                    <Text>活动名称</Text>
+                    <UnText variant="bodyMedium">活动名称</UnText>
                     <Input
                         value={selectedActivity?.name}
                         onChangeText={v => {
@@ -257,7 +258,7 @@ export function ScheduleEdit() {
                         }}
                     />
                     <Flex justify="space-between">
-                        <Text>节次长度（1-13）</Text>
+                        <UnText variant="bodyMedium">节次长度（1-13）</UnText>
                         <Flex gap={10} justify="flex-end">
                             <NumberInput
                                 min={1}
@@ -268,7 +269,7 @@ export function ScheduleEdit() {
                                     updateSelectedActivity();
                                 }}
                             />
-                            <Text>至</Text>
+                            <UnText variant="bodyMedium">至</UnText>
                             <NumberInput
                                 min={selectedActivity?.timeSpan[0]}
                                 max={13}
@@ -281,7 +282,7 @@ export function ScheduleEdit() {
                         </Flex>
                     </Flex>
                     <Flex justify="space-between">
-                        <Text>周跨度（1-20）</Text>
+                        <UnText variant="bodyMedium">周跨度（1-20）</UnText>
                         <Flex gap={10} justify="flex-end">
                             <NumberInput
                                 min={1}
@@ -292,7 +293,7 @@ export function ScheduleEdit() {
                                     updateSelectedActivity();
                                 }}
                             />
-                            <Text>至</Text>
+                            <UnText variant="bodyMedium">至</UnText>
                             <NumberInput
                                 min={selectedActivity?.weekSpan[0]}
                                 max={20}
@@ -305,7 +306,7 @@ export function ScheduleEdit() {
                         </Flex>
                     </Flex>
                     <Flex>
-                        <Text>所在星期</Text>
+                        <UnText variant="bodyMedium">所在星期</UnText>
                         <Flex justify="flex-end">
                             <Picker<number>
                                 onValueChange={v => {
@@ -322,7 +323,7 @@ export function ScheduleEdit() {
                         </Flex>
                     </Flex>
                     <Flex>
-                        <Text>颜色</Text>
+                        <UnText variant="bodyMedium">颜色</UnText>
                         <Flex justify="flex-end">
                             <ColorPicker
                                 color={selectedActivity?.color ?? theme.colors.primary}
@@ -333,7 +334,7 @@ export function ScheduleEdit() {
                             />
                         </Flex>
                     </Flex>
-                    <Text>活动描述</Text>
+                    <UnText variant="bodyMedium">活动描述</UnText>
                     <Input
                         multiline
                         textAlignVertical="top"

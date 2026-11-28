@@ -107,7 +107,7 @@ export function EngTrainingScheduleScreen() {
                         <UnTable<EngTrainingExp> data={tableData} cols={cols} />
                     </ScrollView>
                 ) : (
-                    <Text>当前学期没有金工实训课，无法查询过往学期的课程列表</Text>
+                    <UnText variant="bodyMedium">当前学期没有金工实训课，无法查询过往学期的课程列表</UnText>
                 )}
                 {devMode && <ScheduleDataDebugCard label="查看金工实训数据" data={tableData} />}
             </Flex>

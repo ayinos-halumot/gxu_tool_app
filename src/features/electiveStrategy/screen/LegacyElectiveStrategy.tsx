@@ -1,4 +1,5 @@
 import {useMemo} from "react";
+import {UnText} from "@/components/un-ui/UnText.tsx";
 import {ActivityIndicator, ScrollView, StyleSheet, Text, View} from "react-native";
 import {Flex, Icon} from "@/components/un-ui";
 import {useTheme} from "@rneui/themed";
@@ -30,7 +31,7 @@ export default function ElectiveStrategy() {
     if (error) {
         return (
             <View style={styles.centered}>
-                <Text>{error}</Text>
+                <UnText variant="bodyMedium">{error}</UnText>
             </View>
         );
     }
@@ -38,7 +39,7 @@ export default function ElectiveStrategy() {
     if (!strategy || !stats) {
         return (
             <View style={styles.centered}>
-                <Text>无法确定培养方案。</Text>
+                <UnText variant="bodyMedium">无法确定培养方案。</UnText>
             </View>
         );
     }

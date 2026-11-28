@@ -1,4 +1,5 @@
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
+import {UnText} from "@/components/un-ui/UnText.tsx";
 import React from "react";
 import {useAttendance} from "@/features/courseSchedule/hooks/detail/useAttendance.ts";
 import {ScrollView, StyleSheet} from "react-native";
@@ -54,7 +55,7 @@ export function TableScreen({selectedTerm}: Props) {
         <ScrollView contentContainerStyle={style.container}>
             <Flex>
                 <Flex>
-                    <Text>周数</Text>
+                    <UnText variant="bodyMedium">周数</UnText>
                 </Flex>
                 <NumberInput value={week} onChange={setWeek} max={totalWeeks} min={1} />
             </Flex>

@@ -1,4 +1,5 @@
 import {ScrollView, View} from "react-native";
+import {UnText} from "@/components/un-ui/UnText.tsx";
 import {useEffect, useState} from "react";
 import {CourseSelectionApi} from "@/js/jw/selectCourse.ts";
 import {ListItem, Text} from "@rneui/themed";
@@ -39,7 +40,7 @@ export function SelfCourseSelection() {
                 {courses.map((course, index) => (
                     <ListItem.Accordion
                         key={index}
-                        content={<Text>{`${index + 1}. ${course[0].kcmc} (共 ${course.length} 班)`}</Text>}
+                        content={<UnText variant="bodyMedium">{`${index + 1}. ${course[0].kcmc} (共 ${course.length} 班)`}</UnText>}
                         isExpanded={expanded === index}
                         onPress={() => setExpanded(expanded === index ? null : index)}>
                         {course.map((item, index1) => (

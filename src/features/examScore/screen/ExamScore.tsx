@@ -72,9 +72,9 @@ export function ExamScore() {
                                 align="center"
                                 style={{alignSelf: "stretch", marginBottom: 12}}>
                                 <Flex direction="column" align="flex-start" gap={4}>
-                                    <Text h4 style={{margin: 0}}>
+                                    <UnText variant="headlineSmall" style={{margin: 0}}>
                                         查询结果
-                                    </Text>
+                                    </UnText>
                                     <Flex align="center" gap={8}>
                                         {lastSyncTime && (
                                             <Text style={{fontSize: 12, color: "gray"}}>上次同步: {lastSyncTime}</Text>
@@ -96,7 +96,7 @@ export function ExamScore() {
                     )}
                     {notScore.length > 0 && (
                         <View style={{width: "100%"}}>
-                            <Text h4>未出分科目</Text>
+                            <UnText variant="headlineSmall">未出分科目</UnText>
                             <Divider style={{marginVertical: 10}} />
                             <View style={{flexDirection: "row", flexWrap: "wrap", gap: 10}}>
                                 {notScore.map(c => (

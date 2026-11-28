@@ -84,9 +84,9 @@ export function ClassCourseSchedule() {
     return (
         <ScrollView>
             <View style={style.container}>
-                <Text h4 style={style.sectionTitle}>
+                <UnText variant="headlineSmall" style={style.sectionTitle}>
                     查询参数
-                </Text>
+                </UnText>
                 <Flex gap={8} direction="column" align="stretch" style={{marginTop: 10}}>
                     <FilterRow label="学期">
                         <UnTermSelector year={year} term={term} onChange={setBoth} disableSelectAll />
@@ -158,9 +158,9 @@ export function ClassCourseSchedule() {
                 </Flex>
 
                 <Divider style={{marginVertical: 12}} />
-                <Text h4 style={style.sectionTitle}>
+                <UnText variant="headlineSmall" style={style.sectionTitle}>
                     课表查询结果
-                </Text>
+                </UnText>
                 {loading && <ActivityIndicator animating={loading} style={{paddingVertical: 32}} />}
                 {!loading && error && <Text style={style.errorHint}>{error}</Text>}
                 {!loading && !error && !hasFetched && <Text style={style.emptyHint}>选择条件后点击「查询课表」</Text>}

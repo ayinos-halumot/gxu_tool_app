@@ -1,4 +1,5 @@
 import {KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View} from "react-native";
+import {UnText} from "@/components/un-ui/UnText.tsx";
 import {Button, Divider, Text, useTheme} from "@rneui/themed";
 import {useEffect, useState} from "react";
 import {Course} from "@/type/infoQuery/course/course.ts";
@@ -119,7 +120,7 @@ export function CourseItemDetailSettingScreen() {
         <KeyboardAvoidingView style={{padding: "5%"}}>
             <ScrollView style={{paddingBottom: "5%", marginBottom: "5%", maxHeight: "93%"}}>
                 <Flex gap={10}>
-                    <Text>示例课程</Text>
+                    <UnText variant="bodyMedium">示例课程</UnText>
                     <View style={{flex: 1}}>
                         <UnPicker selectedValue={activeCourseIndex} onValueChange={setActiveCourseIndex}>
                             {courseList.map((course, index) => (
@@ -128,15 +129,15 @@ export function CourseItemDetailSettingScreen() {
                         </UnPicker>
                     </View>
                 </Flex>
-                <Text>修改后请点击保存</Text>
+                <UnText variant="bodyMedium">修改后请点击保存</UnText>
                 <Divider />
-                <Text>已添加的条目</Text>
+                <UnText variant="bodyMedium">已添加的条目</UnText>
                 <Table style={style.table}>
                     <Row style={style.tableRow} textStyle={style.tableText} data={table.header} flexArr={table.flex} />
                     <Rows style={style.tableRow} data={table.showingProps} textStyle={style.tableText} />
                 </Table>
                 <Divider />
-                <Text>已添加的条目</Text>
+                <UnText variant="bodyMedium">已添加的条目</UnText>
                 <Table style={style.table}>
                     <Row style={style.tableRow} textStyle={style.tableText} data={table.header} flexArr={table.flex} />
                     <Rows style={style.tableRow} data={table.availableProps} textStyle={style.tableText} />
