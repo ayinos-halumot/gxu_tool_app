@@ -56,16 +56,11 @@ export function ToolboxStack() {
             initialRouteName="toolboxIndex"
             screenOptions={{
                 headerShadowVisible: false,
-                // 顶栏改成磨砂玻璃：内容穿透到栏下，被 BlurView 糊掉
-                headerTransparent: true,
-                headerBackground: () => (
-                    <LiquidGlassView
-                        preset="navigationBar"
-                        style={{flex: 1}}
-                    />
-                ),
                 headerStyle: {
-                    backgroundColor: "transparent",
+                    // 子页面靠这层底色，保证内容不会顶到标题下
+                    backgroundColor: Color(theme.colors.background).setAlpha(
+                        ((theme.mode === "dark" ? 0.7 : 0.9) * bgOpacity) / 100,
+                    ).rgbaString,
                 },
                 contentStyle: {
                     backgroundColor: Color(theme.colors.background).setAlpha(
@@ -80,6 +75,12 @@ export function ToolboxStack() {
                 name="toolboxIndex"
                 component={lazy(() => import("@/screens/tool/ToolboxIndex.tsx").then(m => ({default: m.ToolboxIndex})))}
                 options={{
+                    // 只有首屏做磨砂穿透，子页面保持普通顶栏（否则子页面内容会被标题遮住）
+                    headerTransparent: true,
+                    headerStyle: {backgroundColor: "transparent"},
+                    headerBackground: () => (
+                        <LiquidGlassView preset="navigationBar" style={{flex: 1}} />
+                    ),
                     title: "工具箱",
                     contentStyle: {
                         backgroundColor: "transparent",

@@ -259,7 +259,7 @@ export function ToolboxIndex() {
     }
 
     return (
-        <ScrollView contentContainerStyle={[style.settingContainer, {paddingBottom: 110}]}>
+        <ScrollView contentContainerStyle={[style.settingContainer, {paddingTop: 110, paddingBottom: 110}]}>
             {toolList.map(section => (
                 <UnCard
                     titleColor={theme.colors.black}
