@@ -31,7 +31,9 @@ const PRESETS: IGlassParams["preset"][] = [
  * 顶部是实时预览：改任何一个参数，上面那块玻璃立刻跟着变。
  * 参数名一律用库的原始英文名 + 直白中文，不美化。
  */
-export function GlassParamsScreen({kind}: {kind: GlassKind}) {
+export function GlassParamsScreen(props: {kind?: GlassKind; route?: any}) {
+    // 既支持直接传 kind，也支持从路由参数取（Stack.Screen 的常规写法）
+    const kind: GlassKind = props.kind ?? props.route?.params?.kind ?? "card";
     const {theme} = useTheme();
     const store = useUserConfig().store;
     const params = store(s => s.glass?.[kind]) ?? defaultGlassConfig[kind];

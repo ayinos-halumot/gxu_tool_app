@@ -72,15 +72,11 @@ export function SettingStack() {
             />
             <Stack.Screen
                 name="glassParams"
-                options={{title: "参数调节"}}>
-                {props => {
-                    const kind = ((props.route.params as any)?.kind ?? "card") as "tabBar" | "card" | "header" | "courseItem";
-                    const Screen = lazy(() =>
-                        import("@/screens/setting/GlassParamsScreen.tsx").then(m => ({default: m.GlassParamsScreen})),
-                    );
-                    return <Screen kind={kind} />;
-                }}
-            </Stack.Screen>
+                component={lazy(() =>
+                    import("@/screens/setting/GlassParamsScreen.tsx").then(m => ({default: m.GlassParamsScreen}))
+                )}
+                options={{title: "参数调节"}}
+            />
             <Stack.Screen
                 name="userPreferenceSetting"
                 component={lazy(() =>

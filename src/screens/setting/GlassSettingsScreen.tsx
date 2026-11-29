@@ -31,7 +31,7 @@ export function GlassSettingsScreen() {
                             alignItems: "center",
                             paddingVertical: 14,
                             paddingHorizontal: 14,
-                            borderTopWidth: idx === 0 ? 0 : StyleSheetHairline,
+                            borderTopWidth: idx === 0 ? 0 : 0.5,
                             borderTopColor: theme.colors.greyOutline,
                         }}>
                         <View style={{flex: 1}}>
@@ -46,4 +46,3 @@ export function GlassSettingsScreen() {
     );
 }
 
-const StyleSheetHairline = 0.5;
