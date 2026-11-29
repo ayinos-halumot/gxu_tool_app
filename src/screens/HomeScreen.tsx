@@ -11,6 +11,7 @@ import {
 } from "@/features/courseSchedule/components/ScheduleHeaderContext.tsx";
 import {Icon} from "@/components/un-ui/Icon.tsx";
 import {useTheme} from "@rneui/themed";
+import {useUserConfig} from "@/hooks/useUserConfig.ts";
 
 /**
  * 首页（课表）

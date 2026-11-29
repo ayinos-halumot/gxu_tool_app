@@ -7,6 +7,7 @@ import {LiquidGlassView} from "react-native-liquid-glassmorphism";
 import {useIsFocused} from "@react-navigation/native";
 import {Text as RNText} from "react-native";
 import {getGlassCapability} from "@/shared/glass.ts";
+import {useUserConfig} from "@/hooks/useUserConfig.ts";
 
 /**
  * 液态玻璃悬浮底栏（带滑动胶囊）

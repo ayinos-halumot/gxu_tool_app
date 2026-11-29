@@ -1,4 +1,4 @@
-import {StyleSheet} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {useCourseData} from "@/hooks/useCourseData.ts";
 import React, {memo, useMemo} from "react";
 import {Color} from "@/shared/color.ts";
@@ -12,6 +12,7 @@ import {useBlocksColor} from "@/features/courseSchedule/hooks/useBlocksColor.ts"
 import {useConflictCourseStore} from "@/features/courseSchedule/stores/useConflictCourseStore.ts";
 import {CourseClass} from "@/class/jw/course.ts";
 import {useShallow} from "zustand/react/shallow";
+import {useUserConfig} from "@/hooks/useUserConfig.ts";
 
 interface StackCourseItemProps {
     course: CourseClass[];

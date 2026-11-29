@@ -14,6 +14,7 @@ import {ScheduleTableItem} from "@/features/courseSchedule/type/schedule.ts";
 import {useShallow} from "zustand/react/shallow";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
 import {getGlassCapability} from "@/shared/glass.ts";
+import {useUserConfig} from "@/hooks/useUserConfig.ts";
 
 interface NewCourseItemProps {
     item: ScheduleTableItem;
