@@ -22,7 +22,7 @@ export default function ElectiveProgressScreen() {
                 header: {flexDirection: "row", alignItems: "center", justifyContent: "space-between"},
                 title: {fontSize: 18, fontWeight: "700", color: theme.colors.grey0, flex: 1},
                 subtitle: {fontSize: 15, fontWeight: "600", color: theme.colors.grey0, marginBottom: 8},
-                card: {padding: 16, borderRadius: 12, backgroundColor: theme.colors.white, gap: 8},
+                card: {padding: 16, borderRadius: 12, backgroundColor: theme.colors.grey5, gap: 8},
                 text: {fontSize: 14, color: theme.colors.grey0},
                 muted: {fontSize: 12, color: theme.colors.grey2},
                 warning: {fontSize: 13, lineHeight: 20, color: theme.colors.warning},

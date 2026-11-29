@@ -147,17 +147,26 @@ export const DefaultUserTheme: IUserTheme = {
  */
 export function generateUiTheme(config: IUserConfig, colorScheme: ColorSchemeName): CreateThemeOptions {
     const primaryColor = config.theme?.primaryColor || defaultPrimary;
-    const light = buildScheme(primaryColor, "light");
-    const dark = buildScheme(primaryColor, "dark");
+    const isDark = (colorScheme ?? "light") === "dark";
+    const scheme = buildScheme(primaryColor, isDark ? "dark" : "light");
+    const colors = colorsFrom(scheme);
+    /*
+     * 关键：lightColors 与 darkColors 都填当前这一套。
+     *
+     * 原因：@rneui 的 ThemeProvider 只在挂载时读一次 mode，之后 theme.mode 变化
+     *      它不会切色板（实测：深色模式下顶栏是深的、列表文字还是黑的）。
+     *      而给 ThemeProvider 加 key 强制重建又会导致冷启动触摸失效。
+     *      所以这里让两套色板完全一致——不管它选哪一套，颜色都是对的。
+     */
     return {
-        mode: colorScheme ?? "light",
-        lightColors: colorsFrom(light),
-        darkColors: colorsFrom(dark),
+        mode: isDark ? "dark" : "light",
+        lightColors: colors,
+        darkColors: colors,
         components: {
             ...sharedComponents,
             Divider: {
                 style: {marginVertical: spacing.sm},
-                color: light.outlineVariant,
+                color: scheme.outlineVariant,
             },
         },
     } as CreateThemeOptions;

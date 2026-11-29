@@ -95,7 +95,7 @@ export function MapPickerHost() {
             marginHorizontal: 12,
             borderRadius: 16,
             overflow: "hidden",
-            backgroundColor: theme.colors.white,
+            backgroundColor: theme.colors.grey5,
         },
         optionButton: {
             flexDirection: "row",
@@ -104,7 +104,7 @@ export function MapPickerHost() {
             paddingVertical:10,
         },
         optionButtonPressed: {
-            backgroundColor: theme.colors.white,
+            backgroundColor: theme.colors.grey5,
         },
         optionDivider: {
             height: StyleSheet.hairlineWidth,
@@ -139,7 +139,7 @@ export function MapPickerHost() {
         cancelButton: {
             minHeight: 54,
             borderRadius: 16,
-            backgroundColor: theme.colors.white,
+            backgroundColor: theme.colors.grey5,
             borderColor: "transparent",
         },
         cancelTitle: {

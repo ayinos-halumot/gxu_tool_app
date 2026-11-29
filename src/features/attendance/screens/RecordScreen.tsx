@@ -92,7 +92,7 @@ export function RecordScreen({selectedTerm}: Props) {
             width: "88%",
             maxWidth: "90%",
             borderRadius: 14,
-            backgroundColor: theme.colors.white,
+            backgroundColor: theme.colors.grey5,
             paddingVertical: 16,
             paddingHorizontal: 16,
             shadowColor: "#000",
@@ -148,7 +148,7 @@ export function RecordScreen({selectedTerm}: Props) {
     return (
         <>
             <View style={{flex: 1}}>
-                <View style={[styles.filterRow, {backgroundColor: theme.colors.white, borderRadius: 16, marginHorizontal: 12, marginTop: 8}]}>
+                <View style={[styles.filterRow, {backgroundColor: theme.colors.grey5, borderRadius: 16, marginHorizontal: 12, marginTop: 8}]}>
                     <View>
                         <View style={styles.filterHeader}>
                             <Text style={[styles.filterTitle, {color: theme.colors.grey0}]}>仅看异常与近一周记录</Text>
@@ -185,7 +185,7 @@ export function RecordScreen({selectedTerm}: Props) {
                                         {formatRecordDate(date)}
                                     </Text>
                                 </View>
-                                <View style={[styles.groupBody, {backgroundColor: theme.colors.white, borderRadius: 16, overflow: "hidden"}]}>
+                                <View style={[styles.groupBody, {backgroundColor: theme.colors.grey5, borderRadius: 16, overflow: "hidden"}]}>
                                     {items.map((record, index) => (
                                         <RecordCard
                                             key={`${record.courseName}-${record.periodRange}-${index}`}

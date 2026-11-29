@@ -204,7 +204,7 @@ export function ChooseTerm({
             borderRadius: 6,
         },
         filterBtnActive: {
-            backgroundColor: theme.colors.white,
+            backgroundColor: theme.colors.grey5,
             shadowColor: "#000",
             shadowOffset: {width: 0, height: 1},
             shadowOpacity: 0.1,
@@ -244,7 +244,7 @@ export function ChooseTerm({
             borderWidth: 1,
             borderColor: theme.colors.grey4,
             marginRight: 8,
-            backgroundColor: theme.colors.white,
+            backgroundColor: theme.colors.grey5,
         },
         yearItemSelected: {
             backgroundColor: `${theme.colors.primary}15`, // 浅色背景
@@ -271,7 +271,7 @@ export function ChooseTerm({
             borderColor: theme.colors.grey4,
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: theme.colors.white,
+            backgroundColor: theme.colors.grey5,
         },
         termBtnSelected: {
             backgroundColor: theme.colors.primary,

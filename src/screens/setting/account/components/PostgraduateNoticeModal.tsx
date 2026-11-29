@@ -8,7 +8,7 @@ export const PostgraduateNoticeModal = ({visible, onClose}: {visible: boolean; o
     return (
         <Modal visible={visible} animationType="fade" transparent>
             <View style={styles.overlay}>
-                <View style={[styles.modalCard, {backgroundColor: theme.colors.white}]}>
+                <View style={[styles.modalCard, {backgroundColor: theme.colors.grey5}]}>
                     <UnText size={20} bold style={styles.modalTitle}>
                         注意
                     </UnText>

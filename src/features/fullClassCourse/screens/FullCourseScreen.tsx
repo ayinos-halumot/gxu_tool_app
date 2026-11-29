@@ -268,7 +268,7 @@ export const FullCourseScreen = () => {
 
 const styles = StyleSheet.create({
     sectionHeader: {
-        backgroundColor: "#fff",
+        backgroundColor: theme.colors.grey5,
         paddingHorizontal: 12,
         paddingVertical: 10,
         borderBottomWidth: StyleSheet.hairlineWidth,

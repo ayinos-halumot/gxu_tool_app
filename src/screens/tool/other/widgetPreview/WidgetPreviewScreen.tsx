@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
     details: {
-        backgroundColor: "white",
+        backgroundColor: theme.colors.grey5,
         width: "90%",
         borderRadius: 10,
         marginTop: 20,

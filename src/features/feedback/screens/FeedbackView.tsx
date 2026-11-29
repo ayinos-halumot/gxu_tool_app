@@ -87,7 +87,7 @@ export function FeedbackView() {
                 contentContainerStyle={{padding: 16, paddingBottom: 48}}
                 keyboardShouldPersistTaps="handled"
                 showsVerticalScrollIndicator={false}>
-                <View style={{borderRadius: 16, backgroundColor: "#fff", padding: 16}}>
+                <View style={{borderRadius: 16, backgroundColor: theme.colors.grey5, padding: 16}}>
                     <FormProvider {...form}>
                         <FormItem.Pick
                             name="type"

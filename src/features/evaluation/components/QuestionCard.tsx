@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
         paddingBottom: 40,
     },
     card: {
-        backgroundColor: "#fff",
+        backgroundColor: theme.colors.grey5,
         padding: 20,
         marginBottom: 16,
         shadowColor: "#000",

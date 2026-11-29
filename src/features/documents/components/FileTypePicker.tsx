@@ -41,7 +41,7 @@ export function FileTypePicker(props: Props) {
             right: 0,
             zIndex: 999,
             marginTop: 4,
-            backgroundColor: theme.colors.white,
+            backgroundColor: theme.colors.grey5,
             borderRadius: 8,
             borderWidth: 1,
             borderColor: theme.colors.grey3,

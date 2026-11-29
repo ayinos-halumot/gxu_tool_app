@@ -27,7 +27,7 @@ export function TeachBuildingListScreen() {
             padding:16,
             borderRadius:12,
             marginBottom:4,
-            backgroundColor:theme.colors.white,
+            backgroundColor: theme.colors.grey5,
         },
         titleRow:{
             flexDirection:"row",
@@ -43,7 +43,7 @@ export function TeachBuildingListScreen() {
             paddingVertical:12,
             borderRadius:10,
             marginTop:8,
-            backgroundColor:theme.colors.white,
+            backgroundColor: theme.colors.grey5,
         },
         section:{
             marginBottom:0,
@@ -56,7 +56,7 @@ export function TeachBuildingListScreen() {
             marginTop:8,
             padding:8,
             borderRadius:12,
-            backgroundColor:theme.colors.white,
+            backgroundColor: theme.colors.grey5,
         },
         previewImageButton:{
             width:"100%",

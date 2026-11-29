@@ -79,7 +79,7 @@
 // const styles = StyleSheet.create({
 //     container: {
 //         flex: 1,
-//         backgroundColor: "#fff",
+//         backgroundColor: theme.colors.grey5,
 //     },
 //     scoreItem: {
 //         paddingVertical: 8,
