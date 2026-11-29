@@ -164,6 +164,19 @@ export function generateUiTheme(config: IUserConfig, colorScheme: ColorSchemeNam
         darkColors: colors,
         components: {
             ...sharedComponents,
+            /*
+             * Text 的默认色必须在这里注入。
+             *
+             * 原因：全项目大量页面用的是 @rneui/themed 的 <Text>（不是 UnText），
+             *      它的默认色是写死的，不跟深浅模式变——这就是「深色下设置页、
+             *      工具箱文字还是黑的」的根因。sharedComponents 是深浅共用的一份，
+             *      不能写死颜色，所以放到这里按当前深浅算。
+             */
+            Text: {
+                style: {
+                    color: colors.grey0,
+                },
+            },
             Divider: {
                 style: {marginVertical: spacing.sm},
                 color: scheme.outlineVariant,
