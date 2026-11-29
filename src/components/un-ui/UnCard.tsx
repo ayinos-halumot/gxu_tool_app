@@ -2,7 +2,7 @@ import {StyleSheet, View, ViewProps} from "react-native";
 import {useTheme} from "@rneui/themed";
 import {Color} from "@/shared/color.ts";
 import {UnText, UnTextProps} from "@/components/un-ui/UnText.tsx";
-import {useUserConfig} from "@/hooks/useUserConfig.ts";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
 
 export interface UnCardProps extends ViewProps {
     color?: "primary" | "success" | "secondary" | "warning" | "error" | string;
@@ -12,23 +12,26 @@ export interface UnCardProps extends ViewProps {
     titleColor?: string;
     titleStyle?: UnTextProps["style"];
 }
+
+/**
+ * 卡片
+ *
+ * 完全使用库的玻璃：variant="regular" + borderRadius，不传 tintColor、不调强度。
+ * 布局（padding / 圆角）沿用原始版的值，只把背景换成玻璃。
+ */
 export function UnCard(props: UnCardProps) {
     const {theme} = useTheme();
-    const {store} = useUserConfig();
-    const bgOpacity = store(s => s.theme.bgOpacity);
+    const {color, disableOpacityBg, title, titleColor, titleStyle, style: styleProp, children, ...rest} = props;
 
-    const mainColor = ["primary", "success", "secondary", "warning", "error", undefined].includes(props.color)
-        ? theme.colors[props.color ?? "primary"]
-        : props.color;
-    const style = StyleSheet.create({
-        card: {
-            backgroundColor: Color.mix(
-                theme.mode === "light" ? theme.colors.background : theme.colors.grey5,
-                theme.colors.primary,
-                0.3,
-            ).setAlpha(0.1 + ((theme.mode === "light" ? 0.7 : 0.1) * bgOpacity) / 100).rgbaString,
+    const mainColor = ["primary", "success", "secondary", "warning", "error", undefined].includes(color)
+        ? (theme.colors as any)[color ?? "primary"]
+        : color;
+
+    const styles = StyleSheet.create({
+        glass: {
             borderRadius: 8,
             padding: 8,
+            overflow: "hidden",
         },
         titleContainer: {
             paddingHorizontal: 8,
@@ -37,18 +40,18 @@ export function UnCard(props: UnCardProps) {
     });
 
     return (
-        <View {...props} style={[props.style, style.card]}>
-            {props.title && (
-                <View style={style.titleContainer}>
+        <LiquidGlassView variant="regular" {...rest} style={[styleProp, styles.glass]}>
+            {title && (
+                <View style={styles.titleContainer}>
                     <UnText
-                        h4={!props.titleStyle}
-                        color={props.titleColor ?? Color.mix(mainColor, theme.colors.black, 0.4).rgbaString}
-                        style={props.titleStyle}>
-                        {props.title}
+                        h4={!titleStyle}
+                        color={titleColor ?? Color.mix(mainColor, theme.colors.black, 0.4).rgbaString}
+                        style={titleStyle}>
+                        {title}
                     </UnText>
                 </View>
             )}
-            {props.children}
-        </View>
+            {children}
+        </LiquidGlassView>
     );
 }

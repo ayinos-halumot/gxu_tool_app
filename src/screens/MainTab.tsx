@@ -7,6 +7,8 @@ import {Button, useTheme} from "@rneui/themed";
 import {HomeStack} from "@/route/screens/HomeStack.tsx";
 import {useWebView} from "@/hooks/app.ts";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {StyleSheet} from "react-native";
 
 const Tab = createBottomTabNavigator();
 
@@ -42,13 +44,21 @@ export default function MainTab() {
                         ((theme.mode === "dark" ? 0.8 : 0.4) * bgOpacity) / 100,
                     ).rgbaString,
                 },
+                /*
+                 * 官方 recipe（docs/react-native-glass-tab-bar.md）：
+                 * 底栏本身必须透明 + absolute，玻璃放到 tabBarBackground 里，
+                 * 并且清掉 borderTopWidth / elevation，否则 Android 的默认阴影会在玻璃上画一条细线。
+                 */
                 tabBarStyle: {
-                    backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.2).setAlpha(
-                        ((theme.mode === "dark" ? 0.9 : 0.75) * bgOpacity) / 100,
-                    ).rgbaString,
-                    elevation: 0, // Android 去除阴影
-                    shadowOpacity: 0, // iOS 去除阴影
+                    position: "absolute",
+                    backgroundColor: "transparent",
+                    borderTopWidth: 0,
+                    elevation: 0,
+                    shadowOpacity: 0,
                 },
+                tabBarBackground: () => (
+                    <LiquidGlassView preset="floatingTabBar" style={StyleSheet.absoluteFill} />
+                ),
                 headerRight: headerRightEle,
             }}>
             <Tab.Screen

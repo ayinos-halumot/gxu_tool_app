@@ -10,6 +10,7 @@ import {useBlocksColor} from "@/features/courseSchedule/hooks/useBlocksColor.ts"
 import {useConflictCourseStore} from "@/features/courseSchedule/stores/useConflictCourseStore.ts";
 import {CourseClass} from "@/class/jw/course.ts";
 import {useShallow} from "zustand/react/shallow";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
 
 interface StackCourseItemProps {
     course: CourseClass[];
@@ -59,7 +60,7 @@ export const StackCourseItem = memo(
                         width: "96%",
                         marginHorizontal: "2%",
                         borderRadius: 5,
-                        backgroundColor: backgroundColor,
+                        backgroundColor: "transparent",
                         height: span * timeSpanHeight - courseItemMargin * 2,
                         top: y * timeSpanHeight + courseItemMargin,
                     },
@@ -87,6 +88,12 @@ export const StackCourseItem = memo(
 
         return (
             <UnPressable style={styles.container} onPress={handlePress}>
+                <LiquidGlassView
+                    variant="regular"
+                    borderRadius={5}
+                    tintColor={backgroundColor}
+                    style={StyleSheet.absoluteFill}
+                />
                 {course.length > 1 && (
                     <Badge
                         value={course.length}

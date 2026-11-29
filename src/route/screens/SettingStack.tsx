@@ -5,6 +5,7 @@ import {Button, useTheme} from "@rneui/themed";
 import {useNavigation} from "@react-navigation/native";
 import {useWebView} from "@/hooks/app.ts";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
+import {LiquidGlassView} from "react-native-liquid-glassmorphism";
 
 const Stack = createNativeStackNavigator();
 
@@ -31,11 +32,9 @@ export function SettingStack() {
             initialRouteName="settingIndex"
             screenOptions={{
                 headerShadowVisible: false,
-                headerStyle: {
-                    backgroundColor: Color.mix(theme.colors.background, theme.colors.primary, 0.2).setAlpha(
-                        ((theme.mode === "dark" ? 0.7 : 0.9) * bgOpacity) / 100,
-                    ).rgbaString,
-                },
+                /* 顶栏背景交给库的玻璃（官方 frosted glass navigation bar recipe） */
+                headerStyle: {backgroundColor: "transparent"},
+                headerBackground: () => <LiquidGlassView variant="regular" style={{flex: 1}} />,
                 contentStyle: {
                     backgroundColor: Color(theme.colors.background).setAlpha(
                         ((theme.mode === "dark" ? 0.5 : 0.6) * bgOpacity) / 100,
