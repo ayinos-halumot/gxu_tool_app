@@ -78,7 +78,7 @@ function App(): React.JSX.Element {
     }, []);
 
     return (
-        <ThemeProvider theme={currentTheme} key={effectiveScheme}>
+        <ThemeProvider theme={currentTheme}>
             <PaperProvider theme={paperTheme}>
                 <SafeAreaProvider>
                     <Root />

@@ -1,6 +1,7 @@
 import React, {useCallback, useRef} from "react";
 import {Animated, Pressable, PressableProps} from "react-native";
 import {useUserConfig} from "@/hooks/useUserConfig";
+import {useMd3Scheme} from "@/components/md3/useMd3Scheme.ts";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -40,7 +41,13 @@ export interface UnPressableProps extends PressableProps {
  */
 export function UnPressable(props: UnPressableProps): any {
     const store = useUserConfig().store;
-    const ripple = store(s => s.theme.ripple);
+    const scheme = useMd3Scheme();
+    /*
+     * 涟漪颜色 = MD3 的 state layer 取色，不再读用户配置。
+     * 原因：旧配置存的是主色 50%（rgba(72,166,239,0.5)），按住时会糊成一大块蓝；
+     *      MD3 规范要求按下态是 onSurface 的 10%（深色下用浅色 onSurface → 变亮）。
+     */
+    const ripple = {color: toRgba(scheme.onSurface, 0.1)};
     const scale = useRef(new Animated.Value(1)).current;
 
     const animate = useCallback(

@@ -124,8 +124,13 @@ export const theme = createTheme({
 export const DefaultUserTheme: IUserTheme = {
     bgUrl: "",
     bgOpacity: 100,
+    /*
+     * 涟漪颜色 = MD3 的 state layer 取色。
+     * MD3 规范：pressed 状态是 onSurface 的 10%；深色模式下 onSurface 是浅色，
+     * 所以用中性半透明白/黑，而不是主题主色（主色 50% 会长成一片蓝块）。
+     */
     ripple: {
-        color: "rgba(72,166,239,0.16)",
+        color: "rgba(128,128,128,0.16)",
     },
     primaryColor: defaultPrimary,
 };

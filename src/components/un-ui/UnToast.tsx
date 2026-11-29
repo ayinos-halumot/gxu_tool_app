@@ -114,7 +114,8 @@ export const UnToastContextProvider: React.FC<{children: React.ReactNode}> = ({c
     return (
         <>
             {children}
-            <View style={styles.container}>
+            {/* box-none：容器本身不接收触摸，只有里面的 Toast 能接收，避免挡住页面点击 */}
+            <View pointerEvents="box-none" style={styles.container}>
                 {toasts.map(toast => (
                     <ToastItem key={toast.id} {...toast} />
                 ))}
