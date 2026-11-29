@@ -278,6 +278,8 @@ export function ToolboxIndex() {
                         {section.data.map(tool => (
                             <UnPressable
                                 key={`tool-${section.title}-${tool.label}`}
+                                spring
+                                springScale={0.93}
                                 style={style.settingItem}
                                 onPress={function () {
                                     return itemClick(tool);

@@ -32,7 +32,13 @@ export interface UnPressableProps extends PressableProps {
  *          此时 style 不能再传函数形式（Pressable 的 style callback 与 Animated 冲突），
  *          需要传静态样式。
  */
-export function UnPressable(props: UnPressableProps) {
+/**
+ * 注意：返回类型显式标 any。
+ * 原因：Animated.createAnimatedComponent(Pressable) 在 RN 0.84 下类型推成 never，
+ * 会让所有使用方（如 UnSectionList）的 JSX 重载解析失败（TS2769）。
+ * 这是 RN 的类型声明缺陷，不是逻辑问题。
+ */
+export function UnPressable(props: UnPressableProps): any {
     const store = useUserConfig().store;
     const ripple = store(s => s.theme.ripple);
     const scale = useRef(new Animated.Value(1)).current;
@@ -49,11 +55,16 @@ export function UnPressable(props: UnPressableProps) {
         [scale],
     );
 
-    const {spring, springScale = 0.94, clipRipple = true, style, ...rest} = props;
-    const android_ripple = rest.android_ripple !== undefined ? rest.android_ripple : ripple;
+    const {spring, springScale = 0.94, clipRipple = true, ...rest} = props;
+    /*
+     * borderless 必须 false：否则 Android 会画一块超出元素边界的方矩形，
+     * 看起来就是「方块 + 涟漪」两套反馈。
+     */
+    const android_ripple =
+        rest.android_ripple !== undefined ? rest.android_ripple : {...(ripple as any), borderless: false};
     // 圆角裁剪：让涟漪跟着形状走，而不是方角色块
     const clipStyle = clipRipple ? {overflow: "hidden" as const} : undefined;
-    const mergedStyle = clipStyle ? ([style as any, clipStyle] as any) : style;
+    const mergedStyle: any = clipStyle ? [rest.style, clipStyle] : rest.style;
 
     if (!spring) {
         return <Pressable {...rest} style={mergedStyle} android_ripple={android_ripple} />;
