@@ -83,6 +83,11 @@ export function HomeScreen() {
                             {header?.solarTerm}
                         </View>
                         <View style={styles.right}>
+                            {header?.showHistory && (
+                                <Pressable onPress={() => header?.onGoCurrent()} hitSlop={10}>
+                                    <Icon name="history" size={22} color={colors.primary} />
+                                </Pressable>
+                            )}
                             <Pressable onPress={() => header?.onRefresh()} hitSlop={10}>
                                 <Icon
                                     name={header?.refreshing ? "loading" : "refresh"}

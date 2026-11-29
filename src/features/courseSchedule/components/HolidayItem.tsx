@@ -16,6 +16,7 @@ interface HolidayItemProps {
 export const HolidayItem = memo(({item, onPress}: HolidayItemProps) => {
     const {store} = useCourseData();
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
+    const timeAxisPerPeriod = store(s => s.theme.timeAxisPerPeriod) ?? false;
     const courseItemMargin = store(s => s.theme.courseItemMargin);
     const {theme} = useTheme();
 
@@ -38,7 +39,7 @@ export const HolidayItem = memo(({item, onPress}: HolidayItemProps) => {
                     marginHorizontal: "2%",
                     borderRadius: 6,
                     backgroundColor: backgroundColor,
-                    height: timeSpanHeight * (timeSpanHeight <= 40 ? 14 : 13),
+                    height: timeSpanHeight * (!timeAxisPerPeriod ? 14 : 13),
                     top: y * timeSpanHeight + courseItemMargin,
                     overflow: "hidden",
                     borderTopWidth: 3,

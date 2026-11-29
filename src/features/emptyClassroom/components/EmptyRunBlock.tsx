@@ -22,12 +22,13 @@ export type EmptyRunBlockProps = {
 export const EmptyRunBlock = memo(function EmptyRunBlock({item}: EmptyRunBlockProps) {
     const {store} = useCourseData();
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
+    const timeAxisPerPeriod = store(s => s.theme.timeAxisPerPeriod) ?? false;
     const courseItemMargin = store(s => s.theme.courseItemMargin);
     const timeSpanList = store(s => s.timeSpanList);
     const theme = useTheme().theme;
 
     const span = item.end - item.begin + 1;
-    const needsTrailingSlot = timeSpanHeight <= 40 && timeSpanList.length % 2 === 1 && item.end === timeSpanList.length;
+    const needsTrailingSlot = !timeAxisPerPeriod && timeSpanList.length % 2 === 1 && item.end === timeSpanList.length;
     const displaySpan = span + (needsTrailingSlot ? 1 : 0);
     const top = (item.begin - 1) * timeSpanHeight + courseItemMargin;
     const height = displaySpan * timeSpanHeight - courseItemMargin * 2;

@@ -76,13 +76,14 @@ export const TimeScheduleView = memo(function TimeScheduleView(props: TimeSchedu
     }, [pageSelected, onPageChanged]);
 
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
+    const timeAxisPerPeriod = store(s => s.theme.timeAxisPerPeriod) ?? false;
     const weekdayHeight = store(s => s.theme.weekdayHeight);
     const style = useMemo(
         () =>
             StyleSheet.create({
                 pagerView: {
                     width: "100%",
-                    height: timeSpanHeight * (timeSpanHeight <= 40 ? 14 : 13) + weekdayHeight + 50,
+                    height: timeSpanHeight * (!timeAxisPerPeriod ? 14 : 13) + weekdayHeight + 50,
                 },
             }),
         [timeSpanHeight, weekdayHeight],

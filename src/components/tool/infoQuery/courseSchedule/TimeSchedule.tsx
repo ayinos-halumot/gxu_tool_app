@@ -59,6 +59,7 @@ export function TimeSchedule<T = any>(props: TimeScheduleProps<T>) {
     const weekdayList = store(s => s.weekdayList);
     const timeSpanList = store(s => s.timeSpanList);
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
+    const timeAxisPerPeriod = store(s => s.theme.timeAxisPerPeriod) ?? false;
     const weekdayHeight = store(s => s.theme.weekdayHeight);
     const {theme} = useTheme();
     const shiftStore = useShift().store;
@@ -188,7 +189,7 @@ export function TimeSchedule<T = any>(props: TimeScheduleProps<T>) {
                     )}
                 </View>
                 {/*时间段*/}
-                {timeSpanHeight > 40
+                {timeAxisPerPeriod
                     ? timeSpanList.map((time, index) => (
                           <Flex
                               inline
@@ -224,7 +225,7 @@ export function TimeSchedule<T = any>(props: TimeScheduleProps<T>) {
                 const itemStyle = StyleSheet.create({
                     activeContainer: {
                         backgroundColor: Color(theme.colors.primary).setAlpha(0.2).rgbaString,
-                        height: timeSpanHeight * (timeSpanHeight <= 40 ? 14 : 13) + weekdayHeight,
+                        height: timeSpanHeight * (!timeAxisPerPeriod ? 14 : 13) + weekdayHeight,
                     },
                     activeText: {
                         color: Color.mix(theme.colors.black, theme.colors.primary, 0.5).rgbaString,
@@ -242,7 +243,7 @@ export function TimeSchedule<T = any>(props: TimeScheduleProps<T>) {
                     <View style={weekdayContainerStyle} key={`day-${currentWeek}-${weekday}-${index}`}>
                         {/* 日期部分 */}
                         <View style={courseScheduleStyle.weekdayItem}>
-                            <Text style={weekdayTextStyle}>
+                            <Text style={weekdayTextStyle as any}>
                                 {(() => {
                                     const shiftLabel = workDates.has(dateKey)
                                         ? "(补)"

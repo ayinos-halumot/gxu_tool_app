@@ -29,7 +29,6 @@ export function SettingSheet(props: Props) {
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
     const courseItemOpacity = store(s => s.theme.courseItemOpacity) ?? 0.95;
     const timeAxisPerPeriod = store(s => s.theme.timeAxisPerPeriod) ?? false;
-    const showNonCurrentWeek = store(s => s.theme.showNonCurrentWeek) ?? true;
     const courseInfoVisible = store(s => s.courseInfoVisible);
 
     const infoVisibleOptions: Record<string, string> = {
@@ -138,16 +137,6 @@ export function SettingSheet(props: Props) {
                     value={timeAxisPerPeriod}
                     onValueChange={v => {
                         store.getState().update("theme", {...store.getState().theme, timeAxisPerPeriod: v});
-                    }}
-                />
-            </Flex>
-
-            <Flex justify="space-between" align="center" style={{marginBottom: 16}}>
-                <Text style={{fontSize: 13, color: theme.colors.grey3}}>显示非本周课程</Text>
-                <Switch
-                    value={showNonCurrentWeek}
-                    onValueChange={v => {
-                        store.getState().update("theme", {...store.getState().theme, showNonCurrentWeek: v});
                     }}
                 />
             </Flex>

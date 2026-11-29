@@ -2,7 +2,9 @@ import React, {useMemo} from "react";
 import {StyleSheet, View, ViewProps} from "react-native";
 import {useTheme} from "@rneui/themed";
 import {UnText, UnTextProps} from "@/components/un-ui/UnText.tsx";
-import {buildScheme, radius, spacing} from "@/shared/md3.ts";
+import {radius, spacing} from "@/shared/md3.ts";
+import {useMd3Scheme} from "@/components/md3/useMd3Scheme.ts";
+import {useUserConfig} from "@/hooks/useUserConfig.ts";
 
 export type UnCardVariant = "filled" | "elevated" | "outlined";
 
@@ -34,16 +36,25 @@ export interface UnCardProps extends ViewProps {
  */
 export function UnCard(props: UnCardProps) {
     const {theme} = useTheme();
-    const scheme = buildScheme(theme.colors.primary, theme.mode === "dark" ? "dark" : "light");
+    // 与 Paper 共用一个色板（useMd3Scheme 直接读 Paper 主题）
+    const scheme = useMd3Scheme();
+    /*
+     * 外观设置接入：
+     *   cardStyle   —— 未显式传 variant 时跟「主题与外观 → 卡片风格」走
+     *   radiusScale —— 「主题与外观 → 圆角档位」，等比缩放
+     */
+    const store = useUserConfig().store;
+    const userCardStyle = store(s => s.theme.cardStyle) ?? "filled";
+    const radiusScale = store(s => s.theme.radiusScale) ?? 1;
 
     const named = ["primary", "success", "secondary", "warning", "error"];
     const isNamed = props.color === undefined || named.includes(props.color as string);
-    const accent = isNamed ? (theme.colors[(props.color as any) ?? "primary"] as string) : (props.color as string);
+    const accent = isNamed ? ((theme.colors as any)[(props.color as any) ?? "primary"] as string) : (props.color as string);
 
     const containerStyle = useMemo(() => {
-        const variant = props.variant ?? "filled";
+        const variant = props.variant ?? userCardStyle;
         const base = {
-            borderRadius: radius.lg,
+            borderRadius: Math.max(2, Math.round(radius.lg * radiusScale)),
             padding: 6,
         } as const;
 
@@ -69,7 +80,7 @@ export function UnCard(props: UnCardProps) {
             ...base,
             backgroundColor: props.color ? withTint(scheme.surfaceContainerLow, accent, 0.1) : scheme.surfaceContainerLow,
         };
-    }, [props.variant, props.color, props.disableOpacityBg, scheme, accent]);
+    }, [props.variant, props.color, props.disableOpacityBg, scheme, accent, userCardStyle, radiusScale]);
 
     const titleColor = props.titleColor ?? scheme.onSurfaceVariant;
 

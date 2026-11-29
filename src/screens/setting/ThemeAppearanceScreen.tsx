@@ -1,5 +1,6 @@
 import React from "react";
-import {ScrollView, StyleSheet, View} from "react-native";
+import {Pressable, ScrollView, StyleSheet, ToastAndroid, View} from "react-native";
+import {launchImageLibrary} from "react-native-image-picker";
 import {Divider, SegmentedButtons, Text, useTheme} from "react-native-paper";
 import {UnSlider} from "@/components/un-ui/UnSlider.tsx";
 import {ColorPicker} from "@/components/un-ui/ColorPicker.tsx";
@@ -63,20 +64,37 @@ export function ThemeAppearanceScreen() {
                     {row(
                         "配色方案",
                         "MD3 官方六种",
-                        <SegmentedButtons
-                            density="small"
-                            value={theme.md3Scheme ?? "tonalSpot"}
-                            onValueChange={v => setTheme({md3Scheme: v as Md3SchemeName})}
-                            buttons={[
-                                {value: "tonalSpot", label: "标准"},
-                                {value: "fidelity", label: "还原"},
-                                {value: "vibrant", label: "鲜艳"},
-                                {value: "expressive", label: "表现"},
-                                {value: "neutral", label: "中性"},
-                                {value: "monochrome", label: "单色"},
-                            ]}
-                            style={{marginTop: 6}}
-                        />,
+                        <View style={{flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6}}>
+                            {([
+                                ["tonalSpot", "标准"],
+                                ["fidelity", "还原"],
+                                ["vibrant", "鲜艳"],
+                                ["expressive", "表现"],
+                                ["neutral", "中性"],
+                                ["monochrome", "单色"],
+                            ] as [Md3SchemeName, string][]).map(([v, label]) => {
+                                const active = (theme.md3Scheme ?? "tonalSpot") === v;
+                                return (
+                                    <Pressable
+                                        key={v}
+                                        onPress={() => setTheme({md3Scheme: v})}
+                                        style={{
+                                            paddingVertical: 7,
+                                            paddingHorizontal: 14,
+                                            borderRadius: 16,
+                                            backgroundColor: active ? colors.secondaryContainer : colors.surfaceVariant,
+                                        }}>
+                                        <Text
+                                            style={{
+                                                fontSize: 13,
+                                                color: active ? colors.onSecondaryContainer : colors.onSurfaceVariant,
+                                            }}>
+                                            {label}
+                                        </Text>
+                                    </Pressable>
+                                );
+                            })}
+                        </View>,
                     )}
                     {row(
                         "对比度",
@@ -166,6 +184,36 @@ export function ThemeAppearanceScreen() {
                     )}
                     {(theme.backgroundMode ?? "solid") === "wallpaper" && (
                         <>
+                            <View style={{flexDirection: "row", gap: 10, marginBottom: 12}}>
+                                <Pressable
+                                    onPress={() => {
+                                        launchImageLibrary({mediaType: "photo"}, res => {
+                                            if (res.didCancel) return;
+                                            if (res.assets?.[0]?.uri) {
+                                                setTheme({bgUrl: res.assets[0].uri});
+                                                ToastAndroid.show("设置成功", ToastAndroid.SHORT);
+                                            }
+                                        });
+                                    }}
+                                    style={{
+                                        paddingVertical: 9,
+                                        paddingHorizontal: 16,
+                                        borderRadius: 16,
+                                        backgroundColor: colors.primary,
+                                    }}>
+                                    <Text style={{color: colors.onPrimary, fontSize: 13}}>选择图片</Text>
+                                </Pressable>
+                                <Pressable
+                                    onPress={() => setTheme({bgUrl: ""})}
+                                    style={{
+                                        paddingVertical: 9,
+                                        paddingHorizontal: 16,
+                                        borderRadius: 16,
+                                        backgroundColor: colors.surfaceVariant,
+                                    }}>
+                                    <Text style={{color: colors.onSurfaceVariant, fontSize: 13}}>重置背景</Text>
+                                </Pressable>
+                            </View>
                             {row(
                                 "背景蒙版相对透明度",
                                 String(theme.bgOpacity),
