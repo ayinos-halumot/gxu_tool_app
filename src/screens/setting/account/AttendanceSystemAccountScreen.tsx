@@ -329,7 +329,7 @@ const makeStyles = (theme: any) =>
     },
     bannerMsg: {
         marginTop: 4,
-        color: "#D1D5DB",
+        color: theme.colors.grey1,
         fontSize: 12,
         lineHeight: 16,
     },

@@ -1,5 +1,5 @@
 import * as React from "react";
-import {useEffect, useState} from "react";
+import {useEffect, useState, useMemo} from "react";
 import {ScrollView, StyleSheet, Text, View} from "react-native";
 import {WidgetPreview} from "react-native-android-widget";
 import {useTheme} from "@rneui/themed";
@@ -13,6 +13,7 @@ const PREVIEW_HEIGHT = 370;
 
 export function WidgetPreviewScreen() {
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const [data, setData] = useState<WidgetScheduleData | null>(null);
 
     useEffect(() => {
@@ -50,7 +51,8 @@ export function WidgetPreviewScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (theme: any) =>
+    StyleSheet.create({
     container: {
         flex: 1,
         alignItems: "center",
@@ -64,7 +66,7 @@ const styles = StyleSheet.create({
         padding: 10,
     },
     text: {
-        color: "black",
+        color: theme.colors.grey0,
         fontSize: 15,
         marginTop: 10,
     },

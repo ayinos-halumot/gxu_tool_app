@@ -1,4 +1,4 @@
-import React, {useRef, useState} from "react";
+import React, {useMemo, useRef, useState} from "react";
 import {NativeModules, StyleSheet, ToastAndroid, View} from "react-native";
 import {RouteProp, useRoute} from "@react-navigation/native";
 import {Button, Text, useTheme} from "@rneui/themed";
@@ -25,6 +25,7 @@ type TabKey = "personal" | "class";
 
 export function ExportScheduleScreen() {
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const route = useRoute<RouteProp<{ExportScheduleScreen: {tab?: TabKey}}, "ExportScheduleScreen">>();
     const webViewRef = useRef<any>(null);
     const [activeTab, setActiveTab] = useState<TabKey>(route.params?.tab ?? "personal");
@@ -108,14 +109,14 @@ export function ExportScheduleScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (theme: any) => StyleSheet.create({
     container: {
         flex: 1,
     },
     tabBar: {
         flexDirection: "row",
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: "#ccc",
+        borderBottomColor: theme.colors.grey3,
     },
     tabItem: {
         flex: 1,

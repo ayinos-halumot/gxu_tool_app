@@ -1,9 +1,10 @@
 import {Controller, useFormContext} from "react-hook-form";
 import {StyleSheet, Text, TouchableOpacity, View} from "react-native";
 
-import React from "react";
+import React, {useMemo} from "react";
 import {formStyles} from "./formStyles.ts";
 import {Icon} from "@/components/un-ui";
+import {useTheme} from "@rneui/themed";
 
 interface ChooserProps {
     name: string;
@@ -17,6 +18,8 @@ interface ChooserProps {
 }
 
 export const Chooser = ({name, label, rules, options, multi = false}: ChooserProps) => {
+    const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const {
         control,
         formState: {errors},
@@ -46,7 +49,7 @@ export const Chooser = ({name, label, rules, options, multi = false}: ChooserPro
                     };
 
                     return (
-                        <View style={chooserStyles.radioGroup}>
+                        <View style={styles.radioGroup}>
                             {options.map((item: any) => {
                                 const isSelected = multi
                                     ? currentValue.includes(item.value)
@@ -55,14 +58,14 @@ export const Chooser = ({name, label, rules, options, multi = false}: ChooserPro
                                 return (
                                     <TouchableOpacity
                                         key={item.value}
-                                        style={chooserStyles.radioRow}
+                                        style={styles.radioRow}
                                         onPress={() => handlePress(item.value)}>
                                         <View style={{width: 20, alignItems: "center", marginRight: 15}}>
                                             <Icon
                                                 type="material"
                                                 name={isSelected ? "checkbox-outline" : "checkbox-blank-outline"}
                                                 size={24}
-                                                color={isSelected ? "#007AFF" : "#666"}
+                                                color={isSelected ? "#007AFF" : theme.colors.grey1}
                                             />
                                         </View>
                                         <Text style={{fontSize: 17}}>{item.label}</Text>
@@ -78,7 +81,7 @@ export const Chooser = ({name, label, rules, options, multi = false}: ChooserPro
     );
 };
 
-const chooserStyles = StyleSheet.create({
+const makeStyles = (theme: any) => StyleSheet.create({
     radioGroup: {
         marginVertical: 4,
     },
@@ -92,7 +95,7 @@ const chooserStyles = StyleSheet.create({
         width: 20,
         borderWidth: 1,
         marginRight: 8,
-        borderColor: "#666",
+        borderColor: theme.colors.grey1,
     },
     radioChecked: {
         backgroundColor: "#007AFF",

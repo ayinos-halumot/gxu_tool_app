@@ -1,11 +1,14 @@
 import {Controller, useFormContext} from "react-hook-form";
 import {StyleSheet, Text, TextInput, View} from "react-native";
-import React, {JSX} from "react";
+import React, {JSX, useMemo} from "react";
 
 import {formStyles} from "./formStyles";
 import {InputProps} from "@/features/feedback/components/formItem/Input.tsx";
+import {useTheme} from "@rneui/themed";
 
 export const MultilineInput = ({name, label, rules, placeholder, keyboardType, onFocus}: InputProps): JSX.Element => {
+    const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const {
         control,
         formState: {errors},
@@ -20,7 +23,7 @@ export const MultilineInput = ({name, label, rules, placeholder, keyboardType, o
                 rules={rules}
                 render={({field: {onChange, value}}) => (
                     <TextInput
-                        style={multilineInputStyles.input}
+                        style={styles.input}
                         placeholder={placeholder || ""}
                         value={value}
                         multiline
@@ -35,10 +38,10 @@ export const MultilineInput = ({name, label, rules, placeholder, keyboardType, o
     );
 };
 
-const multilineInputStyles = StyleSheet.create({
+const makeStyles = (theme: any) => StyleSheet.create({
     input: {
         borderWidth: StyleSheet.hairlineWidth,
-        borderColor: "#888",
+        borderColor: theme.colors.grey1,
         borderRadius: 8,
         paddingHorizontal: 8,
         fontSize: 16,

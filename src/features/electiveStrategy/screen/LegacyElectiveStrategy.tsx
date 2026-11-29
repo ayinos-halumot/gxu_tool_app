@@ -174,7 +174,7 @@ const style = (theme: any) =>
         },
         courseItem: {
             fontSize: 14,
-            color: "#666",
+            color: theme.colors.grey1,
             paddingVertical: 4,
         },
         conclusion: {

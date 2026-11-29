@@ -54,7 +54,7 @@ export function FeedbackDetailScreen() {
                     {item.userId ? `反馈内容 · 学号 ${item.userId}` : "反馈内容"}
                 </Text>
                 <Text style={{fontSize: 15, color: theme.colors.grey2, lineHeight: 22}}>{item.content}</Text>
-                <Text style={{fontSize: 12, color: "#bbb", marginTop: 10}}>
+                <Text style={{fontSize: 12, color: theme.colors.grey3, marginTop: 10}}>
                     {dayjs(item.createdAt).format("YYYY-MM-DD HH:mm")}
                 </Text>
             </View>

@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from "react";
+import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {Button, Input, useTheme} from "@rneui/themed";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -104,6 +104,7 @@ export function EvaluationTemplate() {
     const [answers, setAnswers] = useState<Record<number, LevelType>>(INIT_ANS);
     const [comment, setComment] = useState("");
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
 
     useEffect(() => {
         const loadData = async () => {
@@ -178,6 +179,8 @@ const QuestionCard = React.memo(
         onChange: (index: number, val: LevelType) => void;
         themeColor: string;
     }) => {
+        const {theme} = useTheme();
+        const styles = useMemo(() => makeStyles(theme), [theme]);
         return (
             <View style={styles.card}>
                 <Text style={styles.cardTitle}>
@@ -211,10 +214,10 @@ const QuestionCard = React.memo(
     },
 );
 
-const styles = StyleSheet.create({
+const makeStyles = (theme: any) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#f2f5fa",
+        backgroundColor: theme.colors.grey5,
     },
     cardList: {
         paddingHorizontal: 16,
@@ -232,7 +235,7 @@ const styles = StyleSheet.create({
     cardTitle: {
         fontSize: 15,
         lineHeight: 24,
-        color: "#262626",
+        color: theme.colors.grey0,
         marginBottom: 16,
         fontWeight: "500",
     },
@@ -248,19 +251,19 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: "#f0f0f0",
-        backgroundColor: "#fafafa",
+        borderColor: theme.colors.grey3,
+        backgroundColor: theme.colors.grey4,
     },
     radioDot: {
         width: 10,
         height: 10,
         borderRadius: 5,
-        backgroundColor: "#d9d9d9",
+        backgroundColor: theme.colors.grey3,
         marginBottom: 8,
     },
     radioText: {
         fontSize: 12,
-        color: "#595959",
+        color: theme.colors.grey1,
         textAlign: "center",
     },
     inputContainer: {
@@ -269,9 +272,9 @@ const styles = StyleSheet.create({
     },
     inputText: {
         textAlignVertical: "top",
-        backgroundColor: "#fafafa",
+        backgroundColor: theme.colors.grey4,
         borderWidth: 1,
-        borderColor: "#f0f0f0",
+        borderColor: theme.colors.grey3,
         borderRadius: 8,
         padding: 10,
         fontSize: 14,

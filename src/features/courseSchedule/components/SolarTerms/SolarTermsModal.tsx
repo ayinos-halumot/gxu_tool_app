@@ -1,6 +1,8 @@
 import {Modal, Pressable, ScrollView, Text, View} from "react-native";
 import Svg, {Defs, LinearGradient, Path, Stop} from "react-native-svg";
 
+import {useTheme} from "@rneui/themed";
+
 import {type SolarTerm, termColors} from "./solarTerms";
 
 export const SolarTermsModal = ({
@@ -14,6 +16,7 @@ export const SolarTermsModal = ({
     onShow: () => void;
     onClose: () => void;
 }) => {
+    const {theme} = useTheme();
     const colors = termColors[term.name];
     return (
         <Modal onShow={onShow} visible={visible} animationType="fade" transparent onRequestClose={onClose}>
@@ -66,7 +69,7 @@ export const SolarTermsModal = ({
                             <Defs>
                                 <LinearGradient id="snow" x1="0%" y1="0%" x2="0%" y2="100%">
                                     <Stop offset="0" stopColor={colors.accent} stopOpacity={0.24} />
-                                    <Stop offset="1" stopColor="#FAFCFE" />
+                                    <Stop offset="1" stopColor={"#FAFCFE"} />
                                 </LinearGradient>
                             </Defs>
                             <Path

@@ -39,7 +39,7 @@ export const FeatureCards = ({authState, items}: {authState: AuthState; items: F
                             color={authState.status === "authenticated" ? theme.colors.primary : theme.colors.grey2}>
                             {item.title}
                         </UnText>
-                        <UnText size={13} color="#9CA3AF" lineHeight={18}>
+                        <UnText size={13} color={theme.colors.grey2} lineHeight={18}>
                             {item.desc}
                         </UnText>
                     </Flex>

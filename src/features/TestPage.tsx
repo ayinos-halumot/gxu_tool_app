@@ -1,4 +1,4 @@
-import React, {useCallback, useState} from "react";
+import React, {useCallback, useMemo, useState} from "react";
 import {ScrollView, StyleSheet, View} from "react-native";
 import {Button, Text, useTheme} from "@rneui/themed";
 import {expoDb as getDB} from "@/core/db";
@@ -130,6 +130,7 @@ const DIY = () => {
 
 function DatabaseDebugPage() {
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const [snapshot, setSnapshot] = useState<DatabaseSnapshot | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
@@ -235,7 +236,7 @@ function DatabaseDebugPage() {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (theme: any) => StyleSheet.create({
     container: {
         padding: 16,
         gap: 12,
@@ -254,7 +255,7 @@ const styles = StyleSheet.create({
         fontWeight: "700",
     },
     muted: {
-        color: "#6b7280",
+        color: theme.colors.grey1,
         fontSize: 12,
         lineHeight: 18,
     },
@@ -289,7 +290,7 @@ const styles = StyleSheet.create({
         fontWeight: "700",
     },
     badge: {
-        color: "#374151",
+        color: theme.colors.grey1,
         fontSize: 12,
     },
     sql: {
@@ -311,20 +312,20 @@ const styles = StyleSheet.create({
         paddingVertical: 6,
         paddingHorizontal: 8,
         borderRadius: 6,
-        backgroundColor: "#f3f4f6",
+        backgroundColor: theme.colors.grey4,
     },
     columnName: {
-        color: "#111827",
+        color: theme.colors.grey0,
         fontWeight: "600",
     },
     rowItem: {
         gap: 6,
         padding: 8,
         borderRadius: 6,
-        backgroundColor: "#f9fafb",
+        backgroundColor: theme.colors.grey4,
     },
     rowIndex: {
-        color: "#6b7280",
+        color: theme.colors.grey1,
         fontSize: 12,
         fontWeight: "700",
     },
@@ -332,12 +333,12 @@ const styles = StyleSheet.create({
         gap: 2,
     },
     cellKey: {
-        color: "#4b5563",
+        color: theme.colors.grey1,
         fontSize: 12,
         fontWeight: "700",
     },
     cellValue: {
-        color: "#111827",
+        color: theme.colors.grey0,
         fontSize: 12,
         lineHeight: 18,
     },

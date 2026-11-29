@@ -67,7 +67,7 @@ export function EvaluationDetail({navigation, route}) {
         commentInput: {
             paddingVertical: 12,
             paddingHorizontal: 14,
-            backgroundColor: theme.mode === "dark" ? "rgba(255,255,255,0.05)" : "#fafafa",
+            backgroundColor: theme.mode === "dark" ? "rgba(255,255,255,0.05)" : theme.colors.grey4,
             borderRadius: 8,
             minHeight: 60,
             justifyContent: "center",
@@ -95,7 +95,7 @@ export function EvaluationDetail({navigation, route}) {
             justifyContent: "center",
         },
         actionButtonSecondary: {
-            backgroundColor: theme.mode === "dark" ? "rgba(255,255,255,0.08)" : "#f0f0f0",
+            backgroundColor: theme.mode === "dark" ? "rgba(255,255,255,0.08)" : theme.colors.grey4,
         },
         actionButtonText: {
             color: theme.colors.white,

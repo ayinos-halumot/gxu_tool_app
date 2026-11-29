@@ -24,6 +24,7 @@ interface Notification {
 
 const ChangeDetail = ({label, oldValue, newValue}: {label: string; oldValue: string; newValue: string}) => {
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     return (newValue !== oldValue) ? (
         <View style={styles.detailRow}>
             <Text style={[styles.label, {color: theme.colors.grey1}]}>{label}:</Text>
@@ -38,6 +39,7 @@ const ChangeDetail = ({label, oldValue, newValue}: {label: string; oldValue: str
 
 export function RescheduleNotificationScreen() {
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const [notificationList, setNotificationList] = useState<Notification[]>([]);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
     const [loading, setLoading] = useState(false);
@@ -161,7 +163,7 @@ export function RescheduleNotificationScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (theme: any) => StyleSheet.create({
     container: {
         flex: 1,
     },
@@ -181,7 +183,7 @@ const styles = StyleSheet.create({
     },
     subtitle: {
         fontSize: 12,
-        color: "#888",
+        color: theme.colors.grey1,
     },
     expandedContainer: {
         paddingHorizontal: 26,
@@ -203,7 +205,7 @@ const styles = StyleSheet.create({
     },
     oldValue: {
         fontSize: 14,
-        color: "#999",
+        color: theme.colors.grey1,
         textDecorationLine: "line-through",
     },
     newValue: {

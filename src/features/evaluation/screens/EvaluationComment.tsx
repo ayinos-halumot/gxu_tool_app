@@ -104,7 +104,7 @@ export function EvaluationComment() {
             paddingHorizontal: 16,
             borderRadius: 20,
             borderWidth: 1,
-            borderColor: theme.mode === "dark" ? "rgba(255,255,255,0.1)" : "#e8e8e8",
+            borderColor: theme.mode === "dark" ? "rgba(255,255,255,0.1)" : theme.colors.grey3,
             backgroundColor: theme.mode === "dark" ? "rgba(255,255,255,0.03)" : theme.colors.grey4,
         },
         presetChipText: {

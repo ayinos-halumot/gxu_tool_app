@@ -1,4 +1,4 @@
-import React, {useCallback, useState} from "react";
+import React, {useCallback, useMemo, useState} from "react";
 import {ActivityIndicator, ScrollView, StyleSheet, View} from "react-native";
 import {useNavigation} from "@react-navigation/native";
 import {Button, Card, Divider, Text, useTheme} from "@rneui/themed";
@@ -33,9 +33,11 @@ type SheetState =
     | {type: "courseConflict"; courses: CourseClass[]; day: moment.Moment};
 
 function FilterRow({label, children}: {label: string; children: React.ReactNode}) {
+    const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     return (
         <Flex gap={10} align="center">
-            <Text style={style.label}>{label}</Text>
+            <Text style={styles.label}>{label}</Text>
             <View style={{flex: 1}}>{children}</View>
         </Flex>
     );
@@ -45,6 +47,7 @@ export function ClassCourseSchedule() {
     const navigation = useNavigation();
     const {openInJw} = useWebView();
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const {store} = useUserConfig();
     const devMode = store(s => s.devMode);
 
@@ -83,8 +86,8 @@ export function ClassCourseSchedule() {
 
     return (
         <ScrollView>
-            <View style={style.container}>
-                <UnText variant="headlineSmall" style={style.sectionTitle}>
+            <View style={styles.container}>
+                <UnText variant="headlineSmall" style={styles.sectionTitle}>
                     查询参数
                 </UnText>
                 <Flex gap={8} direction="column" align="stretch" style={{marginTop: 10}}>
@@ -158,14 +161,14 @@ export function ClassCourseSchedule() {
                 </Flex>
 
                 <Divider style={{marginVertical: 12}} />
-                <UnText variant="headlineSmall" style={style.sectionTitle}>
+                <UnText variant="headlineSmall" style={styles.sectionTitle}>
                     课表查询结果
                 </UnText>
                 {loading && <ActivityIndicator animating={loading} style={{paddingVertical: 32}} />}
-                {!loading && error && <Text style={style.errorHint}>{error}</Text>}
-                {!loading && !error && !hasFetched && <Text style={style.emptyHint}>选择条件后点击「查询课表」</Text>}
+                {!loading && error && <Text style={styles.errorHint}>{error}</Text>}
+                {!loading && !error && !hasFetched && <Text style={styles.emptyHint}>选择条件后点击「查询课表」</Text>}
                 {!loading && !error && hasFetched && isEmpty && (
-                    <Text style={style.emptyHint}>该班级本学期暂无课程</Text>
+                    <Text style={styles.emptyHint}>该班级本学期暂无课程</Text>
                 )}
                 {!loading && !error && hasFetched && !isEmpty && (
                     <>
@@ -273,7 +276,7 @@ export function ClassCourseSchedule() {
     );
 }
 
-const style = StyleSheet.create({
+const makeStyles = (theme: any) => StyleSheet.create({
     container: {
         padding: 16,
     },
@@ -285,7 +288,7 @@ const style = StyleSheet.create({
     subTitle: {
         fontSize: 14,
         fontWeight: "600",
-        color: "#6B7280",
+        color: theme.colors.grey1,
     },
     label: {
         width: 48,
@@ -293,7 +296,7 @@ const style = StyleSheet.create({
         fontSize: 14,
     },
     emptyHint: {
-        color: "#9CA3AF",
+        color: theme.colors.grey2,
         textAlign: "center",
         paddingVertical: 32,
     },

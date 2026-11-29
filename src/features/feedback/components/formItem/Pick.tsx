@@ -1,8 +1,9 @@
 import {Controller, useFormContext} from "react-hook-form";
 import {StyleSheet, Text, View} from "react-native";
-import React from "react";
+import React, {useMemo} from "react";
 import {formStyles} from "./formStyles.ts";
 import {Picker} from "@react-native-picker/picker";
+import {useTheme} from "@rneui/themed";
 
 interface PickProps {
     name: string;
@@ -14,6 +15,8 @@ interface PickProps {
 }
 
 export const Pick = ({name, label, rules, placeholder, units, readonly}: PickProps) => {
+    const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const {
         control,
         formState: {errors},
@@ -31,8 +34,8 @@ export const Pick = ({name, label, rules, placeholder, units, readonly}: PickPro
                         // 从 options 数组中找到当前 value 对应的 label
                         const selectedOption = units.find(opt => opt.value === value);
                         return (
-                            <View style={pickerStyles.pickerWrapper}>
-                                <Text style={pickerStyles.readonlyText}>
+                            <View style={styles.pickerWrapper}>
+                                <Text style={styles.readonlyText}>
                                     {selectedOption ? selectedOption.label : ""}
                                 </Text>
                             </View>
@@ -41,11 +44,11 @@ export const Pick = ({name, label, rules, placeholder, units, readonly}: PickPro
 
                     // 否则，显示正常的 Picker
                     return (
-                        <View style={pickerStyles.pickerWrapper}>
+                        <View style={styles.pickerWrapper}>
                             <Picker
                                 selectedValue={value}
                                 onValueChange={onChange}
-                                style={pickerStyles.picker}
+                                style={styles.picker}
                                 mode="dropdown">
                                 <Picker.Item label={placeholder} value="" />
                                 {units.map((opt: any) => (
@@ -61,10 +64,10 @@ export const Pick = ({name, label, rules, placeholder, units, readonly}: PickPro
     );
 };
 
-const pickerStyles = StyleSheet.create({
+const makeStyles = (theme: any) => StyleSheet.create({
     pickerWrapper: {
         borderWidth: StyleSheet.hairlineWidth,
-        borderColor: "#888",
+        borderColor: theme.colors.grey1,
         borderRadius: 9,
         marginBottom: 8,
         height: 60,
@@ -76,6 +79,6 @@ const pickerStyles = StyleSheet.create({
         fontSize: 16,
         paddingHorizontal: 8,
         lineHeight: 54, // 垂直居中
-        color: "#333",
+        color: theme.colors.grey0,
     },
 });

@@ -6,6 +6,7 @@ import * as FormItem from "@/features/feedback/components/formItem";
 import {userMgr} from "@/js/mgr/user.ts";
 import {apkVersionName} from "@/core/appInfo.ts";
 import {feedbackApi} from "@/features/backend/api/feedback.ts";
+import {useTheme} from "@rneui/themed";
 
 export class FeedbackForm {
     type: string;
@@ -16,6 +17,7 @@ export class FeedbackForm {
 }
 
 export function FeedbackView() {
+    const {theme} = useTheme();
     const scrollRef = useRef<ScrollView>(null);
     const form = useForm<FeedbackForm>({
         defaultValues: {
