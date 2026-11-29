@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo} from "react";
 import {ThemeProvider} from "@rneui/themed";
-import {theme} from "@/shared/theme.ts";
+import {generateUiTheme} from "@/shared/theme.ts";
 import {Root} from "./src/screens/Root.tsx";
 import {useColorScheme} from "react-native";
 import {SafeAreaProvider} from "react-native-safe-area-context";
@@ -21,12 +21,17 @@ function safe<T>(p: Promise<T>, label: string) {
 
 function App(): React.JSX.Element {
     const colorScheme = useColorScheme();
+    /*
+     * @rneui 主题也要跟用户主题色走：
+     * 以前这里用的是静态的 theme（buildScheme 写死 #48A6EF），
+     * 导致 un-ui 那 18 个仍读 rneui colors 的组件永远不变色。
+     * 现在改用 generateUiTheme(config) 按 primaryColor 现场生成。
+     */
+    const {store: ucStoreForTheme} = useUserConfig();
+    const primaryColorForTheme = ucStoreForTheme(s => s.theme.primaryColor);
     const currentTheme = useMemo(
-        () => ({
-            ...theme,
-            mode: (colorScheme ?? "light") as "light" | "dark",
-        }),
-        [colorScheme],
+        () => generateUiTheme(ucStoreForTheme.getState(), colorScheme),
+        [primaryColorForTheme, colorScheme],
     );
 
     /*

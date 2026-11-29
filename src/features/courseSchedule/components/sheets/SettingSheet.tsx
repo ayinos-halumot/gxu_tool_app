@@ -121,7 +121,7 @@ export function SettingSheet(props: Props) {
             <View style={{marginBottom: 16}}>
                 <UnSlider
                     step={0.05}
-                    minimumValue={0.6}
+                    minimumValue={0.3}
                     maximumValue={1}
                     allowTouchTrack
                     value={courseItemOpacity}
