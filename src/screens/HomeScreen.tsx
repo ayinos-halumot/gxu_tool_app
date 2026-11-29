@@ -79,15 +79,14 @@ export function HomeScreen() {
                         tintColor      —— 唯一正确的调色手段
                         edgeReflectionStrength —— 标题区文字密集，压低边缘镜像避免看成噪点
                     */}
+                    {/* 顶栏与底栏、工具箱卡统一材质：cardOverMedia，不加 tintColor */}
                     <GlassHost
                         pointerEvents="none"
-                        {...(glass.enabled ? {preset: "navigationBar"} : {})}
+                        {...(glass.enabled ? {preset: "cardOverMedia"} : {})}
                         paused={!focused}
                         intensity={glass.intensity}
                         legibilityFloor={glass.legibility}
                         edgeReflectionStrength={glass.edgeReflection}
-                        brightness={glass.brightness}
-                        tintColor={theme.mode === "dark" ? "rgba(16,18,20,0.38)" : "rgba(249,250,251,0.4)"}
                         style={StyleSheet.absoluteFill}
                     />
                     <View style={styles.barInner}>

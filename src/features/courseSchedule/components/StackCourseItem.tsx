@@ -163,11 +163,11 @@ export const StackCourseItem = memo(
                 {useRealGlass ? (
                     <LiquidGlassView
                         preset="cardOverMedia"
+                    borderRadius={courseItemRadius}
                         intensity={glassCfg.intensity}
                         legibilityFloor={glassCfg.legibility}
                         edgeReflectionStrength={glassCfg.edgeReflection}
-                        tintColor={glassTint}
-                        style={[StyleSheet.absoluteFill, {borderRadius: courseItemRadius}]}>
+                        style={StyleSheet.absoluteFill}>
                         {content}
                     </LiquidGlassView>
                 ) : (

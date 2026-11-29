@@ -47,21 +47,20 @@ export function UnBottomSheet(props: React.PropsWithChildren<UnBottomSheetProps>
 
     return (
         <BottomSheet {...rest} containerStyle={sheetStyle}>
-            {getGlassCapability().useRealGlass ? (
-                /* 弹层改用库的 frosted 预设（只渲染一个，不会拖垮性能） */
-                <LiquidGlassView preset="frosted" style={[styles.glassSheet, containerStyle as any]}>
-                    {children}
-                </LiquidGlassView>
-            ) : (
-                <View
-                    style={
-                        useDefaultContainer
-                            ? ([defaultContainerStyle, containerStyle] as StyleProp<ViewStyle>)
-                            : containerStyle
-                    }>
-                    {children}
-                </View>
-            )}
+            {/*
+              弹层**不用**真玻璃：
+              它跑在 RN 的 Modal 独立窗口里，LiquidGlassView 截不到主窗口画面，
+              只会退化成一块泥灰板 —— 灰底 + 灰字 = 完全看不清。
+              所以固定用白色半透明容器，保证文字可读。
+            */}
+            <View
+                style={
+                    useDefaultContainer
+                        ? ([defaultContainerStyle, containerStyle] as StyleProp<ViewStyle>)
+                        : containerStyle
+                }>
+                {children}
+            </View>
         </BottomSheet>
     );
 }

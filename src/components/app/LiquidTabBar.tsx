@@ -170,21 +170,16 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
         <View pointerEvents="box-none" style={[styles.wrap, {paddingBottom: Math.max(insets.bottom, 10)}]}>
             {degraded && <Text style={styles.tierTag}>玻璃已降级：{caps.tier}（API {caps.osVersion}）</Text>}
             <GlassHost
-                /* 直接用库为悬浮底栏调好的材质，不手调参数 */
-                {...(glass.enabled ? {preset: "floatingTabBar"} : {})}
-                /* 离屏/失焦时暂停每帧截屏（库的性能调优第 1 条） */
-                paused={!isFocused}
                 /*
-                 * 按库的设计要求配可读性，而不是自己叠遮罩层：
-                 *   legibilityFloor —— 在图标文字下面自适应垫一层纱
-                 *   tintColor      —— 给玻璃染一点底色/明度，也是唯一该用的调色手段
+                 * 材质 = 工具箱卡片同款（cardOverMedia）
+                 * 工具箱好看的唯一原因：**不加 tintColor、不加 brightness**，纯库预设。
+                 * 这里也一律不加，圆角用库的 borderRadius prop（写 style 无效）。
                  */
-                /* 材质由用户设置页调节（玻璃设置），未调时等于库预设值 */
+                {...(glass.enabled ? {preset: "cardOverMedia", borderRadius: 28, grain: 0.04} : {})}
+                paused={!isFocused}
                 intensity={glass.intensity}
                 legibilityFloor={glass.legibility}
                 edgeReflectionStrength={glass.edgeReflection}
-                tintColor={isDark ? "rgba(24,28,34,0.28)" : "rgba(255,255,255,0.30)"}
-                brightness={glass.brightness}
                 interactive={glass.enabled}
                 style={
                     glass.enabled
@@ -206,10 +201,10 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                         {pressed ? (
                             <LiquidGlassView
                                 preset="compactControl"
+                                borderRadius={999}
                                 iridescence={0.5}
                                 interactive
-                                tintColor={isDark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.5)"}
-                                style={[StyleSheet.absoluteFill, {borderRadius: 999}]}
+                                style={StyleSheet.absoluteFill}
                             />
                         ) : (
                             <View
@@ -224,8 +219,8 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                         )}
                     </Animated.View>
                 )}
-                {/* 手势层 */}
-                <View style={StyleSheet.absoluteFill} {...panResponder.panHandlers} />
+                {/* 手势层：box-none 让点击穿透到下面的 tab，只接管滑动 */}
+                <View pointerEvents="box-none" style={StyleSheet.absoluteFill} {...panResponder.panHandlers} />
                 {state.routes.map((route, index) => {
                     const {options} = descriptors[route.key];
                     const label = (options.title ?? options.tabBarLabel ?? route.name) as string;
@@ -238,7 +233,18 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                           : "rgba(18,28,38,0.88)";
                     const icon = options.tabBarIcon?.({focused, color, size: focused ? 21 : 20});
                     return (
-                        <Pressable key={route.key} onPress={() => goTo(index)} style={styles.tab}>
+                        <Pressable
+                            key={route.key}
+                            onPress={() => goTo(index)}
+                            onPressIn={() => {
+                                setPressed(true);
+                                Animated.spring(scale, {toValue: 1.12, useNativeDriver: true, friction: 5, tension: 90}).start();
+                            }}
+                            onPressOut={() => {
+                                setPressed(false);
+                                Animated.spring(scale, {toValue: 1, useNativeDriver: true, friction: 6}).start();
+                            }}
+                            style={styles.tab}>
                             <View style={styles.tabInner} pointerEvents="none">
                                 {icon}
                                 <Text numberOfLines={1} style={[styles.tabLabel, {color}, focused && {fontWeight: "700"}]}>
@@ -249,14 +255,7 @@ export function LiquidTabBar({state, descriptors, navigation}: BottomTabBarProps
                     );
                 })}
             </GlassHost>
-            {/* 手势层：盖在玻璃上，捕获滑动 */}
-            <View
-                style={[
-                    styles.gesture,
-                    {bottom: Math.max(insets.bottom, 10), height: 64},
-                ]}
-                {...panResponder.panHandlers}
-            />
+            
         </View>
     );
 }

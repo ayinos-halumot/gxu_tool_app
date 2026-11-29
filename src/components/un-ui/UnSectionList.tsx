@@ -186,7 +186,6 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
                         intensity={glass.intensity}
                         legibilityFloor={glass.legibility}
                         edgeReflectionStrength={glass.edgeReflection}
-                        tintColor={theme.mode === "dark" ? "rgba(28,32,38,0.3)" : "rgba(255,255,255,0.34)"}
                         style={style.glassSection}>
                         <View style={style.glassHeader}>
                             <Text h4>{section.title}</Text>
