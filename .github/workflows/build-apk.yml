@@ -16,7 +16,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 12
+          version: 10
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -55,6 +55,11 @@ jobs:
             node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.devDependencies['gxu-tool-adapters']='file:./vendor/adapters-1.2.1.tgz';fs.writeFileSync('package.json',JSON.stringify(p,null,4));"
             pnpm install --no-frozen-lockfile
           }
+
+      - name: Ensure hermesc is present (react-native postinstall)
+        run: |
+          pnpm rebuild react-native || true
+          ls node_modules/react-native/sdks/hermesc/ || true
 
       - name: Prepare release build
         run: |
