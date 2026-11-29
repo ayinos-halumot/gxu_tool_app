@@ -37,7 +37,6 @@ export const StackCourseItem = memo(
     const courseItemRadius = store(s => s.theme.courseItemRadius) ?? 2;
     /** 液态玻璃外观参数（用户可调） */
     const glassCfg = useUserConfig().store(s => s.glass);
-    const glass = glassCfg;
         const courseItemMargin = store(s => s.theme.courseItemMargin);
         const {theme} = useTheme();
         const {getColor} = useBlocksColor();
@@ -163,9 +162,9 @@ export const StackCourseItem = memo(
                 {useRealGlass ? (
                     <LiquidGlassView
                         preset="cardOverMedia"
-                        intensity={glass.intensity}
-                        legibilityFloor={glass.legibility}
-                        edgeReflectionStrength={glass.edgeReflection}
+                        intensity={glassCfg.intensity}
+                        legibilityFloor={glassCfg.legibility}
+                        edgeReflectionStrength={glassCfg.edgeReflection}
                         tintColor={glassTint}
                         style={[StyleSheet.absoluteFill, {borderRadius: courseItemRadius}]}>
                         {content}
