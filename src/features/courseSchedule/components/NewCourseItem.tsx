@@ -31,6 +31,10 @@ interface NewCourseItemProps {
 export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled, glass = true}: NewCourseItemProps) => {
     const {store} = useCourseData();
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
+    const courseItemRadius = store(s => s.theme.courseItemRadius) ?? 2;
+    /** 液态玻璃外观参数（用户可调） */
+    const glassCfg = useUserConfig().store(s => s.glass);
+    const glass = glassCfg;
     const courseItemMargin = store(s => s.theme.courseItemMargin);
     const {theme} = useTheme();
     const {getColor} = useBlocksColor();
@@ -44,7 +48,7 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled,
     const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.92 : 0.86).rgbaString;
     // 玻璃模式下的染色：淡很多，让玻璃能透出壁纸，同时保留课程色标识
     const glassTint = Color(baseColor).setAlpha(theme.mode === "light" ? 0.42 : 0.34).rgbaString;
-    const useRealGlass = glass && getGlassCapability().useRealGlass;
+    const useRealGlass = glass && glassCfg.enabled && getGlassCapability().useRealGlass;
     const textColor = Color.mix(baseColor, theme.colors.black, 0.82).rgbaString;
 
     const styles = useMemo(
@@ -55,14 +59,14 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled,
                     position: "absolute",
                     width: "96%",
                     marginHorizontal: "2%",
-                    borderRadius: 8,
+                    borderRadius: courseItemRadius,
                     overflow: "hidden",
                     height: span * timeSpanHeight - courseItemMargin * 2,
                     top: y * timeSpanHeight + courseItemMargin,
                 },
                 /** 静态兜底背景（真玻璃不可用或主动关闭时） */
                 staticBg: {
-                    borderRadius: 8,
+                    borderRadius: courseItemRadius,
                     borderWidth: 1,
                     borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
                     shadowColor: "#000",
@@ -163,8 +167,11 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled,
             {useRealGlass ? (
                 <LiquidGlassView
                     preset="cardOverMedia"
+                    intensity={glass.intensity}
+                    legibilityFloor={glass.legibility}
+                    edgeReflectionStrength={glass.edgeReflection}
                     tintColor={glassTint}
-                    style={[StyleSheet.absoluteFill, {borderRadius: 8}]}>
+                    style={[StyleSheet.absoluteFill, {borderRadius: courseItemRadius}]}>
                     {content}
                 </LiquidGlassView>
             ) : (

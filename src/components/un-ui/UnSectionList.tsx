@@ -35,6 +35,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
     const navigation = useNavigation();
     const {theme} = useTheme();
     const bgOpacity = store(s => s.theme.bgOpacity);
+    const glass = store(s => s.glass);
 
     const bgColor = Color.mix(
         theme.mode === "light" ? theme.colors.background : theme.colors.grey5,
@@ -165,7 +166,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
                 );
         }
     };
-    const useRealGlass = props.glass && getGlassCapability().useRealGlass;
+    const useRealGlass = props.glass && glass.enabled && getGlassCapability().useRealGlass;
 
     /*
      * 玻璃分支
@@ -182,6 +183,9 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
                     <LiquidGlassView
                         key={section.title + si}
                         preset="cardOverMedia"
+                        intensity={glass.intensity}
+                        legibilityFloor={glass.legibility}
+                        edgeReflectionStrength={glass.edgeReflection}
                         tintColor={theme.mode === "dark" ? "rgba(28,32,38,0.3)" : "rgba(255,255,255,0.34)"}
                         style={style.glassSection}>
                         <View style={style.glassHeader}>

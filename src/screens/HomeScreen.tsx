@@ -28,6 +28,10 @@ const TITLE_BAR_H = 56;
 export function HomeScreen() {
     // 切到别的 tab 时暂停顶栏玻璃的每帧截屏
     const focused = useIsFocused();
+    /** 液态玻璃外观参数（用户可调） */
+    const glass = useUserConfig().store(s => s.glass);
+    /** 关掉「启用真玻璃」时退回普通 View */
+    const GlassHost: any = glass.enabled ? LiquidGlassView : View;
     const insets = useSafeAreaInsets();
     const {theme} = useTheme();
     const [header, setHeader] = useState<ScheduleHeaderState | null>(null);
@@ -74,10 +78,14 @@ export function HomeScreen() {
                         tintColor      —— 唯一正确的调色手段
                         edgeReflectionStrength —— 标题区文字密集，压低边缘镜像避免看成噪点
                     */}
-                    <LiquidGlassView
+                    <GlassHost
                         pointerEvents="none"
-                        preset="navigationBar"
+                        {...(glass.enabled ? {preset: "navigationBar"} : {})}
                         paused={!focused}
+                        intensity={glass.intensity}
+                        legibilityFloor={glass.legibility}
+                        edgeReflectionStrength={glass.edgeReflection}
+                        brightness={glass.brightness}
                         tintColor={theme.mode === "dark" ? "rgba(16,18,20,0.38)" : "rgba(249,250,251,0.4)"}
                         style={StyleSheet.absoluteFill}
                     />
@@ -164,6 +172,7 @@ function RoundGlassButton({
     size?: number;
     dark?: boolean;
 }) {
+    const glassCfg = useUserConfig().store(s => s.glass);
     const scale = useRef(new Animated.Value(1)).current;
     const to = (v: number) => Animated.spring(scale, {toValue: v, useNativeDriver: true, friction: 6}).start();
     return (
@@ -171,6 +180,9 @@ function RoundGlassButton({
             <Animated.View style={{transform: [{scale}], opacity: disabled ? 0.5 : 1}}>
                 <LiquidGlassView
                     preset="compactControl"
+                    intensity={glassCfg.intensity}
+                    legibilityFloor={glassCfg.legibility}
+                    edgeReflectionStrength={glassCfg.edgeReflection}
                     tintColor={dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.3)"}
                     style={{
                         width: size,

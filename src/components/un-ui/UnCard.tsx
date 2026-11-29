@@ -28,13 +28,15 @@ export function UnCard(props: UnCardProps) {
     const {theme} = useTheme();
     const {store} = useUserConfig();
     const bgOpacity = store(s => s.theme.bgOpacity);
+    /** 液态玻璃外观参数（用户可调） */
+    const glass = store(s => s.glass);
     const {color, disableOpacityBg, title, titleColor, titleStyle, style: styleProp, children, noGlass, ...rest} = props;
 
     const mainColor = ["primary", "success", "secondary", "warning", "error", undefined].includes(color)
         ? theme.colors[color ?? "primary"]
         : color;
 
-    const useRealGlass = !noGlass && getGlassCapability().useRealGlass;
+    const useRealGlass = !noGlass && glass.enabled && getGlassCapability().useRealGlass;
 
     const style = StyleSheet.create({
         /** 静态兜底：真玻璃不可用或被关掉时用 */
@@ -88,7 +90,13 @@ export function UnCard(props: UnCardProps) {
 
     if (useRealGlass) {
         return (
-            <LiquidGlassView preset="cardOverMedia" {...rest} style={[styleProp, style.glassCard]}>
+            <LiquidGlassView
+                preset="cardOverMedia"
+                intensity={glass.intensity}
+                legibilityFloor={glass.legibility}
+                edgeReflectionStrength={glass.edgeReflection}
+                {...rest}
+                style={[styleProp, style.glassCard]}>
                 <View style={style.inner}>{content}</View>
             </LiquidGlassView>
         );

@@ -16,7 +16,43 @@ export interface IUserConfig {
     activity: IUserActivity;
     /** 开发者模式 */
     devMode: boolean;
+    /** 液态玻璃外观配置 */
+    glass: IUserGlassConfig;
 }
+
+/**
+ * 液态玻璃外观配置
+ *
+ * 这些值直接对应库 react-native-liquid-glassmorphism 的属性，
+ * 由用户在「液态玻璃」设置页自行调节，改完立即生效并持久化。
+ */
+export interface IUserGlassConfig {
+    /** 是否启用真玻璃（关掉则退回半透明静态样式） */
+    enabled: boolean;
+    /** 模糊/材质强度，对应库的 intensity（0~100） */
+    intensity: number;
+    /** 边缘反射强度，对应 edgeReflectionStrength（0~1），就是玻璃的「重影」 */
+    edgeReflection: number;
+    /** 透射亮度，对应 brightness（0.5~1.5），越大越白越亮 */
+    brightness: number;
+    /** 玻璃里内容的可读性垫纱，对应 legibilityFloor（0~1），越大字越清楚但越不透 */
+    legibility: number;
+    /**
+     * 底栏样式
+     * - "library"：完全照库官方示例（一条玻璃 + 选中变色，没有指示器、没有滑动）
+     * - "custom"：本项目的自研版（淡色圆/玻璃泡两态指示器 + 滑动切换）
+     */
+    tabBarStyle: "library" | "custom";
+}
+
+export const defaultGlassConfig: IUserGlassConfig = {
+    enabled: true,
+    intensity: 65,
+    edgeReflection: 1,
+    brightness: 1.25,
+    legibility: 0.2,
+    tabBarStyle: "custom",
+};
 
 /** 用户教务配置 */
 export interface IUserJwConfig {
@@ -55,6 +91,7 @@ export interface IUserTheme {
 
 export const defaultUserConfig: IUserConfig = {
     theme: DefaultUserTheme,
+    glass: defaultGlassConfig,
     jw: {
         year: ("" +
             (moment().isBefore(moment("8", "M"), "M") ? moment().year() - 1 : moment().year())) as SchoolYearValue,

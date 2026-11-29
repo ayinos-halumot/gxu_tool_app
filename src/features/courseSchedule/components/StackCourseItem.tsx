@@ -34,6 +34,10 @@ export const StackCourseItem = memo(
         const {store} = useCourseData();
         const {store: conflictStore} = useConflictCourseStore();
         const timeSpanHeight = store(s => s.theme.timeSpanHeight);
+    const courseItemRadius = store(s => s.theme.courseItemRadius) ?? 2;
+    /** 液态玻璃外观参数（用户可调） */
+    const glassCfg = useUserConfig().store(s => s.glass);
+    const glass = glassCfg;
         const courseItemMargin = store(s => s.theme.courseItemMargin);
         const {theme} = useTheme();
         const {getColor} = useBlocksColor();
@@ -57,7 +61,7 @@ export const StackCourseItem = memo(
     // 玻璃模式染色：淡一些，保留课程色标识又能透出壁纸
     const glassTint = Color(baseColor).setAlpha(theme.mode === "light" ? 0.42 : 0.34).rgbaString;
     const textColor = Color.mix(baseColor, theme.colors.black, 0.82).rgbaString;
-    const useRealGlass = glass && getGlassCapability().useRealGlass;
+    const useRealGlass = glass && glassCfg.enabled && getGlassCapability().useRealGlass;
 
         const styles = useMemo(
             () =>
@@ -66,7 +70,7 @@ export const StackCourseItem = memo(
                         position: "absolute",
                         width: "96%",
                         marginHorizontal: "2%",
-                        borderRadius: 8,
+                        borderRadius: courseItemRadius,
                     overflow: "hidden",
                     borderWidth: 1,
                     borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
@@ -81,7 +85,7 @@ export const StackCourseItem = memo(
                     },
                     /** 静态兜底背景 */
                 staticBg: {
-                    borderRadius: 8,
+                    borderRadius: courseItemRadius,
                     borderWidth: 1,
                     borderColor: theme.mode === "light" ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.14)",
                     shadowColor: "#000",
@@ -159,8 +163,11 @@ export const StackCourseItem = memo(
                 {useRealGlass ? (
                     <LiquidGlassView
                         preset="cardOverMedia"
+                        intensity={glass.intensity}
+                        legibilityFloor={glass.legibility}
+                        edgeReflectionStrength={glass.edgeReflection}
                         tintColor={glassTint}
-                        style={[StyleSheet.absoluteFill, {borderRadius: 8}]}>
+                        style={[StyleSheet.absoluteFill, {borderRadius: courseItemRadius}]}>
                         {content}
                     </LiquidGlassView>
                 ) : (

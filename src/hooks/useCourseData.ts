@@ -21,6 +21,8 @@ export interface CourseDataStoreState {
         weekdayHeight: number;
         courseItemMargin: number;
         courseItemBorderWidth: number;
+        /** 课程块圆角 */
+        courseItemRadius: number;
         courseColor: Record<string, string>;
         palette?: PaletteName;
         customColors?: Record<string, string>;
@@ -81,7 +83,8 @@ const courseDataDefault: CourseDataStoreState = {
     ],
 
     theme: {
-        timeSpanHeight: 80,
+        timeSpanHeight: 40,
+        courseItemRadius: 2,
         weekdayHeight: 60,
         courseItemMargin: 2,
         courseItemBorderWidth: 0,

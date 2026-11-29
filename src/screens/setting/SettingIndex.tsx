@@ -5,7 +5,7 @@ import {ColorPicker} from "@/components/un-ui/ColorPicker.tsx";
 import {launchImageLibrary} from "react-native-image-picker";
 import {UnSlider} from "@/components/un-ui/UnSlider.tsx";
 import {UnListSection, UnSectionList} from "@/components/un-ui/UnSectionList.tsx";
-import {ToastAndroid} from "react-native";
+import {Text, ToastAndroid} from "react-native";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {useCourseData} from "@/hooks/useCourseData.ts";
 import {Color} from "@/shared/color.ts";
@@ -134,6 +134,122 @@ export function SettingIndex() {
                             onValueChange={v => {
                                 const s = ucStore.getState();
                                 ucStore.getState().update("theme", {...s.theme, bgOpacity: v});
+                            }}
+                        />
+                    ),
+                },
+            ],
+        },
+        {
+            title: "液态玻璃",
+            data: [
+                {
+                    label: "底栏样式",
+                    type: "blockAny",
+                    value: (
+                        <Flex gap={8} inline style={{flexWrap: "wrap"}}>
+                            <Button
+                                size="sm"
+                                type={ucStore(s => s.glass.tabBarStyle) === "custom" ? "solid" : "outline"}
+                                onPress={() => {
+                                    const s = ucStore.getState();
+                                    ucStore.getState().update("glass", {...s.glass, tabBarStyle: "custom"});
+                                }}>
+                                自研（两态指示器）
+                            </Button>
+                            <Button
+                                size="sm"
+                                type={ucStore(s => s.glass.tabBarStyle) === "library" ? "solid" : "outline"}
+                                onPress={() => {
+                                    const s = ucStore.getState();
+                                    ucStore.getState().update("glass", {...s.glass, tabBarStyle: "library"});
+                                }}>
+                                库官方（仅变色）
+                            </Button>
+                            <Text style={{fontSize: 12, color: "gray", width: "100%"}}>
+                                「库官方」完全照库示例：一条玻璃 + 选中变色，没有指示器和滑动
+                            </Text>
+                        </Flex>
+                    ),
+                },
+                {
+                    label: "启用真玻璃",
+                    type: "blockAny",
+                    value: (
+                        <>
+                            <Switch
+                                value={ucStore(s => s.glass.enabled)}
+                                onValueChange={v => {
+                                    const s = ucStore.getState();
+                                    ucStore.getState().update("glass", {...s.glass, enabled: v});
+                                }}
+                            />
+                            <Text style={{fontSize: 12, color: "gray"}}>
+                                关掉后所有玻璃退回半透明静态样式（省电、低端机可用）
+                            </Text>
+                        </>
+                    ),
+                },
+                {
+                    label: "模糊强度",
+                    type: "blockAny",
+                    value: (
+                        <UnSlider
+                            step={1}
+                            minimumValue={0}
+                            maximumValue={100}
+                            value={ucStore(s => s.glass.intensity)}
+                            onValueChange={v => {
+                                const s = ucStore.getState();
+                                ucStore.getState().update("glass", {...s.glass, intensity: v});
+                            }}
+                        />
+                    ),
+                },
+                {
+                    label: "边缘反射（重影）",
+                    type: "blockAny",
+                    value: (
+                        <UnSlider
+                            step={0.05}
+                            minimumValue={0}
+                            maximumValue={1}
+                            value={ucStore(s => s.glass.edgeReflection)}
+                            onValueChange={v => {
+                                const s = ucStore.getState();
+                                ucStore.getState().update("glass", {...s.glass, edgeReflection: v});
+                            }}
+                        />
+                    ),
+                },
+                {
+                    label: "亮度",
+                    type: "blockAny",
+                    value: (
+                        <UnSlider
+                            step={0.05}
+                            minimumValue={0.5}
+                            maximumValue={1.6}
+                            value={ucStore(s => s.glass.brightness)}
+                            onValueChange={v => {
+                                const s = ucStore.getState();
+                                ucStore.getState().update("glass", {...s.glass, brightness: v});
+                            }}
+                        />
+                    ),
+                },
+                {
+                    label: "可读性（越大字越清楚、越不透）",
+                    type: "blockAny",
+                    value: (
+                        <UnSlider
+                            step={0.05}
+                            minimumValue={0}
+                            maximumValue={0.8}
+                            value={ucStore(s => s.glass.legibility)}
+                            onValueChange={v => {
+                                const s = ucStore.getState();
+                                ucStore.getState().update("glass", {...s.glass, legibility: v});
                             }}
                         />
                     ),

@@ -26,6 +26,7 @@ export function SettingSheet(props: Props) {
     const term = ucStore(s => s.jw.term);
     const {store} = useCourseData();
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
+    const courseItemRadius = store(s => s.theme.courseItemRadius) ?? 2;
     const courseInfoVisible = store(s => s.courseInfoVisible);
 
     const infoVisibleOptions: Record<string, string> = {
@@ -106,6 +107,24 @@ export function SettingSheet(props: Props) {
                     value={timeSpanHeight}
                     onValueChange={v => {
                         store.getState().update("theme", {...store.getState().theme, timeSpanHeight: v});
+                    }}
+                />
+            </View>
+
+            {/* ── 课程块圆角 ── */}
+            <Flex justify="space-between" style={{marginBottom: 4}}>
+                <Text style={{fontSize: 13, color: theme.colors.grey3}}>课程块圆角</Text>
+                <Text style={{fontSize: 13, color: theme.colors.grey1}}>{courseItemRadius}</Text>
+            </Flex>
+            <View style={{marginBottom: 16}}>
+                <UnSlider
+                    step={1}
+                    minimumValue={0}
+                    maximumValue={16}
+                    allowTouchTrack
+                    value={courseItemRadius}
+                    onValueChange={v => {
+                        store.getState().update("theme", {...store.getState().theme, courseItemRadius: v});
                     }}
                 />
             </View>
