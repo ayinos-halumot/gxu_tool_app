@@ -25,7 +25,7 @@ export interface UnPressableProps extends PressableProps {
  *
  * 作用：包住 RN 的 Pressable，统一水波纹，并可选MD3 的按下弹性形变。
  *
- * @param spring 传 true 时按下缩放，动画走原生驱动（useNativeDriver），
+ * @param spring 默认 true：按下轻微缩放、松手回弹（原生驱动，不占 JS 线程）；
  *               不占 JS 线程；只在需要"手感"的按钮上开，列表行不要开。
  *
  * 修改注意：开启 spring 后会换成 Animated.Pressable，
@@ -55,7 +55,7 @@ export function UnPressable(props: UnPressableProps): any {
         [scale],
     );
 
-    const {spring, springScale = 0.94, clipRipple = true, ...rest} = props;
+    const {spring = true, springScale = 0.96, clipRipple = true, ...rest} = props;
     /*
      * borderless 必须 false：否则 Android 会画一块超出元素边界的方矩形，
      * 看起来就是「方块 + 涟漪」两套反馈。

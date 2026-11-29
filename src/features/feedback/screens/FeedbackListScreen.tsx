@@ -116,7 +116,7 @@ export function FeedbackListScreen() {
             onEndReachedThreshold={0.3}
             ListFooterComponent={loadingMore ? <ActivityIndicator style={{marginVertical: 12}} /> : null}
             ListEmptyComponent={
-                <Text style={{textAlign: "center", color: "#999", marginTop: 40}}>
+                <Text style={{textAlign: "center", color: theme.colors.grey1, marginTop: 40}}>
                     {needLogin ? "请先前往设置登录教务账号" : mine ? "暂无提交的反馈" : "暂无反馈"}
                 </Text>
             }
@@ -133,7 +133,7 @@ export function FeedbackListScreen() {
                             paddingHorizontal: 8,
                             paddingVertical: 2,
                             borderRadius: 4,
-                            backgroundColor: item.adminNote ? "#52c41a" : "#ff7875",
+                            backgroundColor: item.adminNote ? theme.colors.success : "#ff7875",
                         }}>
                         {item.adminNote ? "已回复" : "待回复"}
                     </Text>
@@ -142,7 +142,7 @@ export function FeedbackListScreen() {
                         {item.content}
                     </Text>
                     {/* 时间 */}
-                    <Text style={{fontSize: 14, color: "#999", marginTop: 8}}>
+                    <Text style={{fontSize: 14, color: theme.colors.grey1, marginTop: 8}}>
                         {dayjs(item.createdAt).format("YYYY-MM-DD HH:mm")}
                     </Text>
                 </Pressable>

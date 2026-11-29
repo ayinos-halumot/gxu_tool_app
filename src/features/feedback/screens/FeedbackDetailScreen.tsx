@@ -39,18 +39,18 @@ export function FeedbackDetailScreen() {
                         paddingHorizontal: 8,
                         paddingVertical: 2,
                         borderRadius: 4,
-                        backgroundColor: replied ? "#52c41a" : "#ff7875",
+                        backgroundColor: replied ? theme.colors.success : "#ff7875",
                     }}>
                     {replied ? "已回复" : "待回复"}
                 </Text>
-                <Text style={{marginLeft: 8, color: "#666", fontSize: 13}}>
+                <Text style={{marginLeft: 8, color: theme.colors.grey1, fontSize: 13}}>
                     {(TYPE_LABELS[item.type] ?? item.type) + " · " + (FEATURE_LABELS[item.feature] ?? item.feature)}
                 </Text>
             </View>
 
             {/* 用户反馈内容 */}
             <View style={{backgroundColor: theme.colors.background, borderRadius: 12, padding: 16}}>
-                <Text style={{fontSize: 13, color: "#999", marginBottom: 6}}>
+                <Text style={{fontSize: 13, color: theme.colors.grey1, marginBottom: 6}}>
                     {item.userId ? `反馈内容 · 学号 ${item.userId}` : "反馈内容"}
                 </Text>
                 <Text style={{fontSize: 15, color: theme.colors.grey2, lineHeight: 22}}>{item.content}</Text>
@@ -63,13 +63,13 @@ export function FeedbackDetailScreen() {
             <View style={{backgroundColor: theme.colors.background, borderRadius: 12, padding: 16, marginTop: 12}}>
                 {item.adminNote ? (
                     <>
-                        <Text style={{fontSize: 13, color: "#52c41a", marginBottom: 6}}>
+                        <Text style={{fontSize: 13, color: theme.colors.success, marginBottom: 6}}>
                             开发者回复 · {dayjs(item.updatedAt).format("YYYY-MM-DD HH:mm")}
                         </Text>
                         <Text style={{fontSize: 15, color: theme.colors.grey2, lineHeight: 22}}>{item.adminNote}</Text>
                     </>
                 ) : (
-                    <Text style={{fontSize: 14, color: "#999"}}>开发者尚未回复，请耐心等待</Text>
+                    <Text style={{fontSize: 14, color: theme.colors.grey1}}>开发者尚未回复，请耐心等待</Text>
                 )}
             </View>
         </ScrollView>
