@@ -33,6 +33,8 @@ function ClassCard({
     term: SchoolTermValue;
     onCount: () => void;
 }) {
+    const {theme: t_ClassCard} = useTheme();
+    const styles = useMemo(() => makeStyles(t_ClassCard), [t_ClassCard]);
     const [course, setCourse] = useState<ScheduleTableItem | null>(null);
 
     useEffect(() => {
@@ -99,6 +101,8 @@ function MajorSection({
     term: SchoolTermValue;
     onSchoolCount: () => void;
 }) {
+    const {theme: t_MajorSection} = useTheme();
+    const styles = useMemo(() => makeStyles(t_MajorSection), [t_MajorSection]);
     const [count, setCount] = useState<number>(0);
     const onCount = () => {
         setCount(prev => prev + 1);
@@ -122,6 +126,7 @@ function MajorSection({
 
 function SchoolHeader({school}: {school: SchoolType}) {
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     return (
         <View
             style={[
@@ -144,6 +149,8 @@ function SchoolContent({
     term: SchoolTermValue;
     time: TimeProps;
 }) {
+    const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const [list, setList] = useState<ClassDetail[]>([]);
     const [loading, setLoading] = useState(false);
     const [totalCount, setTotalCount] = useState<number>(0);
@@ -176,7 +183,7 @@ function SchoolContent({
         <View style={styles.schoolBlock}>
             <View style={styles.contentHeaderRow}>
                 {list.length > 0 && (
-                    <Text style={{fontSize: 13, color: "#666", marginRight: 6}}>
+                    <Text style={{fontSize: 13, color: theme.colors.grey1, marginRight: 6}}>
                         {totalCount}/{list.length}
                     </Text>
                 )}
@@ -204,6 +211,7 @@ type Section = {school: SchoolType; data: [SchoolType]};
 
 export const FullCourseScreen = () => {
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const {store} = useUserConfig();
     const [year] = useState(+store(s => s.jw.year));
     const [term] = useState<SchoolTermValue>(store(s => s.jw.term));
@@ -266,32 +274,33 @@ export const FullCourseScreen = () => {
     );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (theme: any) =>
+    StyleSheet.create({
     sectionHeader: {
         backgroundColor: theme.colors.grey5,
         paddingHorizontal: 12,
         paddingVertical: 10,
         borderBottomWidth: StyleSheet.hairlineWidth,
-        borderBottomColor: "#ddd",
+        borderBottomColor: theme.colors.grey3,
     },
     schoolBlock: {paddingHorizontal: 12, paddingTop: 6},
     contentHeaderRow: {flexDirection: "row", justifyContent: "flex-end", alignItems: "center", marginBottom: 8},
     schoolName: {fontSize: 18, fontWeight: "700"},
     majorBlock: {marginBottom: 10},
-    majorName: {fontSize: 16, color: "#444", fontWeight: "600", marginBottom: 8, paddingLeft: 2},
+    majorName: {fontSize: 16, color: theme.colors.grey0, fontWeight: "600", marginBottom: 8, paddingLeft: 2},
     classGrid: {flexDirection: "row", flexWrap: "wrap", gap: 8},
     card: {
         width: "31%",
-        backgroundColor: "#e8eaf0",
+        backgroundColor: theme.colors.grey5,
         borderRadius: 8,
         padding: 10,
         minHeight: 80,
         justifyContent: "space-between",
     },
-    cardTitle: {fontSize: 16, fontWeight: "700", color: "#111", lineHeight: 20},
-    cardSub: {fontSize: 14, color: "#666", lineHeight: 18, marginTop: 2},
-    cardClassName: {fontSize: 13, color: "#999", marginTop: 8},
-    empty: {fontSize: 14, color: "#888", paddingVertical: 4},
+    cardTitle: {fontSize: 16, fontWeight: "700", color: theme.colors.grey0, lineHeight: 20},
+    cardSub: {fontSize: 14, color: theme.colors.grey1, lineHeight: 18, marginTop: 2},
+    cardClassName: {fontSize: 13, color: theme.colors.grey1, marginTop: 8},
+    empty: {fontSize: 14, color: theme.colors.grey1, paddingVertical: 4},
     timeHeader: {
         flexDirection: "row",
         justifyContent: "center",
@@ -299,8 +308,8 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         gap: 8,
     },
-    timeWeek: {fontSize: 16, color: "#555"},
-    timeWeekday: {fontSize: 16, color: "#555"},
-    timeDot: {fontSize: 16, color: "#bbb"},
-    timeNum: {fontSize: 22, fontWeight: "700", color: "#111"},
+    timeWeek: {fontSize: 16, color: theme.colors.grey1},
+    timeWeekday: {fontSize: 16, color: theme.colors.grey1},
+    timeDot: {fontSize: 16, color: theme.colors.grey3},
+    timeNum: {fontSize: 22, fontWeight: "700", color: theme.colors.grey0},
 });

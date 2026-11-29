@@ -53,6 +53,7 @@ export function JWAccountScreen() {
     const {username, setUsername, password, setPassword, hydrating, saveAccount} = useJwAccount();
     const {authState, loading, result, clearResult, login} = useJwAuth();
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
 
     const [showPwd, setShowPwd] = useState<boolean>(false);
 
@@ -102,7 +103,7 @@ export function JWAccountScreen() {
                             <View style={[styles.statusDot, {backgroundColor: meta.color}]} />
                         </View>
                         <Flex direction={"column"} flex={1} align={"flex-start"}>
-                            <Text style={{color: "#9CA3AF", fontSize: 12}}>当前状态</Text>
+                            <Text style={{color: theme.colors.grey1, fontSize: 12}}>当前状态</Text>
                             <Text style={[styles.statusValue, {color: meta.color}]}>{meta.label}</Text>
                         </Flex>
 
@@ -182,10 +183,11 @@ export function JWAccountScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (theme: any) =>
+    StyleSheet.create({
     page: {
         flex: 1,
-        backgroundColor: "#0B1220",
+        backgroundColor: theme.colors.grey5,
     },
     container: {
         flex: 1,
@@ -197,11 +199,11 @@ const styles = StyleSheet.create({
     },
     title: {
         textAlign: "left",
-        color: "#E5E7EB",
+        color: theme.colors.grey0,
     },
     subtitle: {
         marginTop: 8,
-        color: "#9CA3AF",
+        color: theme.colors.grey1,
         fontSize: 13,
         lineHeight: 18,
     },
@@ -212,14 +214,14 @@ const styles = StyleSheet.create({
         gap: 10,
         paddingBottom: 10,
         borderBottomWidth: 1,
-        borderBottomColor: "rgba(255,255,255,0.06)",
+        borderBottomColor: theme.colors.grey4,
         marginBottom: 10,
     },
     statusDotWrap: {
         width: 24,
         height: 24,
         borderRadius: 12,
-        backgroundColor: "rgba(255,255,255,0.06)",
+        backgroundColor: theme.colors.grey4,
         alignItems: "center",
         justifyContent: "center",
     },
@@ -273,10 +275,10 @@ const styles = StyleSheet.create({
     },
     leftIcon: {
         paddingHorizontal: 6,
-        color: "#9CA3AF",
+        color: theme.colors.grey1,
     },
     rightIcon: {
         paddingHorizontal: 6,
-        color: "#9CA3AF",
+        color: theme.colors.grey1,
     },
 });

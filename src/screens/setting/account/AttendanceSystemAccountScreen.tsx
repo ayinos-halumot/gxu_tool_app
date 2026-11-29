@@ -52,6 +52,7 @@ const ATT_FEATURES: FeatureItem[] = [
 export function AttendanceSystemAccountScreen() {
     const {openInWeb} = useWebView();
     const {theme} = useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
 
     const {username, password, setPassword, hydrating, saveAccount} = useAttendanceAccount();
     const {authState, loading, login, refreshCaptcha, captchaUri, captchaLoading, captchaCode, setCaptchaCode} =
@@ -260,7 +261,8 @@ export function AttendanceSystemAccountScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (theme: any) =>
+    StyleSheet.create({
     container: {
         padding: "5%",
     },
@@ -274,14 +276,14 @@ const styles = StyleSheet.create({
         gap: 10,
         paddingBottom: 10,
         borderBottomWidth: 1,
-        borderBottomColor: "rgba(255,255,255,0.06)",
+        borderBottomColor: theme.colors.grey4,
         marginBottom: 10,
     },
     statusDotWrap: {
         width: 24,
         height: 24,
         borderRadius: 12,
-        backgroundColor: "rgba(255,255,255,0.06)",
+        backgroundColor: theme.colors.grey4,
         alignItems: "center",
         justifyContent: "center",
     },
@@ -294,7 +296,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     statusLabel: {
-        color: "#9CA3AF",
+        color: theme.colors.grey1,
         fontSize: 12,
     },
     statusValue: {
@@ -345,11 +347,11 @@ const styles = StyleSheet.create({
     },
     leftIcon: {
         paddingHorizontal: 6,
-        color: "#9CA3AF",
+        color: theme.colors.grey1,
     },
     rightIcon: {
         paddingHorizontal: 6,
-        color: "#9CA3AF",
+        color: theme.colors.grey1,
     },
     captchaImage: {
         width: 95,
