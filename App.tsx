@@ -4,6 +4,9 @@ import {theme} from "@/shared/theme.ts";
 import {Root} from "./src/screens/Root.tsx";
 import {useColorScheme} from "react-native";
 import {SafeAreaProvider} from "react-native-safe-area-context";
+import {PaperProvider} from "react-native-paper";
+import {buildPaperTheme} from "@/shared/paperTheme.ts";
+import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {openAppEvent} from "@/features/feedback/api/event.ts";
 import {migrateTemplates} from "@/features/evaluation/store/defaultTemplate.ts";
 import {initDB} from "@/core/db.ts";
@@ -21,9 +24,20 @@ function App(): React.JSX.Element {
     const currentTheme = useMemo(
         () => ({
             ...theme,
-            mode: colorScheme ?? "light",
+            mode: (colorScheme ?? "light") as "light" | "dark",
         }),
         [colorScheme],
+    );
+
+    /*
+     * Paper 的 MD3 主题：种子色取用户自选的主题色（默认 #48A6EF），
+     * 由 buildPaperTheme 推导整套 tonal 色板，深浅色跟随系统。
+     */
+    const {store: ucStore} = useUserConfig();
+    const primaryColor = ucStore(s => s.theme.primaryColor);
+    const paperTheme = useMemo(
+        () => buildPaperTheme(primaryColor || "#48A6EF", (colorScheme ?? "light") === "dark"),
+        [primaryColor, colorScheme],
     );
 
     // 应用初始化
@@ -48,9 +62,11 @@ function App(): React.JSX.Element {
 
     return (
         <ThemeProvider theme={currentTheme}>
-            <SafeAreaProvider>
-                <Root />
-            </SafeAreaProvider>
+            <PaperProvider theme={paperTheme}>
+                <SafeAreaProvider>
+                    <Root />
+                </SafeAreaProvider>
+            </PaperProvider>
         </ThemeProvider>
     );
 }
