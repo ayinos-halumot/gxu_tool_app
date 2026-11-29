@@ -41,7 +41,7 @@ export function EvaluationOverview() {
     const softPrimaryBorder = Color(theme.colors.primary).setAlpha(theme.mode === "dark" ? 0.45 : 0.28).rgbaString;
     const softPrimaryText = Color.mix(
         Color(theme.colors.primary),
-        Color(theme.colors.black),
+        Color(theme.colors.grey0),
         theme.mode === "dark" ? 0.15 : 0.05,
     ).hexString();
 

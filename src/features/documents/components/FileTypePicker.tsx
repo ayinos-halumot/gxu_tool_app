@@ -75,7 +75,7 @@ export function FileTypePicker(props: Props) {
                 activeOpacity={0.6}
                 disabled={!props.enabled}
                 onPress={() => setOpen(!open)}>
-                <UnText size={14} color={props.enabled ? theme.colors.black : theme.colors.grey2}>
+                <UnText size={14} color={props.enabled ? theme.colors.grey0 : theme.colors.grey2}>
                     {selectedLabel}
                 </UnText>
                 <UnText size={10} style={style.arrow} color={theme.colors.grey2}>
@@ -96,7 +96,7 @@ export function FileTypePicker(props: Props) {
                             onPress={() => handleSelect(value)}>
                             <UnText
                                 size={14}
-                                color={value === props.selectedValue ? theme.colors.white : theme.colors.black}>
+                                color={value === props.selectedValue ? theme.colors.white : theme.colors.grey0}>
                                 {label}
                             </UnText>
                         </TouchableOpacity>

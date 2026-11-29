@@ -39,7 +39,7 @@ export function CourseExamCard({examInfo, onPress}: {examInfo: ExamWithMeta; onP
             }}>
             {/* 顶栏：考试类型 + 状态倒计时标签 */}
             <Flex justify="space-between" align="center">
-                <UnText weight="bold" size={15} color={isPast ? theme.colors.grey1 : theme.colors.black}>
+                <UnText weight="bold" size={15} color={isPast ? theme.colors.grey1 : theme.colors.grey0}>
                     {exam.type}
                 </UnText>
                 <Flex

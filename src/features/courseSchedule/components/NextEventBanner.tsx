@@ -21,7 +21,7 @@ export function NextEventBanner({items, startDay, ready}: {
     const {theme} = useTheme();
     const baseColor = theme.colors.primary;
     const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.3 : 0.1).rgbaString;
-    const textColor = Color.mix(baseColor, theme.colors.black, 0.5).rgbaString;
+    const textColor = Color.mix(baseColor, theme.colors.grey0, 0.5).rgbaString;
 
     const daysFromNow = (item: {week: number; day: number}) => {
         if (!startDay) return "未知时间";

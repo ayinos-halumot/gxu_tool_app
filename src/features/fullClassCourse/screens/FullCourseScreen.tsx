@@ -128,7 +128,7 @@ function SchoolHeader({school}: {school: SchoolType}) {
                 styles.sectionHeader,
                 {backgroundColor: theme.colors.background, borderBottomColor: theme.colors.greyOutline},
             ]}>
-            <Text style={[styles.schoolName, {color: theme.colors.black}]}>{school[1]}</Text>
+            <Text style={[styles.schoolName, {color: theme.colors.grey0}]}>{school[1]}</Text>
         </View>
     );
 }
@@ -243,15 +243,15 @@ export const FullCourseScreen = () => {
         <View style={{flex: 1, backgroundColor: theme.colors.background}}>
             <View style={styles.timeHeader}>
                 <Text style={styles.timeWeek}>
-                    第 <Text style={[styles.timeNum, {color: theme.colors.black}]}>{week}</Text> 周
+                    第 <Text style={[styles.timeNum, {color: theme.colors.grey0}]}>{week}</Text> 周
                 </Text>
                 <Text style={styles.timeDot}>·</Text>
                 <Text style={styles.timeWeekday}>
-                    星期<Text style={[styles.timeNum, {color: theme.colors.black}]}>{DAY_CN[day]}</Text>
+                    星期<Text style={[styles.timeNum, {color: theme.colors.grey0}]}>{DAY_CN[day]}</Text>
                 </Text>
                 <Text style={styles.timeDot}>·</Text>
                 <Text style={styles.timeWeekday}>
-                    第<Text style={[styles.timeNum, {color: theme.colors.black}]}>{classIndex}</Text>节课
+                    第<Text style={[styles.timeNum, {color: theme.colors.grey0}]}>{classIndex}</Text>节课
                 </Text>
             </View>
             <SectionList

@@ -51,7 +51,7 @@ export const PersonalInfo = () => {
             fontSize: 14,
         },
         value: {
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             fontSize: 16,
             fontWeight: "500",
         },

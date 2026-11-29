@@ -83,7 +83,7 @@ export function ScheduleDataDebugPanel() {
                                 frame.ready &&
                                 (frame.inputYear !== frame.startYear || frame.inputTerm !== frame.startTerm)
                                     ? theme.colors.error
-                                    : theme.colors.black,
+                                    : theme.colors.grey0,
                         }}>
                         {`#${frame.renderCount} input: ${frame.inputYear}-${frame.inputTerm ?? "?"} | hook返回: ${frame.startYear}-${frame.startTerm} | ready: ${frame.ready} | termReady: ${frame.termReady} | startDay: ${frame.startDay}`}
                     </Text>

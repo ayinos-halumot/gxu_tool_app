@@ -129,7 +129,7 @@ function ExamPropItem(props: {
                     <Icon
                         type="ionicons"
                         name="navigate"
-                        color={Color.mix(theme.colors.primary, theme.colors.black).rgbaString}
+                        color={Color.mix(theme.colors.primary, theme.colors.grey0).rgbaString}
                         size={16}
                     />
                 </Flex>

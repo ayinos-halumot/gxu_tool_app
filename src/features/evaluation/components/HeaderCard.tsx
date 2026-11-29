@@ -104,7 +104,7 @@ export const HeaderCard = ({evaList, onTemplate, onSubmit, onClear}) => {
             ) : (
                 <Flex direction="row" justify="flex-start" inline>
                     <View style={styles.statItem}>
-                        <Text style={[styles.statNumber, {color: theme.colors.black}]}>{evaList.length}</Text>
+                        <Text style={[styles.statNumber, {color: theme.colors.grey0}]}>{evaList.length}</Text>
                         <Text style={styles.statLabel}>总计</Text>
                     </View>
                     <View style={styles.statItem}>

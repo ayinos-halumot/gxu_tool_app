@@ -32,7 +32,7 @@ const EvaluationRowComponent = ({item, onPress, colorMap}: EvaluationRowProps) =
     return (
         <TouchableOpacity onPress={() => onPress(item)}>
             <Row
-                cellTextStyle={cell => ({color: colorMap[cell] ?? theme.colors.black})}
+                cellTextStyle={cell => ({color: colorMap[cell] ?? theme.colors.grey0})}
                 data={[`${item.courseName}(${item.courseTypeName})`, item.teacherName, item.submitStatus]}
                 style={styles.row}
                 flexArr={colWidths}

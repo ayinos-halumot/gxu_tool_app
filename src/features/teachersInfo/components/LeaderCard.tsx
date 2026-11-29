@@ -36,7 +36,7 @@ function LeaderCardComponent({leader, isExpanded, onToggle}: LeaderCardProps) {
                 },
                 name: {
                     textAlign: "center",
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                     fontSize: 18,
                     fontWeight: "600",
                     letterSpacing: 0.5,
@@ -97,7 +97,7 @@ export function LeaderDetails({leader}: {leader: SchoolLeader}) {
                         .rgbaString,
                 },
                 position: {
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                     fontSize: 13,
                     fontWeight: "600",
                     lineHeight: 20,
@@ -105,7 +105,7 @@ export function LeaderDetails({leader}: {leader: SchoolLeader}) {
                 },
                 duty: {
                     marginTop: 8,
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                     fontSize: 14,
                     lineHeight: 22,
                     textAlign: "center",

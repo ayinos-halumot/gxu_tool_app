@@ -80,7 +80,7 @@ export function EvaluationComment() {
             fontSize: 14,
             lineHeight: 22,
             minHeight: 230,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         counter: {
             textAlign: "right",

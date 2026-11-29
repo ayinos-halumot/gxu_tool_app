@@ -138,7 +138,7 @@ export function FeedbackListScreen() {
                         {item.adminNote ? "已回复" : "待回复"}
                     </Text>
                     {/* 反馈内容预览（最多 2 行） */}
-                    <Text numberOfLines={2} style={{fontSize: 18, color: theme.colors.black, marginTop: 8}}>
+                    <Text numberOfLines={2} style={{fontSize: 18, color: theme.colors.grey0, marginTop: 8}}>
                         {item.content}
                     </Text>
                     {/* 时间 */}

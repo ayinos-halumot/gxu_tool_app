@@ -14,7 +14,7 @@ export function FloorlistScreen({route}:any){
                       renderItem={({item})=>(
                           <UnPressable style={styles.item}
                           onPress={function(){ return navigation.navigate("FloorMapScreen",{floor:item}); }}>
-                              <Text style={[styles.itemText,{color:theme.colors.black}]}>
+                              <Text style={[styles.itemText,{color:theme.colors.grey0}]}>
                                   {item.name}
                               </Text>
                           </UnPressable>

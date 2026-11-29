@@ -190,7 +190,7 @@ export function ChooseTerm({
         title: {
             fontSize: 16,
             fontWeight: "bold",
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         filterContainer: {
             flexDirection: "row",

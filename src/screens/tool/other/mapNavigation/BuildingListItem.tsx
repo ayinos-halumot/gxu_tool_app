@@ -36,7 +36,7 @@ export default function BuildingListItem(props: Props) {
         nameText: {
             fontSize: 18,
             fontWeight: "500",
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         iconContainer: {
             marginLeft: 16,
@@ -45,13 +45,13 @@ export default function BuildingListItem(props: Props) {
         tag: {
             borderRadius: 4,
             borderWidth: 1,
-            borderColor: Color.mix(theme.colors.primary, theme.colors.black, 0.3).rgbaString,
+            borderColor: Color.mix(theme.colors.primary, theme.colors.grey0, 0.3).rgbaString,
             paddingHorizontal: 8,
             paddingVertical: 4,
         },
         tagText: {
             fontSize: 12,
-            color: Color.mix(theme.colors.primary, theme.colors.black, 0.3).rgbaString,
+            color: Color.mix(theme.colors.primary, theme.colors.grey0, 0.3).rgbaString,
         },
     });
 
@@ -76,7 +76,7 @@ export default function BuildingListItem(props: Props) {
                     <Icon
                         type="ionicons"
                         name="navigate"
-                        color={Color.mix(theme.colors.primary, theme.colors.black).rgbaString}
+                        color={Color.mix(theme.colors.primary, theme.colors.grey0).rgbaString}
                         size={28}
                     />
                 </View>

@@ -206,7 +206,7 @@ export function TimeClassroomQueryView(props: TimeClassroomQueryViewProps) {
                         style={[
                             styles.search,
                             {
-                                color: theme.colors.black,
+                                color: theme.colors.grey0,
                                 backgroundColor: controlBackground,
                             },
                         ]}
@@ -355,7 +355,7 @@ export function TimeClassroomQueryView(props: TimeClassroomQueryViewProps) {
                 renderItem={renderResult}
                 renderSectionHeader={({section}) => (
                     <View style={[styles.buildingHeader, {backgroundColor: buildingHeaderBackground}]}>
-                        <UnText size={13} bold color={theme.colors.black}>
+                        <UnText size={13} bold color={theme.colors.grey0}>
                             {section.title}
                         </UnText>
                         <UnText size={11} color={theme.colors.grey2}>

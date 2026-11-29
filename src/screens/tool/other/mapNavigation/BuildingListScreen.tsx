@@ -38,7 +38,7 @@ export function BuildingListScreen() {
                             onPress={() => setSelectedType(type)}>
                             <Text
                                 style={[
-                                    {color: theme.colors.black},
+                                    {color: theme.colors.grey0},
                                     selectedType === type && styles.selectedFilterButtonText,
                                 ]}>
                                 {type}

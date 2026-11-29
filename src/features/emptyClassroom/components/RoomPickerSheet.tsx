@@ -172,7 +172,7 @@ export function RoomPickerSheet(props: RoomPickerSheetProps) {
             borderRadius: 8,
             paddingHorizontal: 12,
             fontSize: 14,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             backgroundColor: Color.mix(
                 theme.colors.grey5,
                 theme.colors.primary,

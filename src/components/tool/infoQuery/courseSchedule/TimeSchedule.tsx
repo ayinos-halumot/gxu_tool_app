@@ -228,7 +228,7 @@ export function TimeSchedule<T = any>(props: TimeScheduleProps<T>) {
                         height: timeSpanHeight * (!timeAxisPerPeriod ? 14 : 13) + weekdayHeight,
                     },
                     activeText: {
-                        color: Color.mix(theme.colors.black, theme.colors.primary, 0.5).rgbaString,
+                        color: Color.mix(theme.colors.grey0, theme.colors.primary, 0.5).rgbaString,
                     },
                 });
                 // 生成合并的样式

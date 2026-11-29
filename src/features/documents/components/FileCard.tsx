@@ -41,7 +41,7 @@ export function FileCard(props: Props) {
         title: {
             fontSize: 14,
             fontWeight: "600",
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             marginBottom: 2,
             flexShrink: 1,
         },

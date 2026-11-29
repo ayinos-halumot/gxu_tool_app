@@ -26,7 +26,7 @@ export const NewExamItem = memo(({item, onPress}: NewExamItemProps) => {
     const y = item.begin - 1;
     const baseColor = item.color ?? getColor({title: item.title, kind: "exam"}) ?? theme.colors.error;
     const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.22 : 0.12).rgbaString;
-    const textColor = Color.mix(baseColor, theme.colors.black, 0.55).rgbaString;
+    const textColor = Color.mix(baseColor, theme.colors.grey0, 0.55).rgbaString;
 
     const seat = item.seat || (item.subtitle?.match(/<(.+?)>/)?.[1] ?? "");
 

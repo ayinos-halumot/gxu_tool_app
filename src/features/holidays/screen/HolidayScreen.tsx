@@ -23,7 +23,7 @@ const HolidayCard = ({item}: {item: HolidayItem}) => {
                     {item.detail}
                 </Text>
             </View>
-            <Text style={[styles.holidayRange, {color: theme.colors.black}]}>{item.range}</Text>
+            <Text style={[styles.holidayRange, {color: theme.colors.grey0}]}>{item.range}</Text>
             {item.workSchedule && (
                 <>
                     <Divider style={styles.divider} />
@@ -51,7 +51,7 @@ export const HolidayScreen = () => {
             </View>
             <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
                 <View style={styles.header}>
-                    <Text style={[styles.title, {color: theme.colors.black}]}>{notice.title}</Text>
+                    <Text style={[styles.title, {color: theme.colors.grey0}]}>{notice.title}</Text>
                     {notice.docNumber && (
                         <Text style={[styles.subTitle, {color: theme.colors.grey3}]}>{notice.docNumber}</Text>
                     )}

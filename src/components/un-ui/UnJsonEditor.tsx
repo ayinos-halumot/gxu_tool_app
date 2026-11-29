@@ -1042,7 +1042,7 @@ function UnJsonEditorModal({visible, onClose, title, animationType, ...editorPro
             <SafeAreaView style={styles.safeArea}>
                 <StatusBar
                     barStyle={
-                        theme.colors.black === "#000000" || Color(theme.colors.black).luminance < 0.5
+                        theme.colors.grey0 === "#000000" || Color(theme.colors.grey0).luminance < 0.5
                             ? "light-content"
                             : "dark-content"
                     }

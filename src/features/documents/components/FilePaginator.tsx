@@ -45,7 +45,7 @@ export function FilePaginator(props: Props) {
                 style={[style.button, isFirstPage && style.buttonDisabled]}
                 onPress={props.onPrev}
                 disabled={isFirstPage}>
-                <UnText size={18} color={theme.colors.black}>
+                <UnText size={18} color={theme.colors.grey0}>
                     −
                 </UnText>
             </UnPressable>
@@ -56,7 +56,7 @@ export function FilePaginator(props: Props) {
                 style={[style.button, isLastPage && style.buttonDisabled]}
                 onPress={props.onNext}
                 disabled={isLastPage}>
-                <UnText size={18} color={theme.colors.black}>
+                <UnText size={18} color={theme.colors.grey0}>
                     +
                 </UnText>
             </UnPressable>

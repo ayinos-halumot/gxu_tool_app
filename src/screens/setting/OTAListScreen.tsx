@@ -43,7 +43,7 @@ function OtaCard({ota, isCurrent}: {ota: OtaItem; isCurrent: boolean}) {
         versionText: {
             fontWeight: "bold",
             fontSize: 14,
-            color: Color.mix(theme.colors.primary, theme.colors.black, 0.4).rgbaString,
+            color: Color.mix(theme.colors.primary, theme.colors.grey0, 0.4).rgbaString,
         },
         badge: {
             backgroundColor: theme.colors.primary,

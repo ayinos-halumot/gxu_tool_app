@@ -34,7 +34,7 @@ export function InputBar(props: Props) {
         input: {
             flex: 1,
             fontSize: 14,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             paddingVertical: 0,
         },
         iconBtn: {

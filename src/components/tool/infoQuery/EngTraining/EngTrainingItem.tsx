@@ -44,7 +44,7 @@ export function EngTrainingItem(props: Props) {
             },
             text: {
                 textAlign: "center",
-                color: Color.mix(item.backgroundColor ?? theme.colors.primary, theme.colors.black, 0.5).rgbaString,
+                color: Color.mix(item.backgroundColor ?? theme.colors.primary, theme.colors.grey0, 0.5).rgbaString,
             },
         });
     }, [

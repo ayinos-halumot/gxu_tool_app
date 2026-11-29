@@ -44,7 +44,7 @@ export function EvaluationDetail({navigation, route}) {
         header: {
             fontSize: 18,
             fontWeight: "700",
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             marginBottom: 16,
         },
         statusBadge: {
@@ -77,7 +77,7 @@ export function EvaluationDetail({navigation, route}) {
             fontSize: 14,
         },
         commentText: {
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             fontSize: 14,
             lineHeight: 20,
         },

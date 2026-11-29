@@ -160,7 +160,7 @@ const style = (theme: any) =>
         },
         statLabel: {
             fontSize: 15,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         statValue: {
             fontSize: 15,
@@ -212,7 +212,7 @@ const style = (theme: any) =>
         courseName: {
             fontSize: 15,
             fontWeight: "500",
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             marginBottom: 2,
         },
         courseMeta: {

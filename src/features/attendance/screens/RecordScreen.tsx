@@ -106,13 +106,13 @@ export function RecordScreen({selectedTerm}: Props) {
             fontSize: 20,
             fontWeight: "bold",
             marginBottom: 10,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             textAlign: "center",
         },
         modalContent: {
             fontSize: 16,
             marginBottom: 10,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         modalCloseButton: {
             fontSize: 16,
@@ -151,7 +151,7 @@ export function RecordScreen({selectedTerm}: Props) {
                 <View style={[styles.filterRow, {backgroundColor: theme.colors.white, borderRadius: 16, marginHorizontal: 12, marginTop: 8}]}>
                     <View>
                         <View style={styles.filterHeader}>
-                            <Text style={[styles.filterTitle, {color: theme.colors.black}]}>仅看异常与近一周记录</Text>
+                            <Text style={[styles.filterTitle, {color: theme.colors.grey0}]}>仅看异常与近一周记录</Text>
 
                             <Md3Chip
                                 variant="assist"

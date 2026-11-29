@@ -50,7 +50,7 @@ export function AttendanceCourseItem(props: Props) {
             },
             text: {
                 textAlign: "center",
-                color: Color.mix(color ?? theme.colors.primary, theme.colors.black, 0.5).rgbaString,
+                color: Color.mix(color ?? theme.colors.primary, theme.colors.grey0, 0.5).rgbaString,
             },
         });
     }, [courseItemMargin, timeSpanHeight, weekdayHeight, span, theme.colors.grey4, theme.mode, y]);

@@ -24,14 +24,14 @@ export function CourseItemDetailSettingScreen() {
 
     const style = StyleSheet.create({
         input: {
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             backgroundColor: Color(theme.colors.grey2).setAlpha(0.1).rgbaString,
         },
         table: {
             marginVertical: 20,
         },
         tableText: {
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         tableRow: {
             height: 50,

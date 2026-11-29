@@ -285,7 +285,7 @@ export function CanvasSchedule(props: Props) {
                 }
                 ctx.globalAlpha = 1;
                 const courseBaseColor = colorMap[item.courseName] ?? theme.colors.primary;
-                ctx.fillStyle = Color.mix(courseBaseColor, theme.colors.black, 0.5).rgbaString;
+                ctx.fillStyle = Color.mix(courseBaseColor, theme.colors.grey0, 0.5).rgbaString;
                 courseSpanList.forEach((span, spanIndex) => {
                     ctx.fillText(
                         spanIndex < minRows ? span : "",

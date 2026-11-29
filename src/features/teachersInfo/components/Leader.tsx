@@ -33,7 +33,7 @@ export function Leader({list = schoolLeaders}: LeaderProps) {
                 title: {
                     width: "100%",
                     textAlign: "center",
-                    color: theme.colors.black,
+                    color: theme.colors.grey0,
                     fontSize: 20,
                     fontWeight: "600",
                     marginTop: 10,

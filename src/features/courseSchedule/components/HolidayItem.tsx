@@ -25,7 +25,7 @@ export const HolidayItem = memo(({item, onPress}: HolidayItemProps) => {
 
     const baseColor = "#10B981";
     const backgroundColor = Color(baseColor).setAlpha(0.12).rgbaString;
-    const textColor = Color.mix(baseColor, theme.colors.black, 0.7).rgbaString;
+    const textColor = Color.mix(baseColor, theme.colors.grey0, 0.7).rgbaString;
 
     const isFullDay = span >= 8;
     const isShort = span <= 2;

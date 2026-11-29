@@ -67,7 +67,7 @@ export function PracticalCourseList(props: Props) {
                         borderColor: Color.mix(course.backgroundColor, theme.colors.grey4, 0.8).rgbaString,
                     },
                     text: {
-                        color: Color.mix(course.backgroundColor, theme.colors.black, 0.5).rgbaString,
+                        color: Color.mix(course.backgroundColor, theme.colors.grey0, 0.5).rgbaString,
                     },
                 });
                 return (

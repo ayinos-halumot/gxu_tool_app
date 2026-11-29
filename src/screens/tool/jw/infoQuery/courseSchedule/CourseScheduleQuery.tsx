@@ -61,7 +61,7 @@ export function CourseScheduleQuery() {
             marginHorizontal: -12,
         },
         tableText: {
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             margin: 5,
             textAlign: "center",
         },

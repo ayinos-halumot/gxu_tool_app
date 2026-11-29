@@ -80,13 +80,13 @@ export function MapPickerHost() {
         title: {
             fontSize: 17,
             fontWeight: "300",
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             textAlign: "center",
         },
         message: {
             marginTop: 2,
             fontSize: 13,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             opacity: 0.7,
             textAlign: "center",
         },
@@ -129,7 +129,7 @@ export function MapPickerHost() {
             flex: 1,
             fontSize: 16,
             fontWeight: "500",
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         footer: {
             paddingHorizontal: 12,
@@ -143,7 +143,7 @@ export function MapPickerHost() {
             borderColor: "transparent",
         },
         cancelTitle: {
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             fontWeight: "600",
         },
     }), [theme]);
@@ -175,7 +175,7 @@ export function MapPickerHost() {
             containerStyle={[styles.sheetPanel, {paddingBottom: insets.bottom}]}>
             <View style={styles.handleRow}>
                 <UnPressable style={styles.handleIconWrap} onPress={function() { return close(null); }}>
-                    <Icon name="chevron-down" size={18} color={theme.colors.black} />
+                    <Icon name="chevron-down" size={18} color={theme.colors.grey0} />
                 </UnPressable>
                 <View style={{flex: 1, paddingHorizontal: 12}}>
                     <Text style={styles.title}>{request.title}</Text>

@@ -204,7 +204,7 @@ export function ScheduleEdit() {
                                             {
                                                 color: Color.mix(
                                                     activity.color ?? theme.colors.primary,
-                                                    theme.colors.black,
+                                                    theme.colors.grey0,
                                                     0.5,
                                                 ).rgbaString,
                                             },

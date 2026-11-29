@@ -18,7 +18,7 @@ export function RecordCard({record, showDivider = false}: {record: Record; showD
     return (
         <View style={[styles.row, {borderBottomColor: showDivider ? theme.colors.grey4 : "transparent"}]}>
             <View style={styles.main}>
-                <Text style={[styles.course, {color: theme.colors.black}]} numberOfLines={1}>
+                <Text style={[styles.course, {color: theme.colors.grey0}]} numberOfLines={1}>
                     {record.courseName}
                 </Text>
                 <Text style={[styles.status, {color: statusColor}]}>{record.statusName}</Text>

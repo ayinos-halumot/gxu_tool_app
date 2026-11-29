@@ -66,7 +66,7 @@ export function DetailHeader({info}: {info: TeacherInfoDetail}) {
             }),
         [theme],
     );
-    const badgeColor = Color.mix(theme.colors.primary, theme.colors.black, 0.3).rgbaString;
+    const badgeColor = Color.mix(theme.colors.primary, theme.colors.grey0, 0.3).rgbaString;
 
     return (
         <View style={styles.container}>

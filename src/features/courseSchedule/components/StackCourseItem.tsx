@@ -54,7 +54,7 @@ export const StackCourseItem = memo(
             theme.mode === "light"
                 ? Color.mix(baseColor, "#ffffff", 0.82).setAlpha(courseItemOpacity).rgbaString
                 : Color.mix(baseColor, "#000000", 0.68).setAlpha(courseItemOpacity).rgbaString;
-        const textColor = Color.mix(baseColor, theme.colors.black, 0.5).rgbaString;
+        const textColor = Color.mix(baseColor, theme.colors.grey0, 0.5).rgbaString;
 
         const styles = useMemo(
             () =>

@@ -269,7 +269,7 @@ export function ToolboxIndex() {
         <ScrollView contentContainerStyle={style.settingContainer}>
             {toolList.map(section => (
                 <UnCard
-                    titleColor={theme.colors.black}
+                    titleColor={theme.colors.grey0}
                     titleStyle={{fontSize: 15, fontWeight: "700"}}
                     style={style.settingSectionContainer}
                     title={section.title}

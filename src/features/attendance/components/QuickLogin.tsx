@@ -86,7 +86,7 @@ export function QuickLogin({visible = false, onClose, onSubmit, onSucceed, onFai
 
     return (
         <Dialog isVisible={visible} onBackdropPress={onClose}>
-            <Dialog.Title title="快速登录考勤系统" titleStyle={{color: theme.colors.black}} />
+            <Dialog.Title title="快速登录考勤系统" titleStyle={{color: theme.colors.grey0}} />
             {hydrating ? (
                 <View style={styles.loadingContainer}>
                     <ActivityIndicator />

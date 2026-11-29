@@ -92,13 +92,13 @@ export function TeachBuildingListScreen() {
               }}
             >
               <View style={styles.titleRow}>
-                <Text style={[styles.itemText,{color: theme.colors.black}]}>
+                <Text style={[styles.itemText,{color: theme.colors.grey0}]}>
                   {item.name}
                 </Text>
                 <Icon
                   name={ExpandBuildingId===item.id?"chevron-down":"chevron-right"}
                   size={22}
-                  color={theme.colors.black}
+                  color={theme.colors.grey0}
                 />
               </View>
             </UnPressable>
@@ -116,13 +116,13 @@ export function TeachBuildingListScreen() {
                         }}
                       >
                         <View style={styles.titleRow}>
-                          <Text style={[styles.floorText,{color:theme.colors.black}]}>
+                          <Text style={[styles.floorText,{color:theme.colors.grey0}]}>
                             {floor.name}
                           </Text>
                           <Icon
                             name={isFloorExpanded?"chevron-down":"chevron-right"}
                             size={20}
-                            color={theme.colors.black}
+                            color={theme.colors.grey0}
                           />
                         </View>
                       </UnPressable>

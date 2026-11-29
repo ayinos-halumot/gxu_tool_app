@@ -41,7 +41,7 @@ export function GPAcalculator() {
         headerText: {
             fontWeight: "bold",
             fontSize: 16,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             flex: 1,
         },
         scoreRow: {
@@ -54,7 +54,7 @@ export function GPAcalculator() {
         courseName: {
             flex: 2,
             fontSize: 15,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         creditText: {
             flex: 1,
@@ -67,7 +67,7 @@ export function GPAcalculator() {
             textAlign: "center",
             fontSize: 15,
             fontWeight: "bold",
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         gpaContainer: {
             marginHorizontal: 10,
@@ -121,13 +121,13 @@ export function GPAcalculator() {
             fontSize: 20,
             fontWeight: "bold",
             marginBottom: 10,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
             textAlign: "center",
         },
         modalContent: {
             fontSize: 16,
             marginBottom: 10,
-            color: theme.colors.black,
+            color: theme.colors.grey0,
         },
         modalCloseButton: {
             fontSize: 16,

@@ -231,7 +231,7 @@ function CustomEventForm({event, year, term, weekCount, saving, onCancel, onSave
                 enabled={!saving}
                 selectedValue={weekday}
                 onValueChange={setWeekday}
-                style={{color: theme.colors.black}}>
+                style={{color: theme.colors.grey0}}>
                 {Array.from("一二三四五六日").map((day, index) => (
                     <Picker.Item key={day} value={index + 1} label={`星期${day}`} />
                 ))}
@@ -246,7 +246,7 @@ function CustomEventForm({event, year, term, weekCount, saving, onCancel, onSave
                     setBegin(value);
                     setEnd(previous => Math.max(previous, value));
                 }}
-                style={{color: theme.colors.black}}>
+                style={{color: theme.colors.grey0}}>
                 {Array.from({length: 13}, (_, index) => (
                     <Picker.Item key={index} value={index + 1} label={`第 ${index + 1} 节`} />
                 ))}
@@ -254,7 +254,7 @@ function CustomEventForm({event, year, term, weekCount, saving, onCancel, onSave
             <UnText size={13} color={theme.colors.grey2}>
                 结束节次
             </UnText>
-            <Picker enabled={!saving} selectedValue={end} onValueChange={setEnd} style={{color: theme.colors.black}}>
+            <Picker enabled={!saving} selectedValue={end} onValueChange={setEnd} style={{color: theme.colors.grey0}}>
                 {Array.from({length: 14 - begin}, (_, index) => (
                     <Picker.Item key={index} value={begin + index} label={`第 ${begin + index} 节`} />
                 ))}

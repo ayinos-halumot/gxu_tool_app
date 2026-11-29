@@ -35,7 +35,7 @@ export function ActivityItem(props: ActivityItemProps) {
             },
             text: {
                 textAlign: "center",
-                color: Color.mix(item.color ?? theme.colors.primary, theme.colors.black, 0.5).rgbaString,
+                color: Color.mix(item.color ?? theme.colors.primary, theme.colors.grey0, 0.5).rgbaString,
             },
         });
     }, [item.color, courseItemMargin, timeSpanHeight, weekdayHeight, span, theme.colors.grey4, theme.mode, y]);
