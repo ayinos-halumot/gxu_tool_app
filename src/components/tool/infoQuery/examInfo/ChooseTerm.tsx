@@ -213,7 +213,7 @@ export function ChooseTerm({
         },
         filterText: {
             fontSize: 12,
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
         },
         filterTextActive: {
             color: theme.colors.primary,
@@ -231,7 +231,7 @@ export function ChooseTerm({
         historyBtnText: {
             fontSize: 15,
             fontWeight: "bold",
-            color: selected.year === "" ? theme.colors.white : theme.colors.grey2,
+            color: selected.year === "" ? theme.colors.onPrimary : theme.colors.grey2,
         },
         // 学年滚动区
         yearScroll: {
@@ -282,12 +282,12 @@ export function ChooseTerm({
             color: theme.colors.grey2,
         },
         termTextSelected: {
-            color: theme.colors.white,
+            color: theme.colors.onPrimary,
             fontWeight: "bold",
         },
         sectionLabel: {
             fontSize: 12,
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
             marginBottom: 6,
             marginTop: 4,
         },

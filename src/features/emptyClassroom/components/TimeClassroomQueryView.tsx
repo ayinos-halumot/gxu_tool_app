@@ -234,7 +234,7 @@ export function TimeClassroomQueryView(props: TimeClassroomQueryViewProps) {
                                 <UnText
                                     size={12}
                                     bold={query.sortMode === "default"}
-                                    color={query.sortMode === "default" ? theme.colors.white : theme.colors.grey2}>
+                                    color={query.sortMode === "default" ? theme.colors.onPrimary : theme.colors.grey2}>
                                     默认
                                 </UnText>
                             </UnPressable>
@@ -249,7 +249,7 @@ export function TimeClassroomQueryView(props: TimeClassroomQueryViewProps) {
                                 <UnText
                                     size={12}
                                     bold={query.sortMode === "free"}
-                                    color={query.sortMode === "free" ? theme.colors.white : theme.colors.grey2}>
+                                    color={query.sortMode === "free" ? theme.colors.onPrimary : theme.colors.grey2}>
                                     空闲时间
                                 </UnText>
                             </UnPressable>

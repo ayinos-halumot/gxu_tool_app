@@ -47,13 +47,13 @@ export function FileCard(props: Props) {
         },
         subtitle: {
             fontSize: 12,
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
             flexShrink: 0,
         },
     });
 
     return (
-        <UnPressable style={style.card} onPress={props.onPress}>
+        <UnPressable clipRipple={false} style={style.card} onPress={props.onPress}>
             <View style={style.iconWrapper}>
                 <Icon type="material" name="file-document-outline" size={20} color={theme.colors.primary} />
             </View>

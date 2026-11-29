@@ -113,7 +113,7 @@ export function EvaluationOverview() {
                     paddingVertical: 14,
                 },
                 submitButtonText: {
-                    color: theme.colors.white,
+                    color: theme.colors.onPrimary,
                     fontSize: 16,
                     fontWeight: "700",
                 },
@@ -132,7 +132,7 @@ export function EvaluationOverview() {
                 emptyDoc: {
                     marginTop: 8,
                     fontSize: 14,
-                    color: theme.colors.grey3,
+                    color: theme.colors.grey2,
                     textAlign: "center",
                     lineHeight: 22,
                 },

@@ -16,7 +16,7 @@ export const MultilineInput = ({name, label, rules, placeholder, keyboardType, o
 
     return (
         <View style={{width: "100%"}}>
-            <Text style={formStyles.label}>{label}</Text>
+            <Text style={[formStyles.label, {color: theme.colors.grey0}]}>{label}</Text>
             <Controller
                 control={control}
                 name={name}
@@ -24,6 +24,7 @@ export const MultilineInput = ({name, label, rules, placeholder, keyboardType, o
                 render={({field: {onChange, value}}) => (
                     <TextInput
                         style={styles.input}
+                        placeholderTextColor={theme.colors.grey2}
                         placeholder={placeholder || ""}
                         value={value}
                         multiline
@@ -41,11 +42,12 @@ export const MultilineInput = ({name, label, rules, placeholder, keyboardType, o
 const makeStyles = (theme: any) => StyleSheet.create({
     input: {
         borderWidth: StyleSheet.hairlineWidth,
-        borderColor: theme.colors.grey1,
+        borderColor: theme.colors.grey2,
         borderRadius: 8,
         paddingHorizontal: 8,
         fontSize: 16,
         height: 150,
         textAlignVertical: "top",
+        color: theme.colors.grey0,
     },
 });

@@ -48,7 +48,7 @@ export function SettingSheet(props: Props) {
         <View style={props.containerStyle}>
             {/* ── 课表周数 ── */}
             <Flex justify="space-between" style={{marginBottom: 4}}>
-                <Text style={{fontSize: 13, color: theme.colors.grey3}}>当前周数</Text>
+                <Text style={{fontSize: 13, color: theme.colors.grey2}}>当前周数</Text>
                 <Text style={{fontSize: 13, color: theme.colors.grey1}}>第 {props.pageViewRest.activePage + 1} 周</Text>
             </Flex>
             <View style={{marginBottom: 16}}>
@@ -63,7 +63,7 @@ export function SettingSheet(props: Props) {
             </View>
 
             {/* ── 显示内容 ── */}
-            <Text style={{fontSize: 13, color: theme.colors.grey3, marginBottom: 4}}>显示内容</Text>
+            <Text style={{fontSize: 13, color: theme.colors.grey2, marginBottom: 4}}>显示内容</Text>
             <View style={{flexDirection: "row", flexWrap: "wrap", gap: 6, marginBottom: 16}}>
                 {(Object.keys(infoVisibleOptions) as (keyof typeof infoVisibleOptions)[]).map(key => {
                     const active = courseInfoVisible[key];
@@ -97,7 +97,7 @@ export function SettingSheet(props: Props) {
 
             {/* ── 课程元素高度 ── */}
             <Flex justify="space-between" style={{marginBottom: 4}}>
-                <Text style={{fontSize: 13, color: theme.colors.grey3}}>课程元素高度</Text>
+                <Text style={{fontSize: 13, color: theme.colors.grey2}}>课程元素高度</Text>
                 <Text style={{fontSize: 13, color: theme.colors.grey1}}>{timeSpanHeight}</Text>
             </Flex>
             <View style={{marginBottom: 16}}>
@@ -115,7 +115,7 @@ export function SettingSheet(props: Props) {
 
             {/* ── 课程块外观 ── */}
             <Flex justify="space-between" style={{marginBottom: 4}}>
-                <Text style={{fontSize: 13, color: theme.colors.grey3}}>课程块不透明度</Text>
+                <Text style={{fontSize: 13, color: theme.colors.grey2}}>课程块不透明度</Text>
                 <Text style={{fontSize: 13, color: theme.colors.grey1}}>{Math.round(courseItemOpacity * 100)}%</Text>
             </Flex>
             <View style={{marginBottom: 16}}>
@@ -132,7 +132,7 @@ export function SettingSheet(props: Props) {
             </View>
 
             <Flex justify="space-between" align="center" style={{marginBottom: 16}}>
-                <Text style={{fontSize: 13, color: theme.colors.grey3}}>时间轴逐节显示</Text>
+                <Text style={{fontSize: 13, color: theme.colors.grey2}}>时间轴逐节显示</Text>
                 <Switch
                     value={timeAxisPerPeriod}
                     onValueChange={v => {
@@ -142,7 +142,7 @@ export function SettingSheet(props: Props) {
             </Flex>
 
             {/* ── 学期设置 ── */}
-            <Text style={{fontSize: 13, color: theme.colors.grey3, marginBottom: 4}}>学期设置</Text>
+            <Text style={{fontSize: 13, color: theme.colors.grey2, marginBottom: 4}}>学期设置</Text>
             <View style={{marginBottom: 16}}>
                 <Flex gap={10} style={{marginBottom: 8}}>
                     <Text>学期</Text>
@@ -166,7 +166,7 @@ export function SettingSheet(props: Props) {
             </View>
 
             {/* ── 配色风格 ── */}
-            <Text style={{fontSize: 13, color: theme.colors.grey3, marginBottom: 4}}>配色风格</Text>
+            <Text style={{fontSize: 13, color: theme.colors.grey2, marginBottom: 4}}>配色风格</Text>
             <View style={{flexDirection: "row", flexWrap: "wrap", gap: 10}}>
                 {(Object.keys(ColorPalettes) as PaletteName[]).map(name => {
                     const isActive = name === paletteName;

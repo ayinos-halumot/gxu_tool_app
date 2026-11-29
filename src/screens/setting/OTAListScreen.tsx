@@ -57,7 +57,7 @@ function OtaCard({ota, isCurrent}: {ota: OtaItem; isCurrent: boolean}) {
         },
         descText: {
             fontSize: 13,
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
         },
     });
 
@@ -162,7 +162,7 @@ export function OTAListScreen() {
     if (!isBeta && entries.length === 0) {
         return (
             <View style={centered.container}>
-                <Text style={{color: theme.colors.grey3, fontSize: 15}}>暂无 OTA 更新记录</Text>
+                <Text style={{color: theme.colors.grey2, fontSize: 15}}>暂无 OTA 更新记录</Text>
             </View>
         );
     }
@@ -195,7 +195,7 @@ export function OTAListScreen() {
                 ) : null
             }
             ListEmptyComponent={
-                <Text style={[centered.emptyText, {color: theme.colors.grey3}]}>暂无 OTA 更新记录</Text>
+                <Text style={[centered.emptyText, {color: theme.colors.grey2}]}>暂无 OTA 更新记录</Text>
             }
         />
     );

@@ -48,7 +48,7 @@ export function ConflictCourseList({
                                 borderRadius: 4,
                             }}>
                             <Text style={{fontWeight: isActive ? "bold" : "normal"}}>{t.courseName}</Text>
-                            <Text style={{fontSize: 12, color: theme.colors.grey3}}>
+                            <Text style={{fontSize: 12, color: theme.colors.grey2}}>
                                 {[t.teacher, t.venueName].filter(Boolean).join(" · ")}
                             </Text>
                         </UnPressable>

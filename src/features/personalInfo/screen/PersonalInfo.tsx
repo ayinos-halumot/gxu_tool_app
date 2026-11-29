@@ -47,7 +47,7 @@ export const PersonalInfo = () => {
             overflow: "hidden",
         },
         label: {
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
             fontSize: 14,
         },
         value: {

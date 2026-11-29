@@ -19,7 +19,7 @@ const HolidayCard = ({item}: {item: HolidayItem}) => {
             <View style={styles.holidayHeader}>
                 <Text style={[styles.holidayName, {color: theme.colors.primary}]}>{item.name}</Text>
                 <Text
-                    style={[styles.holidayDetail, {color: theme.colors.white, backgroundColor: theme.colors.primary}]}>
+                    style={[styles.holidayDetail, {color: theme.colors.onPrimary, backgroundColor: theme.colors.primary}]}>
                     {item.detail}
                 </Text>
             </View>
@@ -38,7 +38,7 @@ export const HolidayScreen = () => {
     const {theme} = useTheme();
     const [activeTab, setActiveTab] = useState<HolidayTab>("national");
     const notice = NOTICES[activeTab];
-    const bodyStyle = [styles.bodyText, {color: theme.colors.grey3}];
+    const bodyStyle = [styles.bodyText, {color: theme.colors.grey2}];
 
     return (
         <View style={[styles.screen, {backgroundColor: theme.colors.background}]}>
@@ -53,7 +53,7 @@ export const HolidayScreen = () => {
                 <View style={styles.header}>
                     <Text style={[styles.title, {color: theme.colors.grey0}]}>{notice.title}</Text>
                     {notice.docNumber && (
-                        <Text style={[styles.subTitle, {color: theme.colors.grey3}]}>{notice.docNumber}</Text>
+                        <Text style={[styles.subTitle, {color: theme.colors.grey2}]}>{notice.docNumber}</Text>
                     )}
                 </View>
                 <Text style={bodyStyle}>{notice.recipients}</Text>

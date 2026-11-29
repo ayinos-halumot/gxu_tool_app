@@ -91,7 +91,7 @@ export const StackCourseItem = memo(
         );
 
         return (
-            <UnPressable style={styles.container} onPress={handlePress}>
+            <UnPressable clipRipple={false} style={styles.container} onPress={handlePress}>
                 {course.length > 1 && (
                     <Badge
                         value={course.length}

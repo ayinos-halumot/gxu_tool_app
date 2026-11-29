@@ -107,7 +107,7 @@ function RescheduleCard({record}: {record: any}) {
                             paddingVertical: 2,
                             backgroundColor: theme.colors.grey3,
                             borderRadius: 50,
-                            color: theme.colors.white,
+                            color: theme.colors.onPrimary,
                             marginBottom: 4,
                         }}>
                         原安排
@@ -139,7 +139,7 @@ function RescheduleCard({record}: {record: any}) {
                             paddingVertical: 2,
                             backgroundColor: "#F39F43",
                             borderRadius: 50,
-                            color: theme.colors.white,
+                            color: theme.colors.onPrimary,
                             marginBottom: 4,
                         }}>
                         现安排

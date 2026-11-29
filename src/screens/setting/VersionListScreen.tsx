@@ -138,7 +138,7 @@ export function VersionListScreen() {
         emptyText: {
             padding: 30,
             textAlign: "center",
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
             fontSize: 15,
         },
     });
@@ -147,7 +147,7 @@ export function VersionListScreen() {
         return (
             <View style={style.centerContainer}>
                 <ActivityIndicator size="large" color={theme.colors.primary} />
-                <Text style={{marginTop: 12, color: theme.colors.grey3}}>加载中...</Text>
+                <Text style={{marginTop: 12, color: theme.colors.grey2}}>加载中...</Text>
             </View>
         );
     }

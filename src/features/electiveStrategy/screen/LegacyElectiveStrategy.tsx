@@ -229,6 +229,6 @@ const style = (theme: any) =>
         },
         scorePending: {
             fontSize: 13,
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
         },
     });

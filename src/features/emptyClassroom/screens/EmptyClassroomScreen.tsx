@@ -409,11 +409,11 @@ export function EmptyClassroomScreen() {
                     <UnPressable
                         onPress={() => setMode("room")}
                         style={[styles.modeTab, mode === "room" && {backgroundColor: selectedModeBackground}]}>
-                        <Icon name="door" size={17} color={mode === "room" ? theme.colors.white : theme.colors.grey2} />
+                        <Icon name="door" size={17} color={mode === "room" ? theme.colors.onPrimary : theme.colors.grey2} />
                         <UnText
                             size={14}
                             bold={mode === "room"}
-                            color={mode === "room" ? theme.colors.white : theme.colors.grey2}>
+                            color={mode === "room" ? theme.colors.onPrimary : theme.colors.grey2}>
                             按教室查询
                         </UnText>
                     </UnPressable>
@@ -423,12 +423,12 @@ export function EmptyClassroomScreen() {
                         <Icon
                             name="clock-outline"
                             size={17}
-                            color={mode === "time" ? theme.colors.white : theme.colors.grey2}
+                            color={mode === "time" ? theme.colors.onPrimary : theme.colors.grey2}
                         />
                         <UnText
                             size={14}
                             bold={mode === "time"}
-                            color={mode === "time" ? theme.colors.white : theme.colors.grey2}>
+                            color={mode === "time" ? theme.colors.onPrimary : theme.colors.grey2}>
                             按时间查询
                         </UnText>
                     </UnPressable>

@@ -119,7 +119,7 @@ export function WeekCacheRow(props: WeekCacheRowProps) {
                     backgroundColor: targetHighlighted
                         ? Color(theme.colors.primary).setAlpha(theme.mode === "light" ? 0.1 : 0.15).rgbaString
                         : theme.mode === "light"
-                          ? theme.colors.white
+                          ? theme.colors.onPrimary
                           : theme.colors.grey5,
                     paddingHorizontal: 12,
                     paddingVertical: 8,

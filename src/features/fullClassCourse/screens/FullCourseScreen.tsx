@@ -310,6 +310,6 @@ const makeStyles = (theme: any) =>
     },
     timeWeek: {fontSize: 16, color: theme.colors.grey1},
     timeWeekday: {fontSize: 16, color: theme.colors.grey1},
-    timeDot: {fontSize: 16, color: theme.colors.grey3},
+    timeDot: {fontSize: 16, color: theme.colors.grey2},
     timeNum: {fontSize: 22, fontWeight: "700", color: theme.colors.grey0},
 });

@@ -26,7 +26,7 @@ export const Chooser = ({name, label, rules, options, multi = false}: ChooserPro
     } = useFormContext();
     return (
         <View>
-            <Text style={formStyles.label}>{label}</Text>
+            <Text style={[formStyles.label, {color: theme.colors.grey0}]}>{label}</Text>
             <Controller
                 control={control}
                 name={name}
@@ -68,7 +68,7 @@ export const Chooser = ({name, label, rules, options, multi = false}: ChooserPro
                                                 color={isSelected ? "#007AFF" : theme.colors.grey1}
                                             />
                                         </View>
-                                        <Text style={{fontSize: 17}}>{item.label}</Text>
+                                        <Text style={{fontSize: 17, color: theme.colors.grey0}}>{item.label}</Text>
                                     </TouchableOpacity>
                                 );
                             })}

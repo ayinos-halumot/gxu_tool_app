@@ -6,9 +6,9 @@ import {useMd3Scheme} from "@/components/md3/useMd3Scheme.ts";
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export interface UnPressableProps extends PressableProps {
-    /** 按下时做弹性缩放（0.94）。默认关闭，只有显式传 true 才启用，避免全局性能影响 */
+    /** 按下时做弹性缩放。默认 true（全局开启）；不需要动画的元素显式传 false */
     spring?: boolean;
-    /** 自定义缩放比例，默认 0.94 */
+    /** 自定义缩放比例，默认 0.96 */
     springScale?: number;
     /**
      * 是否把水波纹裁剪到元素形状内（默认 true）
@@ -26,8 +26,7 @@ export interface UnPressableProps extends PressableProps {
  *
  * 作用：包住 RN 的 Pressable，统一水波纹，并可选MD3 的按下弹性形变。
  *
- * @param spring 默认 true：按下轻微缩放、松手回弹（原生驱动，不占 JS 线程）；
- *               不占 JS 线程；只在需要"手感"的按钮上开，列表行不要开。
+ * @param spring 默认 true：按下轻微缩放、松手回弹（原生驱动，不占 JS 线程）。
  *
  * 修改注意：开启 spring 后会换成 Animated.Pressable，
  *          此时 style 不能再传函数形式（Pressable 的 style callback 与 Animated 冲突），
@@ -40,7 +39,6 @@ export interface UnPressableProps extends PressableProps {
  * 这是 RN 的类型声明缺陷，不是逻辑问题。
  */
 export function UnPressable(props: UnPressableProps): any {
-    const store = useUserConfig().store;
     const scheme = useMd3Scheme();
     /*
      * 涟漪颜色 = MD3 的 state layer 取色，不再读用户配置。
@@ -71,10 +69,25 @@ export function UnPressable(props: UnPressableProps): any {
         rest.android_ripple !== undefined ? rest.android_ripple : {...(ripple as any), borderless: false};
     // 圆角裁剪：让涟漪跟着形状走，而不是方角色块
     const clipStyle = clipRipple ? {overflow: "hidden" as const} : undefined;
-    const mergedStyle: any = clipStyle ? [rest.style, clipStyle] : rest.style;
+    /*
+     * 函数式 style 必须先求值再拼数组。
+     * RN 的 flattenStyle 会把非对象条目（函数）静默丢弃——
+     * 直接 [rest.style, clipStyle] 会让 `style={({pressed}) => ...}` 的调用方整段样式丢失
+     * （实测事故：MapPickerHost 的选项行变成上下堆叠）。
+     */
+    const resolveStyle = (state: any) => {
+        const base = typeof rest.style === "function" ? (rest.style as any)(state) : rest.style;
+        return clipStyle ? [base, clipStyle] : base;
+    };
 
-    if (!spring) {
-        return <Pressable {...rest} style={mergedStyle} android_ripple={android_ripple} />;
+    /*
+     * 函数式 style 走普通 Pressable 分支。
+     * 原因：Animated.createAnimatedComponent 的样式处理不可靠，
+     *      函数式 style 容易被丢掉（实测会让样式整段消失）。
+     *      这些调用方本来也不需要缩放动画，放弃 spring 保住样式更划算。
+     */
+    if (!spring || typeof rest.style === "function") {
+        return <Pressable {...rest} style={resolveStyle as any} android_ripple={android_ripple} />;
     }
 
     return (
@@ -89,7 +102,7 @@ export function UnPressable(props: UnPressableProps): any {
                 animate(1);
                 rest.onPressOut?.(e);
             }}
-            style={[mergedStyle, {transform: [{scale}]}] as any}
+            style={[resolveStyle(undefined), {transform: [{scale}]}] as any}
         />
     );
 }

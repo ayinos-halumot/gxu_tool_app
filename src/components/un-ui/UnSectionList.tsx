@@ -1,3 +1,4 @@
+import {useMemo} from "react";
 import {Linking, SectionList, SectionListProps, StyleSheet, ToastAndroid, View} from "react-native";
 import Clipboard from "@react-native-clipboard/clipboard";
 import {Color} from "@/shared/color.ts";
@@ -36,7 +37,8 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
         .rgbaString;
     const sectionRadius = radius.lg;
     const span = spacing.sm;
-    const style = StyleSheet.create({
+    const style = useMemo(() =>
+        StyleSheet.create({
         settingSectionContainer: {
             paddingBottom: "5%",
             marginBottom: spacing.md + 2,
@@ -85,7 +87,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
             lineHeight: typography.bodyLarge.lineHeight,
             letterSpacing: 0.1,
         },
-    });
+    }), [bgColor, scheme]);
 
     async function openUrl(url?: string) {
         if (url) {

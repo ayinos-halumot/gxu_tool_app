@@ -3,7 +3,6 @@ import {useRoute} from "@react-navigation/native";
 import {MyFeedbackItemVM, PublicFeedbackItemVM} from "@/features/backend/api/feedbackSchema.ts";
 import dayjs from "dayjs";
 import {useTheme} from "@rneui/themed";
-import {FeedbackProgress} from "@/features/feedback/components/FeedbackProgress.tsx";
 
 // 反馈类型 / 问题模块的中文标签（与提交表单的取值对应）
 const TYPE_LABELS: Record<string, string> = {
@@ -54,7 +53,7 @@ export function FeedbackDetailScreen() {
                     {item.userId ? `反馈内容 · 学号 ${item.userId}` : "反馈内容"}
                 </Text>
                 <Text style={{fontSize: 15, color: theme.colors.grey2, lineHeight: 22}}>{item.content}</Text>
-                <Text style={{fontSize: 12, color: theme.colors.grey3, marginTop: 10}}>
+                <Text style={{fontSize: 12, color: theme.colors.grey2, marginTop: 10}}>
                     {dayjs(item.createdAt).format("YYYY-MM-DD HH:mm")}
                 </Text>
             </View>

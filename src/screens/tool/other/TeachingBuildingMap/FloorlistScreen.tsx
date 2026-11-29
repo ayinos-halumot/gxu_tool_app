@@ -1,10 +1,12 @@
 import{FlatList,StyleSheet,View} from "react-native";
+import {useMemo} from "react";
 import {UnPressable} from "@/components/un-ui";
 import{Text,useTheme} from "@rneui/themed";
 import {useNavigation} from "@react-navigation/native";
 
 export function FloorlistScreen({route}:any){
     const {theme}=useTheme();
+    const styles = useMemo(() => makeStyles(theme), [theme]);
     const {building}=route.params;
     const navigation=useNavigation();
     return (
@@ -24,7 +26,8 @@ export function FloorlistScreen({route}:any){
     );
 }
 
-const styles=StyleSheet.create({
+const makeStyles = (theme: any) =>
+    StyleSheet.create({
     container:{
         flex:1,
         padding:12,
@@ -33,7 +36,7 @@ const styles=StyleSheet.create({
         padding:16,
         borderRadius:12,
         marginBottom:12,
-        backgroundColor:"theme.colors.white",
+        backgroundColor: theme.colors.grey5,
     },
     itemText:{
         fontSize:16,

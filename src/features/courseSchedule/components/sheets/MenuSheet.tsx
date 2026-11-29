@@ -56,7 +56,7 @@ export const MenuSheet = ({setSheet}: {setSheet: (s: SheetState) => void}) => {
 
     return (
         <View>
-            <Text style={{fontSize: 14, color: theme.colors.grey3, paddingHorizontal: 8, paddingBottom: 4}}>
+            <Text style={{fontSize: 14, color: theme.colors.grey2, paddingHorizontal: 8, paddingBottom: 4}}>
                 账号状态 | 可跳转至对应登录页
             </Text>
             <View style={styles.gridContainer}>

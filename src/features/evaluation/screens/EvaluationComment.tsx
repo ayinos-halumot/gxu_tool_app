@@ -49,7 +49,7 @@ export function EvaluationComment() {
                         paddingHorizontal: 14,
                         paddingVertical: 7,
                     }}>
-                    <Text style={{color: theme.colors.white, fontSize: 14, fontWeight: "600"}}>保存</Text>
+                    <Text style={{color: theme.colors.onPrimary, fontSize: 14, fontWeight: "600"}}>保存</Text>
                 </TouchableOpacity>
             ),
         });

@@ -33,7 +33,7 @@ const StatusBadge = ({item}: {item: ExamWithMeta}) => {
 
     const baseConfig: Record<ExamStatus, {text: string; color: string}> = {
         upcoming: {text: "即将开考", color: theme.colors.success},
-        past: {text: "已结束", color: theme.colors.grey3},
+        past: {text: "已结束", color: theme.colors.grey2},
         tbd: {text: "时间未知", color: theme.colors.warning},
     };
 

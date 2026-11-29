@@ -34,7 +34,7 @@ export const HeaderCard = ({evaList, onTemplate, onSubmit, onClear}) => {
         },
         statLabel: {
             fontSize: 12,
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
         },
     });
 

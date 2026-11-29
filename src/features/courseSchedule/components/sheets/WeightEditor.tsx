@@ -226,7 +226,7 @@ export function WeightEditor({initialItems, hasSaved, onSave, onClear, onCancel}
                         borderRadius: 8,
                         backgroundColor: draftValid ? colors.primary : Color(colors.primary).setAlpha(0.35).rgbaString,
                     }}>
-                    <UnText size={13} bold color={colors.white}>
+                    <UnText size={13} bold color={colors.onPrimary}>
                         保存
                     </UnText>
                 </UnPressable>

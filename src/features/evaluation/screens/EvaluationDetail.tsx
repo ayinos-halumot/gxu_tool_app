@@ -73,7 +73,7 @@ export function EvaluationDetail({navigation, route}) {
             justifyContent: "center",
         },
         commentPlaceholder: {
-            color: theme.colors.grey3,
+            color: theme.colors.grey2,
             fontSize: 14,
         },
         commentText: {
@@ -98,7 +98,7 @@ export function EvaluationDetail({navigation, route}) {
             backgroundColor: theme.mode === "dark" ? "rgba(255,255,255,0.08)" : theme.colors.grey4,
         },
         actionButtonText: {
-            color: theme.colors.white,
+            color: theme.colors.onPrimary,
             fontSize: 15,
             fontWeight: "700",
         },
@@ -113,7 +113,7 @@ export function EvaluationDetail({navigation, route}) {
             justifyContent: "center",
         },
         submitButtonText: {
-            color: theme.colors.white,
+            color: theme.colors.onPrimary,
             fontSize: 16,
             fontWeight: "700",
         },

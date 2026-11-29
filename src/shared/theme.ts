@@ -1,4 +1,17 @@
 import {createTheme, CreateThemeOptions} from "@rneui/themed";
+
+/**
+ * 给 @rneui 的 Colors 补上 MD3 的 onPrimary。
+ *
+ * 原因：RNE 的 Colors 是 Material 2 的字段（没有 onPrimary），
+ *      而 MD3 要求「主色底上的文字」必须用 onPrimary 才能保证对比度。
+ *      声明合并只是补类型，实际值由 colorsFrom() 提供。
+ */
+declare module "@rneui/themed" {
+    interface Colors {
+        onPrimary: string;
+    }
+}
 import {IUserConfig, IUserTheme} from "@/type/IUserConfig.ts";
 import {ColorSchemeName} from "react-native";
 import {buildScheme, Md3Scheme, radius, spacing, typography} from "@/shared/md3.ts";
@@ -17,6 +30,12 @@ function colorsFrom(scheme: Md3Scheme) {
         background: scheme.surface,
         white: "#ffffff",
         black: "#000000",
+        /*
+         * onPrimary：主色底上的文字色。
+         * 必须跟随色板——深色模式下 primary 是浅蓝（#82c4f7），
+         * 压白色文字只有 1.88:1 完全看不清；onPrimary 在深色下是深色，约 8:1。
+         */
+        onPrimary: scheme.onPrimary,
         // grey0~grey5 按 MD3 的表面层级从深到浅排布，复用给旧组件做次级底色
         grey0: scheme.onSurface,
         grey1: scheme.onSurfaceVariant,

@@ -62,7 +62,7 @@ export function ExamInfo() {
             <View style={{width: "100%", gap: 15}}>
                 <Flex align="center" gap={6}>
                     <Text style={{fontSize: 14, fontWeight: "bold", color: theme.colors.grey2}}>{title}</Text>
-                    <Text style={{fontSize: 12, color: theme.colors.grey3}}>{list.length}门</Text>
+                    <Text style={{fontSize: 12, color: theme.colors.grey2}}>{list.length}门</Text>
                 </Flex>
                 {list.map(item => (
                     <ExamInfoCard key={item.id} item={item} />
@@ -93,7 +93,7 @@ export function ExamInfo() {
                     {loading && !hasData && (
                         <View style={{width: "100%", alignItems: "center", paddingVertical: 60}}>
                             <ActivityIndicator size="large" color={theme.colors.primary} />
-                            <Text style={{color: theme.colors.grey3, marginTop: 12}}>正在查询考试安排…</Text>
+                            <Text style={{color: theme.colors.grey2, marginTop: 12}}>正在查询考试安排…</Text>
                         </View>
                     )}
 
@@ -132,7 +132,7 @@ export function ExamInfo() {
                     {!loading && !error && !hasData && (
                         <View style={{width: "100%", alignItems: "center", paddingVertical: 60}}>
                             <Icon type="material" name="calendar-blank-outline" size={48} color={theme.colors.grey3} />
-                            <Text style={{color: theme.colors.grey3, marginTop: 12}}>本学期暂无考试安排</Text>
+                            <Text style={{color: theme.colors.grey2, marginTop: 12}}>本学期暂无考试安排</Text>
                         </View>
                     )}
 

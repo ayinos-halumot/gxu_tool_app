@@ -186,7 +186,7 @@ export function PeriodRangeSelector(props: PeriodRangeSelectorProps) {
                                                 <UnText
                                                     size={10}
                                                     bold={selected}
-                                                    color={selected ? theme.colors.white : theme.colors.grey2}>
+                                                    color={selected ? theme.colors.onPrimary : theme.colors.grey2}>
                                                     {period}
                                                 </UnText>
                                             </UnPressable>
