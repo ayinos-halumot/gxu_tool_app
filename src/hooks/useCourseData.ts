@@ -81,7 +81,7 @@ const courseDataDefault: CourseDataStoreState = {
     ],
 
     theme: {
-        timeSpanHeight: 80,
+        timeSpanHeight: 40,
         weekdayHeight: 60,
         courseItemMargin: 2,
         courseItemBorderWidth: 0,

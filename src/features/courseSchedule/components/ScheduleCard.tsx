@@ -1,6 +1,7 @@
 import {Divider, Text, useTheme} from "@rneui/themed";
 import {StyleSheet, View} from "react-native";
-import React, {useEffect, useMemo, useState} from "react";
+import React, {useContext, useEffect, useMemo, useRef, useState} from "react";
+import {ScheduleHeaderContext} from "@/features/courseSchedule/components/ScheduleHeaderContext.tsx";
 import Flex from "@/components/un-ui/Flex.tsx";
 import {Icon} from "@/components/un-ui/Icon.tsx";
 import moment from "moment";
@@ -110,12 +111,31 @@ export function ScheduleCard() {
 
     const realCurrentWeek = getWeekOfDate(moment(), startDay);
 
+    // —— 把标题栏状态交给首页固定顶栏渲染（卡片内不再画标题）——
+    // 回调放 ref，effect 依赖只保留原始值，避免 setState → 重渲染 → 再 setState 死循环
+    const setScheduleHeader = useContext(ScheduleHeaderContext).setState;
+    const handlersRef = useRef({refresh, setSheet, rest});
+    handlersRef.current = {refresh, setSheet, rest};
+    const authKey = `${JWAuthState?.status ?? ""}|${unifiedAuthState?.status ?? ""}|${attendanceAuthState?.status ?? ""}`;
+    const showHistory = rest.activePage + 1 !== realCurrentWeek;
+
+    useEffect(() => {
+        setScheduleHeader({
+            authStates: authKey.split("|"),
+            refreshing,
+            onRefresh: () => handlersRef.current.refresh(),
+            onOpenMenu: () => handlersRef.current.setSheet({type: "menu"}),
+            showHistory,
+            onGoCurrent: () => handlersRef.current.rest.setPage(realCurrentWeek - 1),
+            solarTerm: <SolarTermBadge />,
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [authKey, refreshing, showHistory, realCurrentWeek, setScheduleHeader]);
+    useEffect(() => () => setScheduleHeader(null), [setScheduleHeader]);
+
     const style = useMemo(
         () =>
             StyleSheet.create({
-                cardTitle: {
-                    paddingHorizontal: 12,
-                },
                 menuItem: {
                     flexDirection: "row",
                     gap: 16,
@@ -131,58 +151,7 @@ export function ScheduleCard() {
 
     return (
         <View>
-            <Flex justify="space-between" style={style.cardTitle}>
-                <Flex direction="row" align="center" gap={8}>
-                    <Text h4>日程表</Text>
-                    <UnPressable
-                        onPress={function () {
-                            return setSheet({type: "menu"});
-                        }}
-                        style={{flexDirection: "row", alignItems: "center", gap: 8}}>
-                        {[JWAuthState, unifiedAuthState, attendanceAuthState].map((i, idx) =>
-                            i?.status !== "authenticated" ? (
-                                <Icon
-                                    key={idx}
-                                    name="account-network-off-outline"
-                                    size={24}
-                                    color={theme.colors.error}
-                                />
-                            ) : (
-                                <Icon key={idx} name="account-network-outline" size={24} color={theme.colors.success} />
-                            ),
-                        )}
-                    </UnPressable>
-                    <SolarTermBadge />
-                </Flex>
-                <Flex gap={15} justify="flex-end">
-                    <UnPressable
-                        onPress={() => {
-                            refresh();
-                        }}
-                        disabled={refreshing || !scope}>
-                        <Icon
-                            name={refreshing ? "loading" : "refresh"}
-                            size={24}
-                            style={refreshing ? {opacity: 0.5} : undefined}
-                        />
-                    </UnPressable>
-                    {rest.activePage + 1 !== realCurrentWeek && (
-                        <UnPressable
-                            onPress={function () {
-                                return rest.setPage(realCurrentWeek - 1);
-                            }}>
-                            <Icon name="history" size={24} />
-                        </UnPressable>
-                    )}
-                    <UnPressable
-                        onPress={function () {
-                            return setSheet({type: "menu"});
-                        }}>
-                        <Icon name="menu" size={24} />
-                    </UnPressable>
-                </Flex>
-            </Flex>
-            <Divider />
+            {/* 标题栏已移到 HomeScreen 的固定顶栏，卡片内不再画 */}
             <NextEventBanner items={allScheduleEvents} startDay={startDay} ready={true} />
             <TimeScheduleView
                 showDate

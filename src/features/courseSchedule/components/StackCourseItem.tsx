@@ -48,7 +48,11 @@ export const StackCourseItem = memo(
         const y = timeRange[0] - 1;
 
         const baseColor = getColor({title: active.courseName, kind: "course"}) ?? theme.colors.primary;
-        const backgroundColor = Color(baseColor).setAlpha(theme.mode === "light" ? 0.3 : 0.1).rgbaString;
+        // MD3 tonal：用不透明的浅色容器，壁纸不会透上来，课程内容才看得清
+        const backgroundColor =
+            theme.mode === "light"
+                ? Color.mix(baseColor, "#ffffff", 0.82).rgbaString
+                : Color.mix(baseColor, "#000000", 0.68).rgbaString;
         const textColor = Color.mix(baseColor, theme.colors.black, 0.5).rgbaString;
 
         const styles = useMemo(
