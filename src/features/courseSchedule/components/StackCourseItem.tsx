@@ -11,6 +11,7 @@ import {useConflictCourseStore} from "@/features/courseSchedule/stores/useConfli
 import {CourseClass} from "@/class/jw/course.ts";
 import {useShallow} from "zustand/react/shallow";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {glassProps, useGlassParams} from "@/hooks/useGlassParams.ts";
 
 interface StackCourseItemProps {
     course: CourseClass[];
@@ -29,6 +30,7 @@ export const StackCourseItem = memo(
             [parsed, activeCourse],
         );
         const {store} = useCourseData();
+        const glassCfg = glassProps(useGlassParams("courseItem"));
         const {store: conflictStore} = useConflictCourseStore();
         const timeSpanHeight = store(s => s.theme.timeSpanHeight);
         const courseItemMargin = store(s => s.theme.courseItemMargin);
@@ -88,12 +90,7 @@ export const StackCourseItem = memo(
 
         return (
             <UnPressable style={styles.container} onPress={handlePress}>
-                <LiquidGlassView
-                    variant="regular"
-                    borderRadius={5}
-                    tintColor={backgroundColor}
-                    style={StyleSheet.absoluteFill}
-                />
+                <LiquidGlassView {...glassCfg} style={StyleSheet.absoluteFill} />
                 {course.length > 1 && (
                     <Badge
                         value={course.length}

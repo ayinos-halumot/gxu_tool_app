@@ -70,6 +70,11 @@ export function SettingIndex() {
             title: "主题",
             data: [
                 {
+                    label: "主题与外观",
+                    type: "navigation",
+                    value: "appearance",
+                },
+                {
                     label: "主题色",
                     type: "any",
                     value: (

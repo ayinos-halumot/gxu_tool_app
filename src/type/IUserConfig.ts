@@ -16,7 +16,67 @@ export interface IUserConfig {
     activity: IUserActivity;
     /** 开发者模式 */
     devMode: boolean;
+    /** 液态玻璃外观（每类组件各自一套参数） */
+    glass: IUserGlassConfig;
 }
+
+/**
+ * 单个组件的玻璃参数
+ *
+ * 全部对应库 react-native-liquid-glassmorphism 的真实属性，语义照官方文档，不改名不美化。
+ */
+export interface IGlassParams {
+    /** 预设材质：navigationBar / floatingTabBar / cardOverMedia / compactControl / frosted / crystal */
+    preset: "navigationBar" | "floatingTabBar" | "cardOverMedia" | "compactControl" | "frosted" | "crystal";
+    /** regular=霜化自适应（偏实）｜clear=通透折射 */
+    variant: "regular" | "clear";
+    /** 模糊强度 0~100 */
+    intensity: number;
+    /** 显式模糊半径 dp 0~30，会覆盖 intensity */
+    blurRadius: number;
+    /** 压暗遮罩 0~1 */
+    dim: number;
+    /** 边缘镜像反射 0~1（仅 Android） */
+    edgeReflectionStrength: number;
+    /** 液态体积 / 折射深度 0~2 */
+    thickness: number;
+    /** 圆角 dp 0~40 */
+    borderRadius: number;
+    /** 亮边 */
+    rim: boolean;
+    /** 高光 */
+    specular: boolean;
+    /** 触摸光晕（需要 children） */
+    interactive: boolean;
+    /** 染色，空字符串表示不染色 */
+    tintColor: string;
+}
+
+export interface IUserGlassConfig {
+    tabBar: IGlassParams;
+    card: IGlassParams;
+    header: IGlassParams;
+    courseItem: IGlassParams;
+}
+
+const baseGlass: Omit<IGlassParams, "preset" | "variant" | "borderRadius"> = {
+    intensity: 60,
+    blurRadius: 0,
+    dim: 0,
+    edgeReflectionStrength: 1,
+    thickness: 1,
+    rim: true,
+    specular: true,
+    interactive: true,
+    tintColor: "",
+};
+
+export const defaultGlassConfig: IUserGlassConfig = {
+    tabBar: {...baseGlass, preset: "cardOverMedia", variant: "clear", borderRadius: 32},
+    card: {...baseGlass, preset: "cardOverMedia", variant: "clear", borderRadius: 24},
+    header: {...baseGlass, preset: "navigationBar", variant: "regular", borderRadius: 0},
+    courseItem: {...baseGlass, preset: "cardOverMedia", variant: "clear", borderRadius: 5},
+};
 
 /** 用户教务配置 */
 export interface IUserJwConfig {
@@ -55,6 +115,7 @@ export interface IUserTheme {
 
 export const defaultUserConfig: IUserConfig = {
     theme: DefaultUserTheme,
+    glass: defaultGlassConfig,
     jw: {
         year: ("" +
             (moment().isBefore(moment("8", "M"), "M") ? moment().year() - 1 : moment().year())) as SchoolYearValue,

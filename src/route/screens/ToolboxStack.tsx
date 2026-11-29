@@ -8,6 +8,7 @@ import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {todoDetailSurface, todoToneSwatches} from "@/features/todoList/theme/todoDetailPalette";
 import {RescheduleNotificationScreen} from "@/features/notification/screen/RescheduleNotificationScreen.tsx";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {glassProps, useGlassParams} from "@/hooks/useGlassParams.ts";
 
 const Stack = createNativeStackNavigator();
 const TodoHomeScreen = lazy(() =>
@@ -34,6 +35,7 @@ function emptyClassroomOptions({navigation}: {navigation: NativeStackNavigationP
 
 export function ToolboxStack() {
     const {theme} = useTheme();
+    const headerGlass = glassProps(useGlassParams("header"));
     const {primary} = theme.colors;
     const detailSurface = useMemo(() => todoDetailSurface(primary, todoToneSwatches(primary)[0]), [primary]);
     const {store} = useUserConfig();
@@ -58,7 +60,7 @@ export function ToolboxStack() {
                 headerShadowVisible: false,
                 /* 顶栏背景交给库的玻璃（官方 frosted glass navigation bar recipe） */
                 headerStyle: {backgroundColor: "transparent"},
-                headerBackground: () => <LiquidGlassView variant="regular" style={{flex: 1}} />,
+                headerBackground: () => <LiquidGlassView {...headerGlass} style={{flex: 1}} />,
                 contentStyle: {
                     backgroundColor: Color(theme.colors.background).setAlpha(
                         ((theme.mode === "dark" ? 0.5 : 0.6) * bgOpacity) / 100,

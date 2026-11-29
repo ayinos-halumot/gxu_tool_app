@@ -6,11 +6,13 @@ import {useNavigation} from "@react-navigation/native";
 import {useWebView} from "@/hooks/app.ts";
 import {useUserConfig} from "@/hooks/useUserConfig.ts";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {glassProps, useGlassParams} from "@/hooks/useGlassParams.ts";
 
 const Stack = createNativeStackNavigator();
 
 export function SettingStack() {
     const {theme} = useTheme();
+    const headerGlass = glassProps(useGlassParams("header"));
     const {store} = useUserConfig();
     const bgOpacity = store(s => s.theme.bgOpacity);
     const navigation = useNavigation();
@@ -34,7 +36,7 @@ export function SettingStack() {
                 headerShadowVisible: false,
                 /* 顶栏背景交给库的玻璃（官方 frosted glass navigation bar recipe） */
                 headerStyle: {backgroundColor: "transparent"},
-                headerBackground: () => <LiquidGlassView variant="regular" style={{flex: 1}} />,
+                headerBackground: () => <LiquidGlassView {...headerGlass} style={{flex: 1}} />,
                 contentStyle: {
                     backgroundColor: Color(theme.colors.background).setAlpha(
                         ((theme.mode === "dark" ? 0.5 : 0.6) * bgOpacity) / 100,
@@ -56,6 +58,29 @@ export function SettingStack() {
                     },
                 }}
             />
+            <Stack.Screen
+                name="appearance"
+                component={lazy(() => import("@/screens/setting/AppearanceScreen.tsx").then(m => ({default: m.AppearanceScreen})))}
+                options={{title: "主题与外观"}}
+            />
+            <Stack.Screen
+                name="glassSettings"
+                component={lazy(() =>
+                    import("@/screens/setting/GlassSettingsScreen.tsx").then(m => ({default: m.GlassSettingsScreen}))
+                )}
+                options={{title: "液态玻璃"}}
+            />
+            <Stack.Screen
+                name="glassParams"
+                options={{title: "参数调节"}}>
+                {props => {
+                    const kind = ((props.route.params as any)?.kind ?? "card") as "tabBar" | "card" | "header" | "courseItem";
+                    const Screen = lazy(() =>
+                        import("@/screens/setting/GlassParamsScreen.tsx").then(m => ({default: m.GlassParamsScreen})),
+                    );
+                    return <Screen kind={kind} />;
+                }}
+            </Stack.Screen>
             <Stack.Screen
                 name="userPreferenceSetting"
                 component={lazy(() =>

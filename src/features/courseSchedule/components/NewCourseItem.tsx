@@ -13,6 +13,7 @@ import {AttendanceStateIcon} from "@/features/courseSchedule/components/Attendan
 import {ScheduleTableItem} from "@/features/courseSchedule/type/schedule.ts";
 import {useShallow} from "zustand/react/shallow";
 import {LiquidGlassView} from "react-native-liquid-glassmorphism";
+import {glassProps, useGlassParams} from "@/hooks/useGlassParams.ts";
 
 interface NewCourseItemProps {
     item: ScheduleTableItem;
@@ -23,6 +24,7 @@ interface NewCourseItemProps {
 
 export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled}: NewCourseItemProps) => {
     const {store} = useCourseData();
+    const glassCfg = glassProps(useGlassParams("courseItem"));
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
     const courseItemMargin = store(s => s.theme.courseItemMargin);
     const {theme} = useTheme();
@@ -83,12 +85,7 @@ export const NewCourseItem = memo(({item, onPress, conflictCount, isRescheduled}
             onPress={function () {
                 return onPress?.(item);
             }}>
-            <LiquidGlassView
-                variant="regular"
-                borderRadius={5}
-                tintColor={backgroundColor}
-                style={StyleSheet.absoluteFill}
-            />
+            <LiquidGlassView {...glassCfg} style={StyleSheet.absoluteFill} />
             {conflictCount && conflictCount > 1 && (
                 <View style={styles.badge}>
                     <Text style={styles.badgeText}>{conflictCount}</Text>
