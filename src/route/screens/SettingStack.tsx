@@ -71,6 +71,13 @@ export function SettingStack() {
                 options={{title: "MD3 组件预览"}}
             />
             <Stack.Screen
+                name="themeAppearance"
+                component={lazy(() =>
+                    import("@/screens/setting/ThemeAppearanceScreen.tsx").then(m => ({default: m.ThemeAppearanceScreen}))
+                )}
+                options={{title: "主题与外观"}}
+            />
+            <Stack.Screen
                 name="userPreferenceSetting"
                 component={lazy(() =>
                     import("@/screens/setting/account/preference/UserPreferenceSettingIndex.tsx").then(m => ({

@@ -70,73 +70,9 @@ export function SettingIndex() {
             title: "主题",
             data: [
                 {
-                    label: "主题色",
-                    type: "any",
-                    value: (
-                        <ColorPicker
-                            color={ucStore(s => s.theme.primaryColor)}
-                            onColorChange={v => {
-                                const s = ucStore.getState();
-                                ucStore.getState().update("theme", {
-                                    ...s.theme,
-                                    primaryColor: v,
-                                    ripple: {color: Color(v).setAlpha(0.5).rgbaString},
-                                });
-                            }}
-                        />
-                    ),
-                },
-                {
-                    label: "课程颜色",
-                    type: "any",
-                    value: (
-                        <Flex gap={10} inline>
-                            <Button
-                                onPress={() => {
-                                    store.getState().update("theme", {...store.getState().theme, courseColor: {}});
-                                    ToastAndroid.show("清空成功", ToastAndroid.SHORT);
-                                }}
-                                size="sm">
-                                清空课程颜色缓存
-                            </Button>
-                        </Flex>
-                    ),
-                },
-                {
-                    label: "背景图",
-                    type: "any",
-                    value: (
-                        <Flex gap={10} inline>
-                            <Button
-                                onPress={() => {
-                                    const s = ucStore.getState();
-                                    ucStore.getState().update("theme", {...s.theme, bgUrl: ""});
-                                    ToastAndroid.show("清空成功", ToastAndroid.SHORT);
-                                }}
-                                size="sm">
-                                重置背景
-                            </Button>
-                            <Button onPress={selectBg} size="sm">
-                                选择图片
-                            </Button>
-                        </Flex>
-                    ),
-                },
-                {
-                    label: "背景蒙版相对透明度",
-                    type: "blockAny",
-                    value: (
-                        <UnSlider
-                            step={1}
-                            minimumValue={0}
-                            maximumValue={130}
-                            value={ucStore(s => s.theme.bgOpacity)}
-                            onValueChange={v => {
-                                const s = ucStore.getState();
-                                ucStore.getState().update("theme", {...s.theme, bgOpacity: v});
-                            }}
-                        />
-                    ),
+                    label: "主题与外观",
+                    type: "navigation",
+                    value: "themeAppearance",
                 },
             ],
         },

@@ -4,6 +4,7 @@ import {Text, useTheme} from "@rneui/themed";
 import {UnPressable} from "@/components/un-ui";
 import Flex from "@/components/un-ui/Flex.tsx";
 import {UnSlider} from "@/components/un-ui/UnSlider.tsx";
+import {Switch} from "@rneui/themed";
 import {SchoolYearValue} from "@/type/global.ts";
 import {usePagerView} from "react-native-pager-view";
 import {UnTermSelector} from "@/components/un-ui/UnTermSelector.tsx";
@@ -26,6 +27,9 @@ export function SettingSheet(props: Props) {
     const term = ucStore(s => s.jw.term);
     const {store} = useCourseData();
     const timeSpanHeight = store(s => s.theme.timeSpanHeight);
+    const courseItemOpacity = store(s => s.theme.courseItemOpacity) ?? 0.95;
+    const timeAxisPerPeriod = store(s => s.theme.timeAxisPerPeriod) ?? false;
+    const showNonCurrentWeek = store(s => s.theme.showNonCurrentWeek) ?? true;
     const courseInfoVisible = store(s => s.courseInfoVisible);
 
     const infoVisibleOptions: Record<string, string> = {
@@ -109,6 +113,44 @@ export function SettingSheet(props: Props) {
                     }}
                 />
             </View>
+
+            {/* ── 课程块外观 ── */}
+            <Flex justify="space-between" style={{marginBottom: 4}}>
+                <Text style={{fontSize: 13, color: theme.colors.grey3}}>课程块不透明度</Text>
+                <Text style={{fontSize: 13, color: theme.colors.grey1}}>{Math.round(courseItemOpacity * 100)}%</Text>
+            </Flex>
+            <View style={{marginBottom: 16}}>
+                <UnSlider
+                    step={0.05}
+                    minimumValue={0.6}
+                    maximumValue={1}
+                    allowTouchTrack
+                    value={courseItemOpacity}
+                    onValueChange={v => {
+                        store.getState().update("theme", {...store.getState().theme, courseItemOpacity: v});
+                    }}
+                />
+            </View>
+
+            <Flex justify="space-between" align="center" style={{marginBottom: 16}}>
+                <Text style={{fontSize: 13, color: theme.colors.grey3}}>时间轴逐节显示</Text>
+                <Switch
+                    value={timeAxisPerPeriod}
+                    onValueChange={v => {
+                        store.getState().update("theme", {...store.getState().theme, timeAxisPerPeriod: v});
+                    }}
+                />
+            </Flex>
+
+            <Flex justify="space-between" align="center" style={{marginBottom: 16}}>
+                <Text style={{fontSize: 13, color: theme.colors.grey3}}>显示非本周课程</Text>
+                <Switch
+                    value={showNonCurrentWeek}
+                    onValueChange={v => {
+                        store.getState().update("theme", {...store.getState().theme, showNonCurrentWeek: v});
+                    }}
+                />
+            </Flex>
 
             {/* ── 学期设置 ── */}
             <Text style={{fontSize: 13, color: theme.colors.grey3, marginBottom: 4}}>学期设置</Text>

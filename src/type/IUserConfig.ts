@@ -43,6 +43,17 @@ export interface IDetailItem {
 }
 
 /** 用户主题配置 */
+/** MD3 配色方案（对应 Material Color Utilities 的 6 种 scheme） */
+export type Md3SchemeName = "tonalSpot" | "fidelity" | "vibrant" | "expressive" | "neutral" | "monochrome";
+/** 对比度等级，对应 MD3 的 contrast level */
+export type Md3Contrast = "standard" | "medium" | "high";
+/** 深浅模式 */
+export type Md3Mode = "auto" | "light" | "dark";
+/** 卡片风格，对应 Md3Card 的三种变体 */
+export type Md3CardStyle = "filled" | "elevated" | "outlined";
+/** 背景模式：纯色（MD3 推荐）/ 壁纸 */
+export type BackgroundMode = "solid" | "wallpaper";
+
 export interface IUserTheme {
     /** 主题色 */
     primaryColor: string;
@@ -51,6 +62,20 @@ export interface IUserTheme {
     /** 背景透明度 */
     bgOpacity: number;
     ripple: PressableAndroidRippleConfig;
+
+    // ── 以下为「主题与外观」里的可调项（默认值即 MD3 官方推荐）──
+    /** MD3 配色方案 */
+    md3Scheme?: Md3SchemeName;
+    /** 对比度等级 */
+    md3Contrast?: Md3Contrast;
+    /** 深浅模式（auto = 跟随系统） */
+    md3Mode?: Md3Mode;
+    /** 卡片风格 */
+    cardStyle?: Md3CardStyle;
+    /** 圆角档位倍率：0.75 小 / 1 中 / 1.25 大 */
+    radiusScale?: number;
+    /** 背景模式 */
+    backgroundMode?: BackgroundMode;
 }
 
 export const defaultUserConfig: IUserConfig = {

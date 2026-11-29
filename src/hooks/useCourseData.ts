@@ -21,6 +21,12 @@ export interface CourseDataStoreState {
         weekdayHeight: number;
         courseItemMargin: number;
         courseItemBorderWidth: number;
+        /** 课程块不透明度 0.6~1，默认 0.95（越低越透出背景） */
+        courseItemOpacity: number;
+        /** 时间轴密度：true = 逐节显示，false = 两节合并 */
+        timeAxisPerPeriod: boolean;
+        /** 是否显示非本周课程 */
+        showNonCurrentWeek: boolean;
         courseColor: Record<string, string>;
         palette?: PaletteName;
         customColors?: Record<string, string>;
@@ -82,6 +88,9 @@ const courseDataDefault: CourseDataStoreState = {
 
     theme: {
         timeSpanHeight: 40,
+        courseItemOpacity: 0.95,
+        timeAxisPerPeriod: false,
+        showNonCurrentWeek: true,
         weekdayHeight: 60,
         courseItemMargin: 2,
         courseItemBorderWidth: 0,

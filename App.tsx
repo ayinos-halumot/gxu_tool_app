@@ -35,9 +35,13 @@ function App(): React.JSX.Element {
      */
     const {store: ucStore} = useUserConfig();
     const primaryColor = ucStore(s => s.theme.primaryColor);
+    const md3Scheme = ucStore(s => s.theme.md3Scheme) ?? "tonalSpot";
+    const md3Contrast = ucStore(s => s.theme.md3Contrast) ?? "standard";
+    const md3Mode = ucStore(s => s.theme.md3Mode) ?? "auto";
+    const dark = md3Mode === "auto" ? (colorScheme ?? "light") === "dark" : md3Mode === "dark";
     const paperTheme = useMemo(
-        () => buildPaperTheme(primaryColor || "#48A6EF", (colorScheme ?? "light") === "dark"),
-        [primaryColor, colorScheme],
+        () => buildPaperTheme(primaryColor || "#48A6EF", dark, md3Scheme, md3Contrast),
+        [primaryColor, dark, md3Scheme, md3Contrast],
     );
 
     // 应用初始化
