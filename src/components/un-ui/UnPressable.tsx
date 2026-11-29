@@ -9,6 +9,15 @@ export interface UnPressableProps extends PressableProps {
     spring?: boolean;
     /** 自定义缩放比例，默认 0.94 */
     springScale?: number;
+    /**
+     * 是否把水波纹裁剪到元素形状内（默认 true）
+     *
+     * MD3 规范要求涟漪跟随组件 shape；RN 的 android_ripple 只在
+     * 容器有 overflow:hidden + borderRadius 时才被裁成圆角，
+     * 否则就是一块方角色块。
+     * 需要子元素溢出的容器（如带阴影的卡片）显式传 false。
+     */
+    clipRipple?: boolean;
 }
 
 /**
@@ -40,11 +49,14 @@ export function UnPressable(props: UnPressableProps) {
         [scale],
     );
 
-    const {spring, springScale = 0.94, ...rest} = props;
+    const {spring, springScale = 0.94, clipRipple = true, style, ...rest} = props;
     const android_ripple = rest.android_ripple !== undefined ? rest.android_ripple : ripple;
+    // 圆角裁剪：让涟漪跟着形状走，而不是方角色块
+    const clipStyle = clipRipple ? {overflow: "hidden" as const} : undefined;
+    const mergedStyle = clipStyle ? ([style as any, clipStyle] as any) : style;
 
     if (!spring) {
-        return <Pressable {...rest} android_ripple={android_ripple} />;
+        return <Pressable {...rest} style={mergedStyle} android_ripple={android_ripple} />;
     }
 
     return (
@@ -59,7 +71,7 @@ export function UnPressable(props: UnPressableProps) {
                 animate(1);
                 rest.onPressOut?.(e);
             }}
-            style={[rest.style as any, {transform: [{scale}]}]}
+            style={[mergedStyle, {transform: [{scale}]}] as any}
         />
     );
 }

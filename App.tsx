@@ -29,9 +29,17 @@ function App(): React.JSX.Element {
      */
     const {store: ucStoreForTheme} = useUserConfig();
     const primaryColorForTheme = ucStoreForTheme(s => s.theme.primaryColor);
+    /*
+     * 深浅色要跟「主题与外观 → 深浅模式」走：
+     * auto 用系统值，light / dark 强制指定。
+     * 以前这里直接用 colorScheme，导致用户选深色但 @rneui 仍是浅色板 → 标题白、卡片文字黑。
+     */
+    const md3ModeForTheme = ucStoreForTheme(s => s.theme.md3Mode) ?? "auto";
+    const effectiveScheme: "light" | "dark" =
+        md3ModeForTheme === "auto" ? ((colorScheme ?? "light") as "light" | "dark") : md3ModeForTheme;
     const currentTheme = useMemo(
-        () => generateUiTheme(ucStoreForTheme.getState(), colorScheme),
-        [primaryColorForTheme, colorScheme],
+        () => generateUiTheme(ucStoreForTheme.getState(), effectiveScheme),
+        [primaryColorForTheme, effectiveScheme],
     );
 
     /*

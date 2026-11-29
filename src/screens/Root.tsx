@@ -56,20 +56,33 @@ export function Root(props: ViewProps) {
             background: "transparent",
         },
     };
+    /** 是否铺壁纸：用户选「壁纸」且确实设置了图 */
+    const bgUrl = ucStore(s => s.theme.bgUrl);
+    const showWallpaper = (ucStore(s => s.theme.backgroundMode) ?? "solid") === "wallpaper" && !!bgUrl;
+    const content = (
+        <>
+            <StatusBar barStyle={colorScheme === "light" ? "dark-content" : "light-content"} />
+            <NavigationContainer theme={navigationTheme}>
+                <RootStack />
+            </NavigationContainer>
+            <MapPickerHost />
+        </>
+    );
+
     return (
         <UnToastContextProvider>
             <View {...props} style={[style.backgroundStyle, props.style]}>
-                <ImageBackground
-                    style={style.bg}
-                    source={{uri: ucStore(s => s.theme.bgUrl)}}
-                    loadingIndicatorSource={{uri: ucStore(s => s.theme.bgUrl)}}
-                    resizeMode="cover">
-                    <StatusBar barStyle={colorScheme === "light" ? "dark-content" : "light-content"} />
-                    <NavigationContainer theme={navigationTheme}>
-                        <RootStack />
-                    </NavigationContainer>
-                    <MapPickerHost />
-                </ImageBackground>
+                {/*
+                 * 背景：只有 backgroundMode = wallpaper 且设置了图才铺壁纸；
+                 * 纯色模式下渲染纯 surface，避免「切回纯色壁纸还在」。
+                 */}
+                {showWallpaper ? (
+                    <ImageBackground style={style.bg} source={{uri: bgUrl}} resizeMode="cover">
+                        {content}
+                    </ImageBackground>
+                ) : (
+                    content
+                )}
             </View>
         </UnToastContextProvider>
     );

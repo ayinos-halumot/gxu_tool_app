@@ -31,7 +31,8 @@ export function HomeStack() {
                         ((theme.mode === "dark" ? 0.5 : 0.6) * bgOpacity) / 100,
                     ).rgbaString,
                 },
-                animation: "slide_from_right",
+                /* MD3 fade through：Android 的默认页面转场，不用 iOS 的右滑 */
+                animation: "fade",
                 animationDuration: 260,
             }}>
             <Stack.Screen
