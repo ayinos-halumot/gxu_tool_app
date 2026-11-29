@@ -93,3 +93,23 @@ export function UnPressable(props: UnPressableProps): any {
         />
     );
 }
+
+/**
+ * 把 #RRGGBB 或 rgb(...) 转成带透明度的 rgba 字符串
+ *
+ * 用途：MD3 的 state layer 需要 onSurface 的 10%，
+ *      RN 的 android_ripple.color 只接受 rgba 字符串。
+ */
+function toRgba(color: string, alpha: number): string {
+    if (!color) return "rgba(128,128,128," + alpha + ")";
+    if (color.startsWith("rgb")) {
+        const m = color.match(/\d+/g) || [];
+        return "rgba(" + (m[0] ?? 128) + "," + (m[1] ?? 128) + "," + (m[2] ?? 128) + "," + alpha + ")";
+    }
+    const h = color.startsWith("#") ? color.slice(1) : color;
+    if (h.length < 6) return "rgba(128,128,128," + alpha + ")";
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+}

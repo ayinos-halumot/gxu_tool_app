@@ -71,7 +71,7 @@ const toastManager = new ToastStateManager();
 const ToastItem: React.FC<ToastData> = ({content, title, color, progress, ...props}) => {
     const {theme} = useTheme();
     const mainColor = ["primary", "success", "secondary", "warning", "error", undefined].includes(color)
-        ? theme.colors[color ?? "primary"]
+        ? (theme.colors as any)[color ?? "primary"]
         : color;
     return (
         <UnCard disableOpacityBg color={color} title={title} titleStyle={{fontSize: 10}} {...props}>
