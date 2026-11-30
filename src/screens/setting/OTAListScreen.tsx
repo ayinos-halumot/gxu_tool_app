@@ -52,7 +52,7 @@ function OtaCard({ota, isCurrent}: {ota: OtaItem; isCurrent: boolean}) {
             borderRadius: 4,
         },
         badgeText: {
-            color: "#ffffff",
+            color: theme.colors.onPrimary,
             fontSize: 11,
         },
         descText: {
