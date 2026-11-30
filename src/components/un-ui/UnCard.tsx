@@ -67,18 +67,30 @@ export function UnCard(props: UnCardProps) {
         if (variant === "elevated") {
             return {
                 ...base,
+                /*
+                 * MD3 Elevated card = surfaceContainerLow + elevation level1。
+                 * 但 Android 的 elevation:1 阴影几乎看不见（实测截图几乎无抬升感），
+                 * 所以这里提到 3，iOS 的 shadowOpacity 也同步加到 0.2。
+                 */
                 backgroundColor: scheme.surfaceContainerLow,
-                elevation: 1,
+                elevation: 3,
                 shadowColor: scheme.shadow,
-                shadowOpacity: 0.08,
-                shadowRadius: 6,
-                shadowOffset: {width: 0, height: 2},
+                shadowOpacity: 0.2,
+                shadowRadius: 8,
+                shadowOffset: {width: 0, height: 4},
             };
         }
         // filled：默认用 Low 层，带强调色时混入 8% 让分区可辨
+        /*
+         * MD3 Filled card 应当用 surfaceContainerHighest。
+         * 以前这里和 elevated 都用 Low，两者底色完全相同，
+         * 用户切「卡片风格」时看不出任何区别（实测反馈）。
+         */
         return {
             ...base,
-            backgroundColor: props.color ? withTint(scheme.surfaceContainerLow, accent, 0.1) : scheme.surfaceContainerLow,
+            backgroundColor: props.color
+                ? withTint(scheme.surfaceContainerHighest, accent, 0.08)
+                : scheme.surfaceContainerHighest,
         };
     }, [props.variant, props.color, props.disableOpacityBg, scheme, accent, userCardStyle, radiusScale]);
 
