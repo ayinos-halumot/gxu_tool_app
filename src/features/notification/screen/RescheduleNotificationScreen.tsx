@@ -137,7 +137,7 @@ export function RescheduleNotificationScreen() {
                                     styles.expandedContainer,
                                     {
                                         backgroundColor: theme.colors.background,
-                                        borderTopColor: "#eee",
+                                        borderTopColor: theme.colors.grey3,
                                     },
                                 ]}>
                                 <ChangeDetail label="教师" oldValue={item.oldTeacher} newValue={item.newTeacher} />

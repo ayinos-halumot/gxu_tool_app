@@ -186,7 +186,7 @@ export function OTAListScreen() {
                                     {backgroundColor: tab === channel ? theme.colors.primary : tabBgColor},
                                 ]}>
                                 <Text
-                                    style={[tabStyles.tabText, {color: tab === channel ? "#fff" : theme.colors.grey3}]}>
+                                    style={[tabStyles.tabText, {color: tab === channel ? theme.colors.onPrimary : theme.colors.grey3}]}>
                                     {CHANNEL_LABELS[channel]}
                                 </Text>
                             </UnPressable>

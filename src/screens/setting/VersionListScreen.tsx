@@ -175,7 +175,7 @@ export function VersionListScreen() {
                                 key={channel}
                                 onPress={() => setTab(channel)}
                                 style={[style.tab, tab === channel ? style.tabActive : style.tabInactive]}>
-                                <Text style={[style.tabText, {color: tab === channel ? "#fff" : theme.colors.grey3}]}>
+                                <Text style={[style.tabText, {color: tab === channel ? theme.colors.onPrimary : theme.colors.grey3}]}>
                                     {CHANNEL_LABELS[channel]}
                                 </Text>
                             </UnPressable>

@@ -12,9 +12,10 @@ import {useEvaluationList} from "@/features/evaluation/hook/useEvaluationList.ts
 import {useEvaluationActions} from "@/features/evaluation/hook/useEvaluationActions.ts";
 
 const ProgressBar = ({progress, color}: {progress: number; color: string}) => {
+    const {theme} = useTheme();
     const progressPercent = Math.round(progress * 100);
     return (
-        <View style={{height: 4, backgroundColor: "#e0e0e0", borderRadius: 2}}>
+        <View style={{height: 4, backgroundColor: theme.colors.grey3, borderRadius: 2}}>
             <View style={{height: "100%", width: `${progressPercent}%`, backgroundColor: color, borderRadius: 2}} />
         </View>
     );

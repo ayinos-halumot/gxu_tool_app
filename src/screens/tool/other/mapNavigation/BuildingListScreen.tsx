@@ -39,7 +39,7 @@ export function BuildingListScreen() {
                             <Text
                                 style={[
                                     {color: theme.colors.grey0},
-                                    selectedType === type && styles.selectedFilterButtonText,
+                                    selectedType === type && {color: theme.colors.onPrimary, fontWeight: "bold"},
                                 ]}>
                                 {type}
                             </Text>
@@ -68,9 +68,5 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         marginHorizontal: 4,
         borderWidth: 1,
-    },
-    selectedFilterButtonText: {
-        color: "#fff",
-        fontWeight: "bold",
     },
 });
