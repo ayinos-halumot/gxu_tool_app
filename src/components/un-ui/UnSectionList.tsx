@@ -74,8 +74,10 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
             flexDirection: "row",
             justifyContent: "space-between",
             alignItems: "center",
-            paddingVertical: spacing.md + 2,
-            paddingHorizontal: spacing.sm + 2,
+            /* MD3 one-line list item：最小高度 56dp、左右内边距 16dp */
+            minHeight: 56,
+            paddingVertical: spacing.sm,
+            paddingHorizontal: spacing.md,
         },
         linkText: {
             borderBottomWidth: 1,
@@ -110,7 +112,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
         switch (item.type) {
             case "navigation":
                 return (
-                    <UnPressable onPress={() => navigation.navigate(item.value)} style={itemStyle}>
+                    <UnPressable stateLayer onPress={() => navigation.navigate(item.value)} style={itemStyle}>
                         <Text style={style.labelText}>{item.label}</Text>
                         <Icon name="chevron-right" size={16} />
                     </UnPressable>
@@ -124,7 +126,7 @@ export function UnSectionList(props: Props & SectionListProps<UnListItem, UnList
                 );
             case "link":
                 return (
-                    <UnPressable onPress={() => openUrl(item.url)} style={itemStyle}>
+                    <UnPressable stateLayer onPress={() => openUrl(item.url)} style={itemStyle}>
                         <Text style={style.labelText}>{item.label}</Text>
                         <Text style={style.linkText}>
                             {item.value ?? item.url} <Icon name="open-in-new" size={12} />

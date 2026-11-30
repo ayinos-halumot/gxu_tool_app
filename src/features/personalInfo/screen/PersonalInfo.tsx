@@ -1,7 +1,7 @@
 import {ActivityIndicator, ScrollView, StyleSheet, View} from "react-native";
 import {useEffect, useState} from "react";
 import {getPersonalInfo} from "@/features/personalInfo/api";
-import {ListItem, Text, useTheme} from "@rneui/themed";
+import {Button, ListItem, Text, useTheme} from "@rneui/themed";
 import Flex from "@/components/un-ui/Flex.tsx";
 
 const InfoRow = ({label, value, theme, styles}: {label: string; value?: string; theme: any; styles: any}) => (
@@ -19,14 +19,30 @@ export const PersonalInfo = () => {
     const {theme} = useTheme();
     const [info, setInfo] = useState<any>();
     const [loading, setLoading] = useState(true);
+    /*
+     * 必须有 try/catch/finally：
+     * getPersonalInfo() 在教务登录态失效时会抛异常（http.post 失败），
+     * 以前没有兜底，setLoading(false) 永远不执行 → 页面无限转圈。
+     * 现在无论成败都结束 loading，失败给出明确提示 + 重试。
+     */
+    const [error, setError] = useState<string>("");
     const init = async () => {
-        const res = await getPersonalInfo();
-        console.log(res);
-        setInfo(res);
-        setLoading(false);
-        // const profile: UserProfile = {
-        //     student_id: res
-        // }
+        setLoading(true);
+        setError("");
+        try {
+            const res = await getPersonalInfo();
+            if (!res) {
+                setError("教务返回的数据为空，可能是登录状态已失效");
+                setInfo(undefined);
+                return;
+            }
+            setInfo(res);
+        } catch (e: any) {
+            setError("获取个人信息失败，请检查教务系统登录状态后重试");
+            setInfo(undefined);
+        } finally {
+            setLoading(false);
+        }
     };
 
     useEffect(() => {
@@ -78,7 +94,8 @@ export const PersonalInfo = () => {
         return (
             <View style={styles.container}>
                 <View style={[styles.noresContainer]}>
-                    <Text style={styles.label}>暂无个人信息，请检查教务系统登录状态</Text>
+                    <Text style={styles.label}>{error || "暂无个人信息，请检查教务系统登录状态"}</Text>
+                    <Button title="重试" onPress={init} containerStyle={{marginTop: 12}} />
                 </View>
             </View>
         );
@@ -87,8 +104,8 @@ export const PersonalInfo = () => {
         <ScrollView style={{backgroundColor: theme.colors.background}}>
             <View style={styles.container}>
                 <View style={styles.infoContainer}>
-                    {info.map((item: any) => (
-                        <InfoRow label={item.label} value={item.value} theme={theme} styles={styles} />
+                    {info.map((item: any, idx: number) => (
+                        <InfoRow key={item.label ?? idx} label={item.label} value={item.value} theme={theme} styles={styles} />
                     ))}
                 </View>
             </View>

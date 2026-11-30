@@ -67,7 +67,7 @@ export function UnCard(props: UnCardProps) {
         if (variant === "elevated") {
             return {
                 ...base,
-                backgroundColor: scheme.surfaceContainerLowest,
+                backgroundColor: scheme.surfaceContainerLow,
                 elevation: 1,
                 shadowColor: scheme.shadow,
                 shadowOpacity: 0.08,

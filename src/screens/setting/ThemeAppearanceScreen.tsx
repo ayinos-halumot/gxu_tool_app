@@ -1,5 +1,6 @@
 import React from "react";
 import {Pressable, ScrollView, StyleSheet, ToastAndroid, View} from "react-native";
+import {useNavigation} from "@react-navigation/native";
 import {launchImageLibrary} from "react-native-image-picker";
 import {Divider, SegmentedButtons, Text, useTheme} from "react-native-paper";
 import {UnSlider} from "@/components/un-ui/UnSlider.tsx";
@@ -18,6 +19,7 @@ export function ThemeAppearanceScreen() {
     const {colors} = useTheme();
     const store = useUserConfig().store;
     const theme = store(s => s.theme);
+    const navigation = useNavigation<any>();
 
     const setTheme = (patch: Partial<typeof theme>) => {
         const s = store.getState();
@@ -45,6 +47,23 @@ export function ThemeAppearanceScreen() {
         <ScrollView
             style={{backgroundColor: colors.surface}}
             contentContainerStyle={{padding: 16, paddingBottom: 120}}>
+            {section(
+                "组件预览",
+                <Pressable
+                    onPress={() => navigation.navigate("md3kitchen")}
+                    style={{
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        paddingVertical: 14,
+                        paddingHorizontal: 14,
+                        borderRadius: 12,
+                        backgroundColor: colors.elevation.level3,
+                    }}>
+                    <Text style={{fontSize: 14, color: colors.onSurface}}>MD3 组件预览</Text>
+                    <Text style={{fontSize: 14, color: colors.onSurfaceVariant}}>›</Text>
+                </Pressable>,
+            )}
             {section(
                 "配色",
                 <>
