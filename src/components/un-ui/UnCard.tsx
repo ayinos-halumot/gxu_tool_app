@@ -68,16 +68,25 @@ export function UnCard(props: UnCardProps) {
             return {
                 ...base,
                 /*
-                 * MD3 Elevated card = surfaceContainerLow + elevation level1。
-                 * 但 Android 的 elevation:1 阴影几乎看不见（实测截图几乎无抬升感），
-                 * 所以这里提到 3，iOS 的 shadowOpacity 也同步加到 0.2。
+                 * MD3 Elevated card = surfaceContainerLow + 投影。
+                 *
+                 * 为什么不用 elevation：
+                 *   Android 的 elevation 阴影轮廓来自 view 的 outline，
+                 *   而 RN 在 borderRadius + elevation 同时存在时，
+                 *   阴影常常按矩形绘制 → 圆角卡片上会露出一圈直角阴影（实测反馈）。
+                 *
+                 * 改用 overflow:hidden + shadow*：
+                 *   overflow:hidden 会让 Android 用圆角作为 outline，
+                 *   阴影随之变成圆角；同时不影响 elevation 阴影在 view 外绘制。
+                 * 底色仍保持 surfaceContainerLow，与 filled(surfaceContainerHighest) 区分。
                  */
                 backgroundColor: scheme.surfaceContainerLow,
-                elevation: 3,
+                overflow: "hidden" as const,
+                elevation: 2,
                 shadowColor: scheme.shadow,
-                shadowOpacity: 0.2,
-                shadowRadius: 8,
-                shadowOffset: {width: 0, height: 4},
+                shadowOpacity: 0.14,
+                shadowRadius: 10,
+                shadowOffset: {width: 0, height: 3},
             };
         }
         // filled：默认用 Low 层，带强调色时混入 8% 让分区可辨
