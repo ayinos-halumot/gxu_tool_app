@@ -1,8 +1,10 @@
 name: Build APK
 
 on:
+  # 只在 main 上随 push 自动构建；其他分支请在 Actions 页面手动 Run workflow，
+  # 避免每次推 feat/* 都跑一次约 120 分钟的 Android 构建。
   push:
-    branches: [main, 'feat/**']
+    branches: [main]
   workflow_dispatch:
 
 jobs:
